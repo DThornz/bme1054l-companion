@@ -1,0 +1,301 @@
+[
+  {
+    "id": "U2-WB-B01",
+    "unit": 2,
+    "topic": "math-functions",
+    "difficulty": "beginner",
+    "title": "Ramp Geometry with Degrees",
+    "context": "A rehabilitation clinic is designing a gently inclined ramp. For a ramp of length L inclined at an angle theta above the horizontal, the vertical rise is L*sin(theta). Angles are given in degrees.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "A ramp is 4 m long and inclined at 6 degrees. Find the height it gains, in meters."
+      },
+      {
+        "label": "b",
+        "prompt": "A different ramp is 5 m long and rises 0.4 m. Find its angle of incline in degrees."
+      },
+      {
+        "label": "c",
+        "prompt": "Display the height and the angle in the Command Window."
+      },
+      {
+        "label": "d",
+        "prompt": "Add a comment explaining why you used sind and asind instead of sin and asin."
+      }
+    ],
+    "starterCode": "% Problem: Ramp Geometry with Degrees\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Height gained by a 4 m ramp inclined at 6 degrees\n\n\n% b) Angle of a 5 m ramp that rises 0.4 m\n\n\n% c) Display both results\n\n\n% d) Comment: why sind/asind rather than sin/asin?\n",
+    "hints": [
+      "The rise equals the length times the sine of the angle: height = L*sin(theta).",
+      "The angles are in degrees. MATLAB has sind and asind, which use degrees directly, so you do not need to convert.",
+      "For part b, rearrange to sin(theta) = rise/length and take the inverse sine."
+    ],
+    "solutionCode": "% a) Height gained by a 4 m ramp inclined at 6 degrees\nramp_length = 4;                            % m\nincline = 6;                                % degrees\nheight = ramp_length*sind(incline);         % sind works in degrees\n\n% b) Incline angle of a 5 m ramp that rises 0.4 m\nrise = 0.4;                                 % m\nlength_b = 5;                               % m\nangle_b = asind(rise/length_b);             % asind returns degrees\n\n% c) Display both results\nheight          % 0.4181 m\nangle_b         % 4.5886 degrees\n\n% d) sin and asin expect and return radians, so sin(6) would treat 6 as 6 radians\n% and give a wrong height. sind and asind work in degrees.\n",
+    "solutionExplanation": "Part a multiplies the length by sind of the angle, which gives about 0.418 m. Part b rearranges the same relationship to theta = asind(rise/length), which gives about 4.59 degrees. Because the angles are in degrees, sind and asind are the natural choices.",
+    "concept": "sind and asind",
+    "tags": [
+      "sind",
+      "asind",
+      "degrees"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  },
+  {
+    "id": "U2-WB-B02",
+    "unit": 2,
+    "topic": "data-analysis",
+    "difficulty": "beginner",
+    "title": "Daily Fluid Intake Log",
+    "context": "A patient recovering at home writes down the volume of every drink, in mL, in the order it was taken: 250, 180, 300, 200, 350, 150, 220, 270. The care team set a goal of 2000 mL for the day. You will use built-in functions to add up the log and see how the intake built up.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the volumes in a row vector named intake, and find the number of drinks with numel."
+      },
+      {
+        "label": "b",
+        "prompt": "Find the total intake, and express it as a percentage of the 2000 mL goal."
+      },
+      {
+        "label": "c",
+        "prompt": "Use cumsum to find the running total after each drink."
+      },
+      {
+        "label": "d",
+        "prompt": "Find the average volume per drink. Then find the percentage of the total that came from the three largest drinks, storing those three volumes in a variable named top3."
+      }
+    ],
+    "starterCode": "% Problem: Daily Fluid Intake Log\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Store the volumes and count the drinks\n\n\n% b) Total intake and percentage of the 2000 mL goal\n\n\n% c) Running total after each drink\n\n\n% d) Average per drink, and the share from the three largest drinks\n",
+    "hints": [
+      "Put the values inside square brackets, separated by spaces or commas.",
+      "sum(x) adds all the elements of a vector. A percentage is part/whole*100.",
+      "cumsum(x) returns a vector the same length as x. Its last element equals sum(x).",
+      "sort(x, 'descend') returns the vector from largest to smallest. Writing (1:3) after a vector's name selects its first three elements."
+    ],
+    "solutionCode": "% a) Store the volumes (mL) and count the drinks\nintake = [250 180 300 200 350 150 220 270];\nn_drinks = numel(intake)              % 8\n\n% b) Total intake and percentage of the goal\ngoal = 2000;                          % mL\ntotal = sum(intake)                   % 1920 mL\npct_goal = total/goal*100             % 96 percent\n\n% c) Running total after each drink\nrunning = cumsum(intake)              % ends at the total, 1920\n\n% d) Average per drink, and the share from the three largest drinks\naverage = mean(intake)                % 240 mL\nlargest_first = sort(intake, 'descend');\ntop3 = largest_first(1:3)             % 350 300 270\ntop3_share = sum(top3)/total*100      % about 47.9 percent\n",
+    "solutionExplanation": "The eight drinks add up to 1920 mL, which is 96 percent of the goal. cumsum gives the running totals 250, 430, 730, 930, 1280, 1430, 1650, and 1920, and its last value matches sum. The average is 1920/8 = 240 mL. The three largest drinks, 350, 300, and 270 mL, total 920 mL, about 47.9 percent of the intake.",
+    "concept": "Sums, running totals, and sorting on a vector",
+    "tags": [
+      "sum",
+      "cumsum",
+      "numel",
+      "mean",
+      "sort"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  },
+  {
+    "id": "U2-WB-I01",
+    "unit": 2,
+    "topic": "math-functions",
+    "difficulty": "intermediate",
+    "title": "Sample Tubes and Racks",
+    "context": "A laboratory technician has 134 blood-sample tubes to place into racks. Each rack holds exactly 12 tubes. She wants to know how the tubes divide among the racks and checks a few number-theory facts about the tube count.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "How many racks will be completely filled?"
+      },
+      {
+        "label": "b",
+        "prompt": "How many tubes are left over after the full racks are filled?"
+      },
+      {
+        "label": "c",
+        "prompt": "How many racks are needed to hold all the tubes, counting a partly filled rack?"
+      },
+      {
+        "label": "d",
+        "prompt": "Find the greatest common divisor and least common multiple of 134 and 12."
+      },
+      {
+        "label": "e",
+        "prompt": "Determine whether 134 is prime, count how many primes are below 134, and list the prime factors of 134. Display the results."
+      }
+    ],
+    "starterCode": "% Problem: Sample Tubes and Racks\n% Name:\n% Date:\n\nclear; clc;\n\ntubes = 134;\nrack_size = 12;\n\n% a) Number of completely filled racks\n\n\n% b) Tubes left over\n\n\n% c) Racks needed for all tubes\n\n\n% d) gcd and lcm\n\n\n% e) isprime, primes, factor\n",
+    "hints": [
+      "Dividing gives a decimal number of racks. Use a rounding function to turn it into a whole number of racks.",
+      "Full racks need rounding down (floor). Racks needed in total need rounding up (ceil). rem gives the leftover.",
+      "numel counts how many elements the vector returned by primes contains."
+    ],
+    "solutionCode": "% a) Number of completely filled racks\ntubes = 134;\nrack_size = 12;\nfull_racks = floor(tubes/rack_size);      % 11\n\n% b) Tubes left over\nleftover = rem(tubes, rack_size);         % 2\n\n% c) Racks needed to hold every tube (a partly filled rack still counts)\nracks_needed = ceil(tubes/rack_size);     % 12\n\n% d) Greatest common divisor and least common multiple\ng = gcd(tubes, rack_size);                % 2\nl = lcm(tubes, rack_size);                % 804\n\n% e) Is 134 prime? How many primes are there below it? What are its prime factors?\nis134prime = isprime(tubes);              % 0 (false)\nn_primes = numel(primes(tubes));          % 32\nf = factor(tubes);                        % 2 67\n\n% Display the results\ndisp([full_racks leftover racks_needed])  % 11 2 12\ndisp([g l])                               % 2 804\ndisp([is134prime n_primes])               % 0 32\ndisp(f)                                   % 2 67\n",
+    "solutionExplanation": "134/12 = 11.17, so floor gives 11 full racks, rem gives 2 left-over tubes, and ceil gives 12 racks in total. gcd(134, 12) = 2 and lcm(134, 12) = 804. isprime(134) returns 0, there are 32 primes below 134, and factor(134) returns 2 and 67.",
+    "concept": "Rounding and discrete-math functions",
+    "tags": [
+      "floor",
+      "ceil",
+      "rem",
+      "gcd",
+      "lcm",
+      "isprime",
+      "primes",
+      "factor"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  },
+  {
+    "id": "U2-WB-I02",
+    "unit": 2,
+    "topic": "data-analysis",
+    "difficulty": "intermediate",
+    "title": "Reading Rows and Columns of a Data Matrix",
+    "context": "A matrix stores readings from three sensors: each row is one sensor and each column is one measurement session. MATLAB applies its data-analysis functions column by column, so reading rows takes an extra step.\n\nx = [23 34 17; 5 8 12; 30 14 23]",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find the mean, median, and maximum of each column."
+      },
+      {
+        "label": "b",
+        "prompt": "Find the mean, median, and maximum of each row."
+      },
+      {
+        "label": "c",
+        "prompt": "Find the smallest value in the entire matrix, and the column in which it occurs. Display both values."
+      },
+      {
+        "label": "d",
+        "prompt": "Sort every column from largest to smallest."
+      }
+    ],
+    "starterCode": "% Problem: Reading Rows and Columns of a Data Matrix\n% Name:\n% Date:\n\nclear; clc;\n\nx = [23 34 17; 5 8 12; 30 14 23];\n\n% a) Column statistics\n\n\n% b) Row statistics\n\n\n% c) Overall minimum and its column\n\n\n% d) Sort each column in descending order\n",
+    "hints": [
+      "mean(x), median(x), and max(x) already work down the columns.",
+      "To work on rows, transpose first with the single quote: mean(x').",
+      "[a, b] = min(x) gives each column's minimum in a. Apply min to a with a second pair of outputs to get the overall minimum and its position.",
+      "sort(x, 'descend') sorts each column separately."
+    ],
+    "solutionCode": "x = [23 34 17; 5 8 12; 30 14 23];\n\n% a) Statistics of each column\ncol_mean   = mean(x)\ncol_median = median(x)\ncol_max    = max(x)\n\n% b) Statistics of each row: transpose so rows become columns\nrow_mean   = mean(x')\nrow_median = median(x')\nrow_max    = max(x')\n\n% c) Smallest value in the whole matrix and the column where it occurs\n[a, b] = min(x);        % a = minimum of each column, b = its row\n[c, d] = min(a)         % c = 5 (overall minimum), d = 1 (column where it occurs)\nsmallest_one_step = min(min(x));\n\n% d) Sort every column from largest to smallest\nx_sorted = sort(x, 'descend')\n",
+    "solutionExplanation": "Column statistics need no extra step because MATLAB is column dominant: the means are 19.3333, 18.6667, and 17.3333. Transposing turns rows into columns, so mean(x') gives 24.6667, 8.3333, 22.3333. The smallest value, 5, occurs in column 1. Notice that sorting changes the columns independently.",
+    "concept": "Column-dominant behavior and transpose",
+    "tags": [
+      "mean",
+      "median",
+      "max",
+      "min",
+      "sort",
+      "transpose"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  },
+  {
+    "id": "U2-WB-A01",
+    "unit": 2,
+    "topic": "random-numbers",
+    "difficulty": "advanced",
+    "title": "Simulating Clinical Measurements",
+    "context": "Before collecting real data, an engineer wants to test an analysis program with simulated patient measurements. She needs three different kinds of random data: heart rates that follow a bell-shaped (Gaussian) distribution, body temperatures spread uniformly over a narrow range, and whole-number pain scores from 0 to 10. Use rng(7) at the beginning so that your numbers repeat from run to run.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Generate 200 heart-rate readings as a column vector with a mean of 72 bpm and a standard deviation of 4 bpm."
+      },
+      {
+        "label": "b",
+        "prompt": "Display the mean, standard deviation, minimum, and maximum of the readings."
+      },
+      {
+        "label": "c",
+        "prompt": "Generate 200 body temperatures uniformly distributed between 36.5 and 37.5 degrees C. Display their minimum, maximum, and mean."
+      },
+      {
+        "label": "d",
+        "prompt": "Generate 200 whole-number pain scores between 0 and 10 and display their minimum, maximum, and median."
+      },
+      {
+        "label": "e",
+        "prompt": "In a comment, explain why the sample mean and standard deviation in part b are close to, but not exactly, 72 and 4. Then explain why 0 and 10 are less likely than the other pain scores."
+      }
+    ],
+    "starterCode": "% Problem: Simulating Clinical Measurements\n% Name:\n% Date:\n\nclear; clc;\nrng(7);   % fixed seed so results repeat\n\n% a) 200 Gaussian heart rates, mean 72, std 4\n\n\n% b) Summary of the heart rates\n\n\n% c) 200 uniform temperatures between 36.5 and 37.5\n\n\n% d) 200 whole-number pain scores from 0 to 10\n\n\n% e) Comment: why are the sample values not exactly 72 and 4?\n",
+    "hints": [
+      "For Gaussian numbers, use m + s*randn(n,1), where m is the mean and s is the standard deviation.",
+      "For uniform numbers between a and b, use a + (b-a)*rand(n,1).",
+      "Wrap the uniform formula in round to get whole numbers, with a = 0 and b = 10.",
+      "A sample of 200 values is only a small random draw, so its statistics vary around the true values."
+    ],
+    "solutionCode": "rng(7);                                   % fixed seed so results repeat\n\n% a) 200 Gaussian heart-rate readings: mean 72 bpm, standard deviation 4 bpm\nhr = 72 + 4*randn(200,1);\n\n% b) Summarize the sample\nhr_mean = mean(hr)\nhr_std  = std(hr)\nhr_min  = min(hr)\nhr_max  = max(hr)\n\n% c) 200 uniform body temperatures between 36.5 and 37.5 degrees C\ntemp = 36.5 + (37.5 - 36.5)*rand(200,1);\ntemp_min  = min(temp)\ntemp_max  = max(temp)\ntemp_mean = mean(temp)\n\n% d) Whole-number pain scores from 0 to 10\npain = round(0 + (10 - 0)*rand(200,1));\npain_min    = min(pain)\npain_max    = max(pain)\npain_median = median(pain)\n\n% e) The sample mean and std are close to 72 and 4 but not equal, because each\n%    sample is only 200 random values. Larger samples get closer.\n%    Also, round gives 0 and 10 only half the probability of 1 through 9.\n",
+    "solutionExplanation": "randn gives Gaussian numbers with mean 0 and standard deviation 1, so multiplying by 4 and adding 72 sets the standard deviation and mean. rand scaled by (b - a) and shifted by a gives a uniform spread. Rounding creates integers, but 0 and 10 only collect half an interval each, so they occur about half as often as the other scores.",
+    "concept": "Scaling rand and randn",
+    "tags": [
+      "rand",
+      "randn",
+      "round",
+      "mean",
+      "std",
+      "rng"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  },
+  {
+    "id": "U2-WB-X01",
+    "unit": 2,
+    "topic": "random-numbers",
+    "difficulty": "expert",
+    "title": "A Simulated Clinic Data Set",
+    "context": "To test a patient-monitoring dashboard, build a simulated data set: 6 patients, each measured 8 times. Every patient has a resting heart rate (baseline) between 60 and 85 bpm. Each reading equals the patient's baseline plus Gaussian noise with a standard deviation of 3 bpm. Put patients in rows and measurement times in columns. Use rng(2026) at the start so your numbers repeat.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create a 6-by-1 vector baseline of uniform random values between 60 and 85, and a 6-by-8 matrix data in which every reading is the patient's baseline plus 3*randn noise."
+      },
+      {
+        "label": "b",
+        "prompt": "Find the mean and the standard deviation of each patient's readings."
+      },
+      {
+        "label": "c",
+        "prompt": "Find the patient with the highest average heart rate, and display the patient number and the average."
+      },
+      {
+        "label": "d",
+        "prompt": "Rank the patients from highest to lowest average. Display the order of the patient numbers."
+      },
+      {
+        "label": "e",
+        "prompt": "Find the average at each measurement time."
+      },
+      {
+        "label": "f",
+        "prompt": "Find the range (maximum minus minimum) for each patient."
+      },
+      {
+        "label": "g",
+        "prompt": "Compute how many standard deviations the largest single reading lies above the mean of all 48 readings."
+      }
+    ],
+    "starterCode": "% Problem: A Simulated Clinic Data Set\n% Name:\n% Date:\n\nclear; clc;\nrng(2026);   % fixed seed\n\n% a) baseline (6x1) and data (6x8)\n\n\n% b) Per-patient mean and std (patients are rows)\n\n\n% c) Patient with the highest average\n\n\n% d) Rank patients by average, highest first\n\n\n% e) Average at each time\n\n\n% f) Range for each patient\n\n\n% g) z-score of the largest reading\n",
+    "hints": [
+      "Use baseline = 60 + (85 - 60)*rand(6,1). Adding a 6-by-1 column to a 6-by-8 matrix adds each patient's baseline to every one of that patient's readings.",
+      "Patients are in rows, but mean and std work down columns, so use mean(data') and std(data').",
+      "[value, index] = max(v) returns both the largest value and its position. [sorted, order] = sort(v, 'descend') returns the sorted values and the original positions.",
+      "To use all 48 readings at once, convert the matrix to a single column with data(:), then call mean and std on it."
+    ],
+    "solutionCode": "rng(2026);                                % fixed seed so results repeat\n\n% a) 6 patients (rows) x 8 readings (columns)\nbaseline = 60 + (85 - 60)*rand(6,1);      % each patient's resting level, uniform 60-85 bpm\ndata = baseline + 3*randn(6,8);           % add Gaussian reading noise (std 3 bpm)\n\n% b) Mean and standard deviation of each patient: transpose so rows become columns\npat_mean = mean(data');                   % 1x6 row vector\npat_std  = std(data');\n\n% c) Patient with the highest average\n[best_mean, best_patient] = max(pat_mean)\n\n% d) Rank all patients from highest to lowest average\n[sorted_means, order] = sort(pat_mean, 'descend');\ndisp(order)\n\n% e) Average at each measurement time (columns)\ntime_mean = mean(data);\n\n% f) Range (max - min) for each patient\npat_range = max(data') - min(data');\n\n% g) How many standard deviations the single largest reading sits above the mean of all readings\nall_mean = mean(data(:));\nall_std  = std(data(:));\nz_max = (max(max(data)) - all_mean)/all_std\n",
+    "solutionExplanation": "The baseline vector and the noise matrix combine in one expression: every row of randn noise is shifted by that patient's baseline. After that, the questions are about direction: mean(data') and std(data') work per patient, mean(data) works per time. The second output of max and sort provides the patient number rather than the value, which is what parts c and d need. For part g, data(:) treats all readings as one data set.",
+    "concept": "Simulation and column-dominant statistics",
+    "tags": [
+      "rand",
+      "randn",
+      "mean",
+      "std",
+      "max",
+      "sort",
+      "rng"
+    ],
+    "references": [
+      "Unit 2 — Lecture 2"
+    ]
+  }
+]

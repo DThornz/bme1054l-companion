@@ -23,6 +23,11 @@ export const REVIEW_CHAPTERS = [
   // ─ Unit 1 ─
   { unit: 1, id: 'environment-basics', topic: 'environment-basics', title: 'The MATLAB Desktop & Basic Commands', keywords: ['command window', 'command history', 'workspace', 'current folder', 'help', 'pwd', 'dir', 'path', 'clc', 'clear', 'who', 'whos', 'save', 'load', 'delete', 'quit', 'exit', 'case sensitive'] },
   { unit: 1, id: 'variables-scripts', topic: 'variables-scripts', title: 'Variables, Calculations & Script Files', keywords: ['variables', 'ans', 'semicolon', 'assignment', 'comments', 'script', 'm-file', 'calculator', 'order of operations', 'abs', 'sqrt', 'exp', 'log', 'log10', 'gamma', 'ideal gas law', 'pi'] },
+
+  // ─ Unit 2 ─
+  { unit: 2, id: 'math-functions', topic: 'math-functions', title: 'Math Functions & Function Syntax', keywords: ['function syntax', 'arguments', 'outputs', 'sqrt', 'log', 'log10', 'exp', 'rem', 'round', 'floor', 'ceil', 'fix', 'gcd', 'lcm', 'isprime', 'sin', 'sind', 'radians', 'degrees'] },
+  { unit: 2, id: 'data-analysis', topic: 'data-analysis', title: 'Data Analysis Functions', keywords: ['max', 'min', 'mean', 'median', 'mode', 'std', 'sort', 'sortrows', 'cumsum', 'column dominant', 'transpose', 'size', 'numel'] },
+  { unit: 2, id: 'random-numbers', topic: 'random-numbers', title: 'Random Numbers', keywords: ['rand', 'randn', 'uniform', 'gaussian', 'normal distribution', 'scaling', 'mean', 'standard deviation', 'random integers'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

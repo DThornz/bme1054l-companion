@@ -1,0 +1,1724 @@
+{
+  "math-functions": {
+    "beginner": [
+      {
+        "id": "U2-MF-B01",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "The lecture says a built-in function call has three components. Which list names them?",
+        "options": [
+          "Name, input (argument), and output",
+          "Input, output, and a loop",
+          "Name, number of loops, and a semicolon",
+          "Name, units, and a plot"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — in sqrt(x), the name is sqrt, the argument x goes inside the parentheses, and the output is the calculated value.",
+          "Incorrect — built-in functions do not require a loop.",
+          "Incorrect — a semicolon only suppresses display; it is not a component of the function itself.",
+          "Incorrect — functions do not carry units, and they do not create plots unless they are plotting functions."
+        ],
+        "explanation": "Every built-in function has a name, one or more inputs (arguments) inside parentheses, and an output that you can store in a variable.",
+        "concept": "Parts of a function call",
+        "tags": [
+          "function syntax",
+          "arguments"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-B02",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "If x is the vector [9, 36, 16], then sqrt(x) returns the square root of each element: 3 6 4.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — sqrt works element by element, so each entry of the vector is replaced by its square root.",
+          "Incorrect — sqrt does not collapse the array into one number; the result has the same size as the input."
+        ],
+        "explanation": "True. Built-in functions accept both scalars and matrices, and a function like sqrt is applied to every element of an array.",
+        "concept": "Scalar and array arguments",
+        "tags": [
+          "sqrt",
+          "arrays"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-B03",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "In MATLAB, what does log(x) compute?",
+        "options": [
+          "The base-10 logarithm of x",
+          "The base-2 logarithm of x",
+          "The reciprocal 1/x",
+          "The natural logarithm of x (base e)"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — that is log10(x).",
+          "Incorrect — that is log2(x).",
+          "Incorrect — log has nothing to do with reciprocals.",
+          "Correct — log returns ln(x), as in most programming languages."
+        ],
+        "explanation": "log is the natural logarithm. log10 and log2 give base-10 and base-2 logarithms, and MATLAB has no built-in function for any other base.",
+        "concept": "Logarithm functions",
+        "commonMistakes": [
+          "Using log(x) when the common (base-10) logarithm is needed."
+        ],
+        "tags": [
+          "log",
+          "log10",
+          "log2"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-B04",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "understand",
+        "question": "What does this code display?",
+        "code": "rem(25, 4)",
+        "language": "matlab",
+        "options": [
+          "6",
+          "1",
+          "6.25",
+          "0.25"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — 6 is the quotient, but rem returns the remainder.",
+          "Correct — 25 divided by 4 is 6 with a remainder of 1.",
+          "Incorrect — rem does not return the decimal quotient.",
+          "Incorrect — that is the fractional part of the quotient, not the remainder."
+        ],
+        "explanation": "rem(x, y) returns the remainder of x/y. Since 25 = 6*4 + 1, the remainder is 1.",
+        "concept": "The rem function",
+        "tags": [
+          "rem",
+          "two inputs"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-B05",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each expression to its result.",
+        "options": [
+          "abs(-3)",
+          "sign(-8)",
+          "floor(-8.6)",
+          "ceil(-8.6)"
+        ],
+        "matchOptions": [
+          "-8",
+          "3",
+          "-9",
+          "-1"
+        ],
+        "correctAnswer": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "explanation": "abs removes the sign (3). sign returns -1 for a negative number. floor rounds toward negative infinity (-9). ceil rounds toward positive infinity (-8).",
+        "concept": "abs, sign, floor, ceil",
+        "tags": [
+          "abs",
+          "sign",
+          "floor",
+          "ceil"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-B06",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "In MATLAB, what value does the number 5e3 represent?",
+        "options": [
+          "125, because 5e3 means 5^3",
+          "5000",
+          "About 100.43, because 5e3 means 5*exp(3)",
+          "0.005"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the e in 5e3 is scientific notation, not a power.",
+          "Correct — 5e3 is scientific notation for 5 × 10^3.",
+          "Incorrect — 5*exp(3) is a different expression; exp(x) raises e to a power.",
+          "Incorrect — that would be 5e-3."
+        ],
+        "explanation": "5e3 is scientific notation for 5 × 10³ = 5000. To raise e to a power in MATLAB, use exp, for example exp(3).",
+        "concept": "Scientific notation vs. exp",
+        "commonMistakes": [
+          "Reading 5e3 as 5 times e cubed instead of 5 times ten cubed."
+        ],
+        "tags": [
+          "exp",
+          "scientific notation"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U2-MF-I01",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the MATLAB expression for |ln(x)| using abs and the natural logarithm function.",
+        "acceptableAnswers": [
+          "abs(log(x))",
+          "abs(log(x));"
+        ],
+        "correctAnswer": "abs(log(x))",
+        "explanation": "The natural logarithm in MATLAB is log, so |ln(x)| is abs(log(x)).",
+        "concept": "Combining functions",
+        "hint": "The function named ln in algebra is called log in MATLAB.",
+        "commonMistakes": [
+          "Writing ln(x), which is not a MATLAB function."
+        ],
+        "tags": [
+          "abs",
+          "log"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-I02",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "MATLAB has no log4 function. Write an expression, using log (natural logarithm), that calculates log base 4 of 33.",
+        "acceptableAnswers": [
+          "log(33)/log(4)",
+          "log10(33)/log10(4)",
+          "log2(33)/log2(4)",
+          "log2(33)/2",
+          "log(33)/log(4);",
+          "log10(33)/log10(4);",
+          "log2(33)/log2(4);",
+          "log2(33)/2;"
+        ],
+        "correctAnswer": "log(33)/log(4)",
+        "explanation": "Use the change-of-base rule log_4(33) = log(33)/log(4). Any base works in numerator and denominator as long as both use the same one; the result is about 2.5222.",
+        "concept": "Change of base",
+        "hint": "Divide the logarithm of 33 by the logarithm of 4, both in the same base.",
+        "commonMistakes": [
+          "Writing log(33, 4) or log4(33); neither is valid MATLAB."
+        ],
+        "tags": [
+          "log",
+          "change of base"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-I03",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which function turns the vector x = [-4.2, -3.51, 2.1, 5.6] into [-5, -4, 2, 5]?",
+        "options": [
+          "ceil(x)",
+          "round(x)",
+          "fix(x)",
+          "floor(x)"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — ceil rounds toward positive infinity and gives [-4 -3 3 6].",
+          "Incorrect — round goes to the nearest integer and gives [-4 -4 2 6].",
+          "Incorrect — fix truncates toward zero and gives [-4 -3 2 5].",
+          "Correct — floor rounds toward negative infinity: -4.2 becomes -5, -3.51 becomes -4, 2.1 becomes 2, and 5.6 becomes 5."
+        ],
+        "explanation": "floor always rounds toward negative infinity, so negative numbers move down (-4.2 becomes -5) and positive numbers lose their fractional part.",
+        "concept": "Rounding functions",
+        "tags": [
+          "floor",
+          "ceil",
+          "round",
+          "fix"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-I04",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Using lcm, find the least common multiple of 134 and 12.",
+        "correctAnswer": {
+          "value": 804,
+          "tolerance": 0
+        },
+        "explanation": "lcm(134, 12) returns 804. Since gcd(134, 12) = 2, the least common multiple is 134*12/2 = 804.",
+        "concept": "lcm and gcd",
+        "hint": "Call lcm(134, 12) in MATLAB.",
+        "tags": [
+          "lcm",
+          "gcd",
+          "discrete math"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-I05",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "a = [4, 2, 7; 1, 5, 6];\n[rows, cols] = size(a);\ndisp(cols)",
+        "language": "matlab",
+        "options": [
+          "3",
+          "2",
+          "6",
+          "[2 3]"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the matrix has 3 columns, and the second output of size is the column count.",
+          "Incorrect — that is the number of rows.",
+          "Incorrect — that is the total number of elements, which numel would give.",
+          "Incorrect — disp(cols) shows only the single value stored in cols."
+        ],
+        "explanation": "[rows, cols] = size(a) stores the row count (2) in rows and the column count (3) in cols, so disp(cols) shows 3.",
+        "concept": "Multiple outputs of size",
+        "tags": [
+          "size",
+          "multiple outputs"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-I06",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which expressions return 0.5 (to four decimal places)? Select all that apply.",
+        "options": [
+          "sind(30)",
+          "sin(30)",
+          "sin(pi/6)",
+          "asin(0.5)"
+        ],
+        "correctAnswer": [
+          0,
+          2
+        ],
+        "explanation": "sind(30) takes degrees and sin(pi/6) takes radians, and both equal 0.5. sin(30) treats 30 as radians and returns -0.9880. asin(0.5) is the inverse function and returns the angle 0.5236 radians.",
+        "concept": "Degrees vs. radians",
+        "commonMistakes": [
+          "Passing an angle in degrees to sin."
+        ],
+        "tags": [
+          "sin",
+          "sind",
+          "radians"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U2-MF-A01",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code should give the height of a ramp that is 3 m long and inclined at 20 degrees. The result is wrong. What is the problem?",
+        "code": "ramp_length = 3;\nh = ramp_length*sin(20)",
+        "language": "matlab",
+        "options": [
+          "The ramp length must be entered in centimeters.",
+          "sin cannot take a scalar argument.",
+          "sin works in radians, so 20 was treated as 20 radians. Use sind(20) to work in degrees.",
+          "The multiplication needs the .* operator."
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — the unit of length does not change the angle problem; the code already uses meters consistently.",
+          "Incorrect — sin accepts scalars and arrays.",
+          "Correct — sin(20) is 0.9129, the sine of 20 radians, so the height comes out as 2.7388 m instead of the correct value.",
+          "Incorrect — both quantities are scalars, so * is fine."
+        ],
+        "explanation": "sin works in radians. sin(20) is 0.9129, so the code returns 2.7388, which is nearly the full ramp length. The correct code is h = ramp_length*sind(20), which gives 1.0261 m.",
+        "concept": "Degrees vs. radians",
+        "hint": "Check the unit that sin expects for its argument.",
+        "tags": [
+          "sind",
+          "degrees",
+          "debugging"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-A02",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "x = -4:2:4;\nrem(x, 3)",
+        "language": "matlab",
+        "options": [
+          "2 1 0 2 1",
+          "1 2 0 2 1",
+          "-1 -2 0 2 1",
+          "-1 -2 0 -2 -1"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that is what mod returns; rem keeps the sign of the dividend.",
+          "Incorrect — the first two entries do not match any remainder of -4 and -2 divided by 3.",
+          "Correct — the remainder has the same sign as the dividend: rem(-4,3) = -1, rem(-2,3) = -2, rem(0,3) = 0, rem(2,3) = 2, rem(4,3) = 1.",
+          "Incorrect — the last two values are the remainders of 2 and 4, which are positive."
+        ],
+        "explanation": "rem(x, y) keeps the sign of x. Negative dividends give negative remainders, so -4 and -2 give -1 and -2.",
+        "concept": "rem with negative numbers",
+        "tags": [
+          "rem",
+          "arrays"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-A03",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "Let x = [-4 -2 0 2 4]. Which statement about log(x) is correct?",
+        "options": [
+          "The negative elements give complex results, and log(0) is -Inf.",
+          "MATLAB returns an error because the vector contains non-positive values.",
+          "Every element returns 0 for undefined inputs.",
+          "The negative elements return NaN."
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — log of a negative number has an imaginary part of pi, and log(0) is minus infinity.",
+          "Incorrect — MATLAB does not stop; it returns complex numbers and -Inf.",
+          "Incorrect — MATLAB does not substitute 0.",
+          "Incorrect — log of a negative number is complex, not NaN."
+        ],
+        "explanation": "log(-4) = 1.3863 + 3.1416i, log(0) = -Inf, and the positive elements give ordinary real logarithms. No error is raised, so check your data before taking logarithms.",
+        "concept": "Logarithms of non-positive numbers",
+        "tags": [
+          "log",
+          "complex"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-A04",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "Which expression returns the real cube root of -8?",
+        "options": [
+          "(-8)^(1/3)",
+          "sqrt(-8)",
+          "log(-8)/3",
+          "nthroot(-8, 3)"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — this returns 1.0000 + 1.7321i, one of the three complex cube roots.",
+          "Incorrect — that is the square root, and it is complex.",
+          "Incorrect — this is a logarithm divided by 3, not a cube root.",
+          "Correct — nthroot returns the real root of the requested order and gives -2."
+        ],
+        "explanation": "nthroot(x, n) returns the real nth root. Raising a negative number to the power 1/3 returns a complex root instead. Both are legitimate cube roots of -8.",
+        "concept": "nthroot vs. the ^ operator",
+        "tags": [
+          "nthroot",
+          "complex"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U2-MF-X01",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "Using the functions from this unit, how many prime numbers are there between 0 and 134?",
+        "correctAnswer": {
+          "value": 32,
+          "tolerance": 0
+        },
+        "explanation": "numel(primes(134)) returns 32. The lecture example confirms 134 is not prime (isprime(134) returns 0) and primes(134) lists 32 primes up to 131.",
+        "concept": "primes, isprime",
+        "hint": "primes(n) returns a row vector; count its elements with numel or length.",
+        "tags": [
+          "primes",
+          "isprime",
+          "numel"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-X02",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "A ramp is 6 m long and rises 1.2 m. Using sind(angle) = rise/length, what is the angle of the ramp in degrees? Give your answer to two decimal places.",
+        "correctAnswer": {
+          "value": 11.54,
+          "tolerance": 0.01
+        },
+        "explanation": "The angle is asind(1.2/6) = asind(0.2), which is 11.5370 degrees. asind returns degrees directly.",
+        "concept": "Inverse trigonometric functions in degrees",
+        "hint": "Use asind, not asin, so the answer is in degrees.",
+        "tags": [
+          "asind",
+          "degrees"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-MF-X03",
+        "unit": 2,
+        "topic": "math-functions",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A syringe holds 2 mL, and a patient needs 7.2 mL in total. Which expression gives the number of syringes you must prepare so the full volume is covered?",
+        "options": [
+          "round(7.2/2)",
+          "ceil(7.2/2)",
+          "floor(7.2/2)",
+          "fix(7.2/2)"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — round(3.6) is 4 here, but round would give 3 for 6.8 mL, leaving the dose short.",
+          "Correct — ceil always rounds up, so any partial syringe counts as a whole one: ceil(3.6) = 4.",
+          "Incorrect — floor(3.6) = 3 syringes would leave 1.2 mL uncovered.",
+          "Incorrect — fix truncates toward zero, so fix(3.6) = 3 and the dose would again be short."
+        ],
+        "explanation": "When a partial unit still needs a whole unit, round up with ceil. round happens to work for 7.2 but fails whenever the fractional part is below 0.5.",
+        "concept": "Choosing a rounding function",
+        "tags": [
+          "ceil",
+          "round",
+          "floor",
+          "fix"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ]
+  },
+  "data-analysis": {
+    "beginner": [
+      {
+        "id": "U2-DA-B01",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "For the matrix x = [1 5 3; 2 4 6], what does mean(x) return?",
+        "options": [
+          "A single number: the mean of all six values",
+          "A row vector holding the mean of each column: 1.5 4.5 4.5",
+          "A column vector holding the mean of each row",
+          "An error, because mean only accepts vectors"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — mean applied to a matrix works column by column, not over everything.",
+          "Correct — MATLAB treats each column as one data set and returns one mean per column.",
+          "Incorrect — that needs the matrix to be transposed first.",
+          "Incorrect — mean accepts matrices."
+        ],
+        "explanation": "mean(x) computes the mean of each column and returns a row vector. For a single value of the whole matrix, apply the function twice or reshape the data.",
+        "concept": "Column-wise statistics",
+        "tags": [
+          "mean",
+          "columns"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-B02",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "MATLAB is column dominant: when a function can work on columns or rows, it works on columns first.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — Data-analysis functions such as max, mean, and sort act on each column of a matrix unless told otherwise.",
+          "Incorrect — The default direction is down the columns, not across the rows."
+        ],
+        "explanation": "True. To evaluate rows, transpose the matrix with the single quote ('), as in max(x').",
+        "concept": "Column-dominant behavior",
+        "tags": [
+          "columns",
+          "transpose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-B03",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which function returns the total number of elements in a matrix?",
+        "options": [
+          "size",
+          "length",
+          "sum",
+          "numel"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — size returns the number of rows and columns.",
+          "Incorrect — length returns the largest dimension, not the element count.",
+          "Incorrect — sum adds the values; it does not count them.",
+          "Correct — numel counts every element: a 2-by-3 matrix has numel = 6."
+        ],
+        "explanation": "numel gives the number of elements. size gives [rows cols] and length gives the largest dimension.",
+        "concept": "numel vs. size vs. length",
+        "tags": [
+          "numel",
+          "size",
+          "length"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-B04",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each function to what it returns for a vector.",
+        "options": [
+          "mode",
+          "median",
+          "std",
+          "cumsum"
+        ],
+        "matchOptions": [
+          "The middle value",
+          "A running total",
+          "The most frequent value",
+          "The spread of values around the mean"
+        ],
+        "correctAnswer": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "explanation": "mode gives the most frequent value, median the middle value, std the standard deviation, and cumsum the cumulative (running) sums.",
+        "concept": "Common data-analysis functions",
+        "tags": [
+          "mode",
+          "median",
+          "std",
+          "cumsum"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-B05",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "understand",
+        "question": "What does this code display?",
+        "code": "x = [1, 5, 3];\nsort(x, 'descend')",
+        "language": "matlab",
+        "options": [
+          "5 3 1",
+          "1 3 5",
+          "3 5 1",
+          "1 5 3"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the 'descend' option sorts from largest to smallest.",
+          "Incorrect — that is the ascending order, the default.",
+          "Incorrect — the values are not in any sorted order.",
+          "Incorrect — that is the original, unsorted vector."
+        ],
+        "explanation": "sort(x, 'descend') returns the elements from largest to smallest: 5 3 1.",
+        "concept": "sort with 'descend'",
+        "tags": [
+          "sort",
+          "descend"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U2-DA-I01",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A patient's fasting blood glucose was measured on ten mornings: 92, 105, 98, 110, 101, 95, 98, 104, 97, 103 mg/dL. What is the mean glucose?",
+        "correctAnswer": {
+          "value": 100.3,
+          "tolerance": 0.01
+        },
+        "explanation": "mean(data) = 1003/10 = 100.3 mg/dL.",
+        "concept": "mean of a vector",
+        "hint": "Store the values in a vector and call mean.",
+        "tags": [
+          "mean",
+          "glucose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-I02",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For the same ten glucose readings (92, 105, 98, 110, 101, 95, 98, 104, 97, 103), what is the standard deviation? Give your answer to four decimal places.",
+        "correctAnswer": {
+          "value": 5.3344,
+          "tolerance": 0.001
+        },
+        "explanation": "std(data) returns 5.3344. MATLAB's std divides by n-1, which is the usual choice for a sample.",
+        "concept": "Standard deviation",
+        "hint": "Use std(data).",
+        "tags": [
+          "std",
+          "glucose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-I03",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "x = [23, 34, 17; 5, 8, 12; 30, 14, 23];\nmean(x)",
+        "language": "matlab",
+        "options": [
+          "24.6667 8.3333 22.3333",
+          "23 14 17",
+          "19.3333 18.6667 17.3333",
+          "19.4444"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — those are the means of the three rows, not the columns.",
+          "Incorrect — those are the medians of the columns.",
+          "Correct — mean works on each column: (23+5+30)/3, (34+8+14)/3, and (17+12+23)/3.",
+          "Incorrect — that is a single value; mean(x) returns one mean per column."
+        ],
+        "explanation": "mean(x) returns a row vector with the mean of each column: 19.3333, 18.6667, and 17.3333.",
+        "concept": "Column means",
+        "tags": [
+          "mean",
+          "matrix"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-I04",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "x = [23, 34, 17; 5, 8, 12; 30, 14, 23];\nmedian(x')",
+        "language": "matlab",
+        "options": [
+          "23 14 17",
+          "5 8 12",
+          "23 8 23",
+          "17 12 14"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that is median(x), the medians of the columns.",
+          "Incorrect — those are the entries of the second row.",
+          "Correct — transposing makes the rows into columns, so median(x') returns the median of each row of x.",
+          "Incorrect — that is not a median of any row or column."
+        ],
+        "explanation": "x' turns the rows into columns, so median(x') returns the median of each original row: 23, 8, and 23.",
+        "concept": "Row statistics via transpose",
+        "tags": [
+          "median",
+          "transpose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-I05",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "x is a matrix. Write one MATLAB expression that uses the transpose operator to return the maximum value in each row of x.",
+        "acceptableAnswers": [
+          "max(x')",
+          "max(x.')",
+          "max(transpose(x))",
+          "max(x');",
+          "max(x.');",
+          "max(transpose(x));"
+        ],
+        "correctAnswer": "max(x')",
+        "explanation": "max(x') transposes x so each row becomes a column, and max then works down the columns. The result is a row vector with one maximum per original row.",
+        "concept": "Row maxima",
+        "hint": "Transposing swaps rows and columns, and max works column by column.",
+        "tags": [
+          "max",
+          "transpose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-I06",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "x is a 3-by-3 matrix. Which expressions return a single number? Select all that apply.",
+        "options": [
+          "min(min(x))",
+          "mean(x)",
+          "sum(sum(x))",
+          "numel(x)"
+        ],
+        "correctAnswer": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "min(min(x)) and sum(sum(x)) apply the function twice, first down the columns and then across the resulting row. numel(x) is a single count. mean(x) returns one value per column.",
+        "concept": "Reducing a matrix to a scalar",
+        "tags": [
+          "min",
+          "sum",
+          "numel"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U2-DA-A01",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "x = [23, 34, 17; 5, 8, 12; 30, 14, 23];\n[a, b] = min(x);\ndisp(b)",
+        "language": "matlab",
+        "options": [
+          "2 2 2",
+          "1 1 2",
+          "5 8 12",
+          "2"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the second output of min is the row position of each column's minimum: row 2 in all three columns.",
+          "Incorrect — those are not row positions of the column minima.",
+          "Incorrect — those are the minimum values, stored in a, not the positions.",
+          "Incorrect — the output is one position per column."
+        ],
+        "explanation": "[a, b] = min(x) returns the minimum of each column in a (5 8 12) and its row position in b (2 2 2).",
+        "concept": "Multiple outputs of min",
+        "tags": [
+          "min",
+          "multiple outputs"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-A02",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The goal is the mean of each row of the matrix data. This code runs without error but returns the wrong thing. What fix is needed?",
+        "code": "data = [4 6 8; 10 12 14];\nrow_means = mean(data)",
+        "language": "matlab",
+        "options": [
+          "Nothing is wrong; mean returns row means for a matrix.",
+          "Replace mean with median.",
+          "Add a semicolon after mean(data).",
+          "Replace mean(data) with mean(data'), because MATLAB works column by column."
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — mean returns column means for a matrix.",
+          "Incorrect — median is a different statistic and has the same column-first behavior.",
+          "Incorrect — a semicolon only hides the display.",
+          "Correct — mean(data) averages each column; transposing first makes rows into columns."
+        ],
+        "explanation": "mean(data) returns the column means. Using mean(data') gives the mean of each row (returned as a row vector).",
+        "concept": "Column-dominant behavior",
+        "tags": [
+          "mean",
+          "transpose",
+          "debugging"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-A03",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "x = [1 5 3; 2 4 6];\ncumsum(x)",
+        "language": "matlab",
+        "options": [
+          "[1 6 9; 2 6 12]",
+          "[1 5 3; 3 9 9]",
+          "[3 9 9]",
+          "[1 5 3; 2 4 6]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that would be a running total across each row.",
+          "Correct — cumsum on a matrix accumulates down each column: the second row is the sum of rows 1 and 2.",
+          "Incorrect — cumsum returns a matrix the same size as the input.",
+          "Incorrect — that is the input, unchanged."
+        ],
+        "explanation": "cumsum on a matrix accumulates down each column: [1 5 3] stays, and the second row becomes [1+2, 5+4, 3+6] = [3 9 9].",
+        "concept": "cumsum on a matrix",
+        "tags": [
+          "cumsum",
+          "columns"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-A04",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "x = [3 1 2; 1 9 3; 4 3 6]. What is the difference between sort(x) and sortrows(x)?",
+        "options": [
+          "There is no difference for a matrix.",
+          "sort(x) sorts each column independently and breaks the rows apart. sortrows(x) reorders whole rows by the first column.",
+          "sort(x) sorts rows. sortrows(x) sorts each column.",
+          "sortrows(x) sorts in descending order."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the two produce different matrices here.",
+          "Correct — sort(x) gives [1 1 2; 3 3 3; 4 9 6], while sortrows(x) gives [1 9 3; 3 1 2; 4 3 6].",
+          "Incorrect — this reverses the two functions.",
+          "Incorrect — the default order is ascending."
+        ],
+        "explanation": "sort works on each column independently, so values from different rows get mixed. sortrows moves entire rows, keeping each row intact, and uses column 1 as the sorting key unless you give another.",
+        "concept": "sort vs. sortrows",
+        "tags": [
+          "sort",
+          "sortrows"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U2-DA-X01",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "The matrix data stores heart-rate readings: each row is one patient and each column is one measurement time. Which code returns the average heart rate of each patient?",
+        "options": [
+          "mean(data)",
+          "sum(data)/numel(data)",
+          "mean(mean(data))",
+          "mean(data')"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — this averages each column, so it gives the average at each time across patients.",
+          "Incorrect — this divides the column sums by the total element count, which is not an average.",
+          "Incorrect — this gives a single overall average, not one per patient.",
+          "Correct — transposing turns each patient's readings into a column, and mean returns one average per patient."
+        ],
+        "explanation": "Because MATLAB works column by column, transpose first so each patient's readings form a column. mean(data') returns one mean per patient.",
+        "concept": "Choosing the right direction",
+        "tags": [
+          "mean",
+          "transpose"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-X02",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "For the ten glucose readings 92, 105, 98, 110, 101, 95, 98, 104, 97, 103, the maximum reading is how many standard deviations above the mean? That is, compute (max(data) - mean(data)) / std(data). Give your answer to three decimal places.",
+        "correctAnswer": {
+          "value": 1.818,
+          "tolerance": 0.005
+        },
+        "explanation": "max = 110, mean = 100.3, and std = 5.3344, so (110 - 100.3)/5.3344 = 1.8184.",
+        "concept": "Combining statistics functions",
+        "hint": "Store the data in a vector, then combine max, mean, and std in one expression.",
+        "tags": [
+          "max",
+          "mean",
+          "std"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-DA-X03",
+        "unit": 2,
+        "topic": "data-analysis",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "analyze",
+        "question": "To find the smallest value in a matrix and the column where it occurs, put these steps in order.",
+        "options": [
+          "Store the matrix in x",
+          "Run [a, b] = min(x) to get the minimum of every column in a",
+          "Run [c, d] = min(a) on the row vector of column minima",
+          "Read c as the minimum of the entire matrix and d as the column where it occurs"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The first min reduces the matrix to one value per column. A second min on that row vector gives the overall minimum (c) and its position in that vector (d), which is the column number.",
+        "concept": "Finding a minimum and its column",
+        "tags": [
+          "min",
+          "multiple outputs"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ]
+  },
+  "random-numbers": {
+    "beginner": [
+      {
+        "id": "U2-RN-B01",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What does the rand function generate?",
+        "options": [
+          "Uniformly distributed numbers between 0 and 1",
+          "Gaussian numbers with mean 0 and standard deviation 1",
+          "Random integers from 1 to 10",
+          "Numbers between -1 and 1"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — rand returns values spread evenly between 0 and 1.",
+          "Incorrect — that is randn.",
+          "Incorrect — rand returns decimals, not integers.",
+          "Incorrect — rand never returns negative values."
+        ],
+        "explanation": "rand generates uniform random numbers between 0 and 1.",
+        "concept": "rand",
+        "tags": [
+          "rand",
+          "uniform"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-B02",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What mean and standard deviation do the numbers from randn have?",
+        "options": [
+          "Mean 1 and standard deviation 0",
+          "Mean 0.5 and standard deviation 1",
+          "Mean 0 and standard deviation 1",
+          "Mean 0 and standard deviation 0.5"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — a standard deviation of 0 would give identical values.",
+          "Incorrect — 0.5 is the mean of rand, not randn.",
+          "Correct — randn generates standard Gaussian numbers.",
+          "Incorrect — the standard deviation of randn is 1."
+        ],
+        "explanation": "randn returns Gaussian (normal) numbers with a mean of 0 and a standard deviation of 1.",
+        "concept": "randn",
+        "tags": [
+          "randn",
+          "Gaussian"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-B03",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "rand(3, 2) returns a matrix with 3 rows and 2 columns.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — The first input is the number of rows and the second is the number of columns.",
+          "Incorrect — m and n are rows and columns in that order."
+        ],
+        "explanation": "True. rand(m, n) returns an m-by-n matrix of uniform random numbers.",
+        "concept": "Size arguments of rand",
+        "tags": [
+          "rand",
+          "size"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-B04",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Every number returned by randn is guaranteed to lie between 0 and 1.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — That describes rand, not randn.",
+          "Correct — Gaussian numbers are centered on 0 and can be negative or larger than 1."
+        ],
+        "explanation": "False. randn returns values from a normal distribution with mean 0, so many are negative and some are larger than 1. For example, randn(2) can return -0.4326.",
+        "concept": "Range of Gaussian numbers",
+        "commonMistakes": [
+          "Assuming that Gaussian random numbers are limited to the interval 0 to 1."
+        ],
+        "tags": [
+          "randn",
+          "Gaussian"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-B05",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "understand",
+        "question": "What does this code display?",
+        "code": "size(rand(3, 2))",
+        "language": "matlab",
+        "options": [
+          "2 3",
+          "6",
+          "3 2",
+          "1 6"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — rand(m, n) has m rows first.",
+          "Incorrect — that is the number of elements, but size returns two numbers.",
+          "Correct — the matrix has 3 rows and 2 columns.",
+          "Incorrect — rand(3, 2) is not a row vector."
+        ],
+        "explanation": "rand(3,2) is a 3-by-2 matrix, so size returns 3 2. The random values themselves change every time but the size is fixed.",
+        "concept": "Size of random matrices",
+        "tags": [
+          "rand",
+          "size"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U2-RN-I01",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write an expression that returns a row vector of 8 uniform random numbers between 2 and 5.",
+        "acceptableAnswers": [
+          "2+(5-2)*rand(1,8)",
+          "2+3*rand(1,8)",
+          "3*rand(1,8)+2",
+          "(5-2)*rand(1,8)+2",
+          "2+(5-2)*rand(1,8);",
+          "2+3*rand(1,8);",
+          "3*rand(1,8)+2;",
+          "(5-2)*rand(1,8)+2;",
+          "2+rand(1,8)*3",
+          "rand(1,8)*3+2",
+          "2+rand(1,8)*(5-2)",
+          "rand(1,8)*(5-2)+2",
+          "2+rand(1,8)*3;",
+          "rand(1,8)*3+2;",
+          "2+rand(1,8)*(5-2);",
+          "rand(1,8)*(5-2)+2;"
+        ],
+        "correctAnswer": "2+(5-2)*rand(1,8)",
+        "explanation": "To scale rand to the interval [a, b], use a + (b-a)*rand. With a = 2 and b = 5, that is 2 + 3*rand(1,8).",
+        "concept": "Uniform numbers on [a, b]",
+        "hint": "Use a + (b-a)*rand(1,n).",
+        "tags": [
+          "rand",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-I02",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write an expression that returns a row vector of 10 Gaussian random numbers with a mean of 8 and a standard deviation of 1.5.",
+        "acceptableAnswers": [
+          "8+1.5*randn(1,10)",
+          "1.5*randn(1,10)+8",
+          "8+1.5*randn(1,10);",
+          "1.5*randn(1,10)+8;",
+          "8+randn(1,10)*1.5",
+          "randn(1,10)*1.5+8",
+          "8+randn(1,10)*1.5;",
+          "randn(1,10)*1.5+8;"
+        ],
+        "correctAnswer": "8+1.5*randn(1,10)",
+        "explanation": "Use m + s*randn with m = 8 and s = 1.5. Choose (1,10) as the size to get a row vector.",
+        "concept": "Gaussian numbers with given mean and std",
+        "hint": "Multiply randn by the standard deviation, then add the mean.",
+        "tags": [
+          "randn",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-I03",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "What does round(10+(20-10)*rand(2,1)) return?",
+        "options": [
+          "A 2-by-1 column of random integers between 10 and 20",
+          "A 1-by-2 row of numbers between 0 and 1",
+          "A 2-by-2 matrix of integers",
+          "Two decimals between 10 and 20"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — scaling puts the values between 10 and 20, and round makes them integers.",
+          "Incorrect — rand(2,1) is a column, and the scaling changes the range.",
+          "Incorrect — rand(2,1) has one column.",
+          "Incorrect — round turns decimals into integers."
+        ],
+        "explanation": "10+(20-10)*rand(2,1) gives a column of two uniform values between 10 and 20, and round converts them to integers.",
+        "concept": "Random integers",
+        "tags": [
+          "rand",
+          "round"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-I04",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which expression returns a 100-by-1 column vector of Gaussian random numbers with a mean of 50 and a standard deviation of 10?",
+        "options": [
+          "50+10*rand(100,1)",
+          "10+50*randn(100,1)",
+          "randn(100,1)*50+10",
+          "50+10*randn(100,1)"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — rand gives uniform values between 50 and 60.",
+          "Incorrect — this has a mean of 10 and a standard deviation of 50.",
+          "Incorrect — the mean and standard deviation are swapped.",
+          "Correct — randn has mean 0 and std 1; multiplying by 10 and adding 50 gives mean 50 and std 10."
+        ],
+        "explanation": "Use m + s*randn(n,1): the multiplier is the standard deviation and the added constant is the mean.",
+        "concept": "Mean and standard deviation scaling",
+        "tags": [
+          "randn",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-I05",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The values of -3 + (9 - (-3))*rand(1,5) are uniform numbers between -3 and what upper limit?",
+        "correctAnswer": {
+          "value": 9,
+          "tolerance": 0
+        },
+        "explanation": "a + (b-a)*rand produces values between a and b. Here a = -3 and b = 9, because -3 + 12*rand ranges up to -3 + 12 = 9.",
+        "concept": "Range of a + (b-a)*rand",
+        "tags": [
+          "rand",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-I06",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which commands return a 4-by-1 column vector? Select all that apply.",
+        "options": [
+          "rand(4, 1)",
+          "randn(4, 1)",
+          "rand(1, 4)",
+          "rand(4)"
+        ],
+        "correctAnswer": [
+          0,
+          1
+        ],
+        "explanation": "rand(4,1) and randn(4,1) have 4 rows and 1 column. rand(1,4) is a row vector, and rand(4) is a 4-by-4 matrix.",
+        "concept": "Shape of random arrays",
+        "tags": [
+          "rand",
+          "randn",
+          "size"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U2-RN-A01",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "A student wants 5 uniform random numbers between 10 and 20, but the values reach nearly 30. What is the problem with this code?",
+        "code": "x = 10 + 20*rand(1, 5)",
+        "language": "matlab",
+        "options": [
+          "rand cannot be multiplied.",
+          "The multiplier should be the width of the interval (20-10), not 20.",
+          "The number 10 should be added after rounding.",
+          "rand(1,5) should be randn(1,5)."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — scaling rand by multiplication is how ranges are set.",
+          "Correct — 10 + 20*rand spans 10 to 30; the width of the interval is b - a = 10.",
+          "Incorrect — rounding is not needed for decimals.",
+          "Incorrect — randn would give a bell-shaped distribution, not a uniform one."
+        ],
+        "explanation": "The general formula is a + (b-a)*rand. Using the upper limit instead of the width stretches the range to 20 wide. The fix is x = 10 + (20-10)*rand(1,5).",
+        "concept": "Uniform scaling",
+        "tags": [
+          "rand",
+          "debugging"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-A02",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A student simulates a six-sided die with round(1+(6-1)*rand). What is wrong with this approach?",
+        "options": [
+          "Nothing; each integer from 1 to 6 is equally likely.",
+          "The outputs 1 and 6 occur only half as often as 2 through 5.",
+          "It can return 0 and 7.",
+          "It returns decimals, because round does not change the data."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the end values come from half-width intervals.",
+          "Correct — values from 1 to 1.5 round to 1 and values from 5.5 to 6 round to 6, each covering half an interval.",
+          "Incorrect — values stay between 1 and 6.",
+          "Incorrect — round converts to integers."
+        ],
+        "explanation": "round maps [1, 1.5) to 1 and [5.5, 6] to 6, which are half-width intervals, while each of 2 through 5 gets a full interval of width 1. The ends are therefore less likely. The same behavior affects the lecture's integer example.",
+        "concept": "Rounding scaled random numbers",
+        "tags": [
+          "rand",
+          "round",
+          "analysis"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-A03",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "s = 0;\nx = 7 + s*randn(1, 4)",
+        "language": "matlab",
+        "options": [
+          "An error, because s = 0 is not allowed",
+          "Four different Gaussian numbers around 7",
+          "0 0 0 0",
+          "The same four values each time: 7 7 7 7"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — 0 is a valid multiplier.",
+          "Incorrect — a scale of 0 means no spread.",
+          "Incorrect — the constant 7 is still added.",
+          "Correct — with a scale of 0, the random part is multiplied away."
+        ],
+        "explanation": "7 + s*randn(1,4) with s = 0 is 7 + 0 = 7 for every element. The standard deviation controls the spread, and a spread of 0 removes the randomness.",
+        "concept": "Role of the standard deviation",
+        "tags": [
+          "randn",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-A04",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "About what fraction of the numbers from randn fall within one standard deviation of the mean (between -1 and 1)?",
+        "options": [
+          "About 68%",
+          "About 50%",
+          "About 34%",
+          "About 95%"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — 34.13% + 34.13% = 68.26% of values fall between -1 and 1.",
+          "Incorrect — 50% would be the area on one side of zero, from 0 to infinity.",
+          "Incorrect — 34.13% is the area on one side of the mean only.",
+          "Incorrect — that is the fraction within two standard deviations."
+        ],
+        "explanation": "For a normal distribution, about 34.13% of values lie in each of the two bands next to the mean, so 68.26% of values fall within one standard deviation.",
+        "concept": "The Gaussian distribution",
+        "tags": [
+          "randn",
+          "normal distribution"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U2-RN-X01",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You want a simulated data set of 200 resting heart-rate readings with a mean of 72 bpm and a standard deviation of 4 bpm. Which code is correct?",
+        "options": [
+          "72+4*rand(200,1)",
+          "4+72*randn(200,1)",
+          "72+4*randn(200,1)",
+          "72*4*randn(200,1)"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — this is uniform between 72 and 76, not Gaussian.",
+          "Incorrect — the mean and standard deviation are swapped.",
+          "Correct — randn scaled by the standard deviation 4 and shifted by the mean 72.",
+          "Incorrect — this has mean 0 and a standard deviation of 288."
+        ],
+        "explanation": "m + s*randn(n,1) gives n Gaussian values with mean m and standard deviation s, so use 72+4*randn(200,1).",
+        "concept": "Simulating Gaussian data",
+        "tags": [
+          "randn",
+          "simulation"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-X02",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "round(10+(20-10)*rand) can return integers from 10 to 20. How many different integer values are possible?",
+        "correctAnswer": {
+          "value": 11,
+          "tolerance": 0
+        },
+        "explanation": "The integers 10, 11, 12, ..., 20 make 11 values. The two end values 10 and 20 each have half the probability of the others.",
+        "concept": "Counting the outputs of a random integer formula",
+        "tags": [
+          "rand",
+          "round"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      },
+      {
+        "id": "U2-RN-X03",
+        "unit": 2,
+        "topic": "random-numbers",
+        "difficulty": "expert",
+        "type": "code-entry",
+        "cognitiveLevel": "create",
+        "question": "Write one expression that returns a 5-by-1 column vector of uniform random numbers between -1 and 1.",
+        "acceptableAnswers": [
+          "-1+2*rand(5,1)",
+          "2*rand(5,1)-1",
+          "-1+(1-(-1))*rand(5,1)",
+          "-1+(1+1)*rand(5,1)",
+          "rand(5,1)*2-1",
+          "-1+2*rand(5,1);",
+          "2*rand(5,1)-1;",
+          "-1+(1-(-1))*rand(5,1);",
+          "-1+(1+1)*rand(5,1);",
+          "rand(5,1)*2-1;",
+          "-1+rand(5,1)*2",
+          "(1-(-1))*rand(5,1)-1",
+          "-1+(1--1)*rand(5,1)",
+          "1-2*rand(5,1)",
+          "-1+rand(5,1)*2;",
+          "(1-(-1))*rand(5,1)-1;",
+          "-1+(1--1)*rand(5,1);",
+          "1-2*rand(5,1);"
+        ],
+        "correctAnswer": "-1+2*rand(5,1)",
+        "explanation": "Apply a + (b-a)*rand with a = -1 and b = 1. The width is b - a = 2, so -1 + 2*rand(5,1).",
+        "concept": "Uniform scaling with negative bounds",
+        "hint": "The width of the interval from -1 to 1 is 2.",
+        "tags": [
+          "rand",
+          "scaling"
+        ],
+        "references": [
+          "Unit 2 — Lecture 2"
+        ]
+      }
+    ]
+  }
+}

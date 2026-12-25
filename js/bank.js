@@ -21,6 +21,7 @@ import { UNITS, DIFFICULTIES, getUnit, getTopic } from '../data/units.js';
 
 const QUESTION_FILES = {
   // e.g. 0: 'unit0.json',
+  2: 'unit2.json',
   1: 'unit1.json',
 };
 
