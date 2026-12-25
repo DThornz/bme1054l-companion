@@ -56,7 +56,7 @@ export function renderLearnHome(container) {
     <div class="section">
       <div class="section-num">Coming Soon</div>
       <h2 class="section-title">Planned Chapters</h2>
-      <div class="section-body"><p>Not written yet. Unit 0, Unit 1, and one worked Unit 2 chapter are live first; the rest are being added unit by unit.</p></div>
+      <div class="section-body"><p>These chapters are planned for this course.</p></div>
       <div class="pill-row">${comingSoonHtml}</div>
     </div>` : ''}
   `;

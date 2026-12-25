@@ -39,7 +39,7 @@ export function renderProblemSetsHome(container) {
     <div class="section">
       <div class="section-num">Assignment-Style Practice</div>
       <h1 class="section-title" style="font-size:2.1em">Problem Sets</h1>
-      <div class="section-body"><p>Multi-part word problems in the style of the actual BME 1054L homework assignments and practice quizzes — work through parts a, b, c… in MATLAB, reveal hints only if you want them, then compare against a fully worked solution with comments. These are ungraded and separate from the multiple-choice Practice quizzes.</p></div>
+      <div class="section-body"><p>Multi-part word problems in the style of the actual BME 1054L homework assignments and practice quizzes — work through parts a, b, c… in MATLAB, reveal hints only if you want them, then compare against a commented solution. A few case-study solutions leave key steps for you and give check values instead. These are ungraded and separate from the multiple-choice Practice quizzes.</p></div>
       <div class="unit-grid">${cards}</div>
     </div>
   `;
@@ -91,7 +91,7 @@ export function renderProblemSetList(container, unitId, difficulty) {
     <div class="section">
       <div class="section-num">§ Unit ${unit.id}</div>
       <h1 class="section-title" style="font-size:2.1em">${escapeHtml(unit.title)} — ${difficultyBadge(difficulty)}</h1>
-      <div class="section-body"><p>Click a problem to open it: read the scenario, work it in MATLAB (in your own script/Live Script, or the Sandbox), reveal hints one at a time if you get stuck, then check your work against the full worked solution.</p></div>
+      <div class="section-body"><p>Click a problem to open it: read the scenario, work it in MATLAB (in your own script/Live Script, or the Sandbox), reveal hints one at a time if you get stuck, then check your work against the solution.</p></div>
       <div class="dashboard-actions">
         <a class="btn btn-outline" href="#/problems/${unit.id}">← Other Difficulties</a>
         <a class="btn btn-outline" href="#/unit/${unit.id}">Back to Unit ${unit.id}</a>

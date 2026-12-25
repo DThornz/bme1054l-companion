@@ -35,16 +35,15 @@
 import { UNITS, DIFFICULTIES, getUnit, getTopic } from '../data/units.js';
 
 const PROBLEM_FILES = {
-  // e.g. 0: 'unit0.json',
-  9: 'unit9.json',
-  8: 'unit8.json',
-  7: 'unit7.json',
-  6: 'unit6.json',
-  5: 'unit5.json',
-  4: 'unit4.json',
-  3: 'unit3.json',
-  2: 'unit2.json',
   1: 'unit1.json',
+  2: 'unit2.json',
+  3: 'unit3.json',
+  4: 'unit4.json',
+  5: 'unit5.json',
+  6: 'unit6.json',
+  7: 'unit7.json',
+  8: 'unit8.json',
+  9: 'unit9.json',
 };
 
 async function loadProblemModules() {

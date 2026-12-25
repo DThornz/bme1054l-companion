@@ -90,7 +90,7 @@ export const UNITS = [
     slug: 'unit4',
     title: 'Plotting',
     short: 'Plotting',
-    description: 'Turn data and functions into figures: the plot command, line specifiers, logarithmic axes, multiple curves on one set of axes, and plot formatting.',
+    description: 'Turn data and functions into figures: the plot command, line specifiers, logarithmic axes, multiple curves on one set of axes, subplots, and plot formatting.',
     objectives: [
       'Plot paired vectors with plot and avoid the equal-length and element-wise-operator errors.',
       'Choose a line style, marker, and color with a line specifier string.',
@@ -102,7 +102,7 @@ export const UNITS = [
     topics: [
       { id: 'basic-plots',       title: 'The plot Command',            description: 'Plotting paired vectors, plotting functions over a range of x, and the equal-length and element-wise rules.' },
       { id: 'line-specifiers',   title: 'Line Specifiers & Log Plots', description: 'Line style, marker, and color strings, plus semilogx, semilogy, and loglog.' },
-      { id: 'multiple-curves',   title: 'Multiple Curves & Formatting', description: 'Several curves on one plot, hold on / hold off, titles, labels, legends, and axis limits.' },
+      { id: 'multiple-curves',   title: 'Multiple Curves & Formatting', description: 'Several curves on one plot, hold on / hold off, titles, labels, legends, axis limits, and subplot.' },
     ],
   },
   {

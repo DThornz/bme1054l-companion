@@ -8,7 +8,7 @@ The **BME 1054L MATLAB Companion** is an interactive practice resource developed
 
 The site provides additional opportunities to practice MATLAB, numerical methods, and the concepts covered throughout the course. Students can select a unit, topic, and difficulty level, work through practice questions, and review explanations after submitting their answers.
 
-> This companion was started from the [BME 2740 MATLAB Companion](https://github.com/DThornz/bme2740-matlab-companion) codebase, with all BME 2740-specific course content (units, questions, problem sets, review chapters) removed. The app shell, Sandbox, Scratchpad, progress tracking, and Problem Sets engine are otherwise unchanged. Course content for BME 1054L is still being added.
+> This companion was started from the [BME 2740 MATLAB Companion](https://github.com/DThornz/bme2740-matlab-companion) codebase and shares its app shell, Sandbox, Scratchpad, progress tracking, and Problem Sets engine. The course content is specific to BME 1054L.
 
 ## What You Can Use It For
 
@@ -23,7 +23,19 @@ The site provides additional opportunities to practice MATLAB, numerical methods
 
 ## Course Content
 
-Units, topics, practice questions, problem sets, and Review chapters are added as the course material is developed — see `data/units.js` for the unit/topic structure, `data/questions/*.json` for practice questions, `data/problems/*.json` for Problem Sets, and `data/review/content/*` for Review chapters.
+| Unit | Title |
+| --- | --- |
+| 1 | MATLAB Environment |
+| 2 | Built-In Functions |
+| 3 | Matrix Operations |
+| 4 | Plotting |
+| 5 | User-Defined Functions |
+| 6 | Selection Statements & Loops |
+| 7 | Case Study: Biosignal Processing |
+| 8 | Introduction to Numerical Methods |
+| 9 | Case Study: A Model of the Cardiovascular System |
+
+Unit numbers follow the lecture sequence. To edit content, see `data/units.js` for the unit/topic structure, `data/questions/*.json` for practice questions, `data/problems/*.json` for Problem Sets, and `data/review/content/*` for Review chapters.
 
 ## Review Materials
 
@@ -35,7 +47,7 @@ The Review material is intended to complement the lectures and assignments rathe
 
 Problem Sets are multi-part word problems in the style of the course's real homework assignments and practice quizzes (parts a, b, c…) — a companion to the shorter practice questions above.
 
-For each problem, you can read the scenario and parts, copy a starter stub into your own script (or open it directly in the MATLAB Sandbox), reveal hints one at a time only if you want them, and then check your work against a fully worked solution with comments.
+For each problem, you can read the scenario and parts, copy a starter stub into your own script (or open it directly in the MATLAB Sandbox), reveal hints one at a time only if you want them, and then check your work against a commented solution. A few case-study solutions leave key steps for you and give check values instead.
 
 Problem Sets are ungraded and are not tracked as part of your practice progress.
 

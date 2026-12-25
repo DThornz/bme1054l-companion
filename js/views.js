@@ -53,11 +53,11 @@ export function renderDashboard(container) {
 
   container.innerHTML = `
     <div class="hero app-hero">
-      <div class="hero-kicker">BME 1054L · Introduction to Biomedical Engineering Computing</div>
+      <div class="hero-kicker">BME 1054L · Introduction to Biomedical Engineering Computing · 7 Modules, 2 Case Studies</div>
       <h1 class="hero-title">MATLAB Practice &amp; Modeling Companion</h1>
-      <p class="hero-sub">Build fluency in MATLAB, numerical methods, and computational modeling through progressive, self-paced practice aligned with BME 1054L. This is a practice companion, not a replacement for course instruction.</p>
+      <p class="hero-sub">Build fluency in MATLAB from your first variable to functions, plots, loops, and basic numerical methods, then apply it to biosignals and a model of the cardiovascular system. Progressive, self-paced practice aligned with BME 1054L. This is a practice companion, not a replacement for course instruction.</p>
       <div class="hero-actions">
-        <a href="#/unit/0" class="btn btn-primary">Start Practicing</a>
+        <a href="#/unit/${UNITS[0].id}" class="btn btn-primary">Start Practicing</a>
         <a href="#/learn" class="btn btn-primary">Review the Material</a>
         <a href="#/problems" class="btn btn-primary">Problem Sets</a>
         <a href="#units" class="btn btn-ghost">Explore Course Topics</a>
@@ -712,6 +712,9 @@ async function gradeCodeEntryLive(q, response) {
   // relying on that undocumented timing behavior here).
   const studentRun = await runMatlabCode(response, { timeoutMs: 6000 });
   const referenceRun = await runMatlabCode(q.acceptableAnswers[0], { timeoutMs: 6000 });
+  // Some answers use variables defined only in the question text, so they can't run
+  // on their own. Fall back to comparing the answer text (see caller).
+  if (referenceRun.error) throw new Error('This answer uses variables that are only described in the question.');
 
   // Compare BOTH printed output and actual variable state. Output alone isn't
   // enough — verified directly that "x = 42;" and "x = 41;" produce identical
@@ -722,7 +725,9 @@ async function gradeCodeEntryLive(q, response) {
   // alone wouldn't differ.
   const outputMatches = !studentRun.error && !referenceRun.error && studentRun.stdout.trim() === referenceRun.stdout.trim();
   const stateMatches = workspacesEqual(studentRun.workspace, referenceRun.workspace);
-  const correct = outputMatches && stateMatches;
+  // A listed answer is always correct, even when the output can't match exactly
+  // (e.g. rand/randn produce different values on each run).
+  const correct = quiz.gradeResponse(q, response) || (outputMatches && stateMatches);
 
   return {
     correct,
