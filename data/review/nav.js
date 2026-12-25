@@ -39,6 +39,11 @@ export const REVIEW_CHAPTERS = [
   { unit: 4, id: 'basic-plots', topic: 'basic-plots', title: 'The plot Command', keywords: ['plot', 'x y vectors', 'equal length', 'step size', 'element-wise', '.^', 'function plot', 'points', 'segments', 'nomenclature'] },
   { unit: 4, id: 'line-specifiers', topic: 'line-specifiers', title: 'Line Specifiers & Log Plots', keywords: ['line specifier', 'linespec', 'line style', 'marker', 'color', 'dashed', 'dotted', 'semilogx', 'semilogy', 'loglog', 'logarithmic axis', 'power law', 'exponential'] },
   { unit: 4, id: 'multiple-curves', topic: 'multiple-curves', title: 'Multiple Curves & Formatting', keywords: ['hold on', 'hold off', 'multiple curves', 'title', 'xlabel', 'ylabel', 'legend', 'axis', 'axis limits', 'subplot', 'formatting'] },
+
+  // ─ Unit 5 ─
+  { unit: 5, id: 'function-files', topic: 'function-files', title: 'Function M-Files', keywords: ['function', 'function line', 'm-file', 'file name', 'current folder', 'help', 'multiple inputs', 'multiple outputs', 'isvarname', 'not enough input arguments'] },
+  { unit: 5, id: 'variable-scope', topic: 'variable-scope', title: 'Local & Global Variables', keywords: ['local variable', 'global', 'scope', 'workspace', 'input argument', 'side effect'] },
+  { unit: 5, id: 'anonymous-functions', topic: 'anonymous-functions', title: 'Anonymous Functions & Handles', keywords: ['anonymous function', '@', 'function_handle', 'function handle', 'integral', 'cell array', 'captured variable'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

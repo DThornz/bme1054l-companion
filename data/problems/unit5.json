@@ -1,0 +1,280 @@
+[
+  {
+    "id": "U5-WB-B01",
+    "unit": 5,
+    "topic": "function-files",
+    "difficulty": "beginner",
+    "title": "Vessel Velocity Profile Function",
+    "context": "In steady laminar flow through a straight vessel, the velocity is greatest at the center line and falls to zero at the wall. A simple model is v(r) = vmax·(1 − (r/R)²), with vmax = 40 cm/s and vessel radius R = 2 mm. You will turn this model into a user-defined function that accepts a vector of radial positions, test it at two positions, and plot the profile across the vessel.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write a user-defined function vessel_vel with a single input r (radial position in mm) and a single output v (in cm/s) implementing v = vmax*(1 - (r/R)^2) with vmax = 40 and R = 2 defined inside the function. Write it so r may be a vector, and include a help comment below the function line."
+      },
+      {
+        "label": "b",
+        "prompt": "Use your function to calculate v at r = 0 and at r = 1.5 mm. Display each value with fprintf to 2 decimal places."
+      },
+      {
+        "label": "c",
+        "prompt": "Create 101 radial positions from −2 to 2 mm with linspace, evaluate your function on all of them in one call, and plot velocity against position with axis labels, a title, and a grid."
+      }
+    ],
+    "starterCode": "% Problem: Vessel Velocity Profile Function\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% In your own project, vessel_vel goes in its own file, vessel_vel.m.\n% In a single script, local functions must come at the END of the file.\n\n% b) Evaluate at r = 0 and r = 1.5 mm\n\n\n% c) 101 positions from -2 to 2 mm, evaluate, and plot\n\n\n% a) Write the function vessel_vel here (end of the file)\n",
+    "hints": [
+      "The function line has the pattern function output = name(input), so here it starts function v = vessel_vel(r).",
+      "Because r can be a vector, the power must be element-wise: use (r/R).^2, not (r/R)^2.",
+      "Define vmax and R as ordinary variables inside the function before the formula.",
+      "At the center line r = 0, the velocity equals vmax, which gives you a check on part b."
+    ],
+    "solutionCode": "clear; clc; close all;\n\n% a) vessel_vel is a local function at the bottom (save as vessel_vel.m in practice)\n\n% b) Velocity at the center and at r = 1.5 mm\nv_center = vessel_vel(0);\nv_edge = vessel_vel(1.5);\nfprintf('v(0)   = %.2f cm/s\\n', v_center);\nfprintf('v(1.5) = %.2f cm/s\\n', v_edge);\n\n% c) 101 radial positions across the vessel, evaluated in one call\nr = linspace(-2, 2, 101);\nv = vessel_vel(r);\nplot(r, v)\nxlabel('Radial position (mm)')\nylabel('Velocity (cm/s)')\ntitle('Parabolic velocity profile')\ngrid on\nfprintf('Maximum velocity on the grid: %.2f cm/s\\n', max(v));\n\nfunction v = vessel_vel(r)\n% VESSEL_VEL  Parabolic velocity profile v = vmax*(1 - (r/R)^2)\n% r is the radial position in mm and may be a vector.\nvmax = 40;      % cm/s at the center line\nR = 2;          % vessel radius, mm\nv = vmax * (1 - (r/R).^2);\nend\n",
+    "solutionExplanation": "The function body uses .^ so a vector of positions is processed element by element. At r = 0 the velocity is vmax = 40 cm/s; at r = 1.5 mm, (1.5/2)² = 0.5625, so v = 40(1 − 0.5625) = 17.50 cm/s. The plot is a parabola that peaks at the center line and reaches zero at the walls (r = ±2 mm). In a real project the function goes in vessel_vel.m in the current folder; here it is written as a local function at the end of the script so the whole solution runs from one file.",
+    "concept": "Writing a function M-file that accepts vectors",
+    "tags": [
+      "function m-file",
+      "plot",
+      "element-wise"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  },
+  {
+    "id": "U5-WB-B02",
+    "unit": 5,
+    "topic": "function-files",
+    "difficulty": "beginner",
+    "title": "Vessel Cross-Section Function with Two Outputs",
+    "context": "Given the inner diameter of a circular vessel, you often need both its cross-sectional area (A = πd²/4) and its circumference (P = πd). You will write one function that returns both and apply it to a vector of diameters.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write a user-defined function vessel_geom with one input d (diameter in mm) and two outputs, A (area in mm²) and P (circumference in mm), in that order. Add a help comment describing it."
+      },
+      {
+        "label": "b",
+        "prompt": "Call the function on d = [1.5 2.0 3.5 5 8] and store both outputs."
+      },
+      {
+        "label": "c",
+        "prompt": "Display d, A, and P side by side in a table using fprintf (one row per diameter)."
+      },
+      {
+        "label": "d",
+        "prompt": "Call vessel_geom with only one output variable, A_only = vessel_geom(d). Which output do you get?"
+      }
+    ],
+    "starterCode": "% Problem: Vessel Cross-Section Function with Two Outputs\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% b) Call vessel_geom on d = [1.5 2.0 3.5 5 8]\n\n\n% c) Print a table of d, A, P\n\n\n% d) Call with only one output\n\n\n% a) Write vessel_geom here (end of the file)\n",
+    "hints": [
+      "Two outputs go inside square brackets on the function line: function [A, P] = vessel_geom(d).",
+      "Use d.^2 so the function accepts a vector of diameters.",
+      "To print a table, stack the vectors as rows of a matrix and call fprintf once; MATLAB reads the matrix column by column, so each column becomes one printed row.",
+      "Without brackets on the left, you receive only the first output."
+    ],
+    "solutionCode": "clear; clc; close all;\n\n% b) Diameters in mm\nd = [1.5 2.0 3.5 5 8];\n[A, P] = vessel_geom(d);\n\n% c) Table of diameter, area, circumference\nresults = [d; A; P];\nfprintf('  d(mm)   A(mm^2)   P(mm)\\n');\nfprintf('%7.1f  %8.2f  %7.2f\\n', results);\n\n% d) One output only returns the first (the area)\nA_only = vessel_geom(d);\nfprintf('Only the first output: ');\nfprintf('%.2f ', A_only);\nfprintf('\\n');\n\nfunction [A, P] = vessel_geom(d)\n% VESSEL_GEOM  Cross-sectional area A and circumference P of a circular vessel.\n% d is the inner diameter (scalar or vector).\nA = pi * d.^2 / 4;\nP = pi * d;\nend\n",
+    "solutionExplanation": "Both outputs are assigned inside the function, and the dot operator lets a vector of diameters work. For d = 2 mm the area is π(4)/4 = 3.14 mm² and the circumference is 6.28 mm. Outputs are matched by position, so a call with a single output variable receives only A, the first output.",
+    "concept": "Functions with multiple outputs",
+    "tags": [
+      "function m-file",
+      "multiple outputs",
+      "fprintf"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  },
+  {
+    "id": "U5-WB-I01",
+    "unit": 5,
+    "topic": "anonymous-functions",
+    "difficulty": "intermediate",
+    "title": "Absorbance Models with Anonymous Functions",
+    "context": "A lab measures how much light a dissolved sample absorbs. The absorbance is A = ε·l·c, with ε = 0.8 L/(mmol·cm), path length l = 1 cm, and concentration c in mmol/L. The fraction of light transmitted is T = 10^(−A). You will write both relationships as anonymous functions, apply them to a set of concentrations, combine them into one handle, and use a cell array of handles to compare path lengths.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Define eps_coef = 0.8 and len = 1, then create two anonymous functions: absorb converts a concentration to absorbance using those constants, and transm converts absorbance to transmittance."
+      },
+      {
+        "label": "b",
+        "prompt": "Apply them to c = [0.1 0.25 0.5 1 2] and display the absorbance and transmittance vectors with fprintf."
+      },
+      {
+        "label": "c",
+        "prompt": "Store three handles in a cell array PathFun, separated by semicolons. Each one gives the transmittance directly from the concentration for one path length: 0.5, 1, and 2 cm, with ε = 0.8. Evaluate all three at c = 0.5 mmol/L and report the results with fprintf."
+      },
+      {
+        "label": "d",
+        "prompt": "Create one handle, direct, that goes from concentration straight to transmittance by using absorb and transm inside a new anonymous function. Check that direct(c) matches the transmittance from part b with isequal."
+      },
+      {
+        "label": "e",
+        "prompt": "Set len = 2 after creating absorb and evaluate absorb(1). Then create absorb2 and evaluate absorb2(1). Explain the two results in a comment."
+      }
+    ],
+    "starterCode": "% Problem: Absorbance Models with Anonymous Functions\n% Name:\n% Date:\n\nclear; clc; close all;\nc = [0.1 0.25 0.5 1 2];\n\n% a) Constants, then handles absorb and transm\n\n\n% b) Apply and display\n\n\n% c) Cell array PathFun and calls with curly brackets\n\n\n% d) Handle direct built from absorb and transm, compare with isequal\n\n\n% e) Captured constant len\n",
+    "hints": [
+      "An anonymous function has the form name = @(input) expression, for example transm = @(A) 10.^(-A).",
+      "Define eps_coef and len before the handle that uses them, because a handle captures their values when it is created.",
+      "To call a handle stored in a cell array, write the array name, the cell number in curly brackets, and then the inputs in parentheses: PathFun{1}(0.5).",
+      "Use 10.^(-A) with the dot so the handle accepts a vector."
+    ],
+    "solutionCode": "clear; clc; close all;\nc = [0.1 0.25 0.5 1 2];      % concentration, mmol/L\n\n% a) Two anonymous functions with captured constants (defined first)\neps_coef = 0.8;              % L/(mmol*cm)\nlen = 1;                     % path length, cm\nabsorb = @(c) eps_coef * len * c;\ntransm = @(A) 10.^(-A);\n\n% b) Apply them\nA = absorb(c);\nT = transm(A);\nfprintf('A: '); fprintf('%.3f ', A); fprintf('\\n');\nfprintf('T: '); fprintf('%.4f ', T); fprintf('\\n');\n\n% c) One transmittance handle per path length (0.5, 1, and 2 cm)\nPathFun = { @(c) 10.^(-0.8*0.5*c); @(c) 10.^(-0.8*1*c); @(c) 10.^(-0.8*2*c) };\nfprintf('c = 0.5, 0.5 cm path: T = %.4f\\n', PathFun{1}(0.5));\nfprintf('c = 0.5, 1 cm path:   T = %.4f\\n', PathFun{2}(0.5));\nfprintf('c = 0.5, 2 cm path:   T = %.4f\\n', PathFun{3}(0.5));\n\n% d) One handle from concentration to transmittance, built from the other two\ndirect = @(c) transm(absorb(c));\nfprintf('Matches part b: %d\\n', isequal(direct(c), T));\n\n% e) Captured constant: changing len afterward does not change absorb\nlen = 2;\nfprintf('absorb(1) = %.2f (len is now %g)\\n', absorb(1), len);\nabsorb2 = @(c) eps_coef * len * c;\nfprintf('absorb2(1) = %.2f\\n', absorb2(1));\n\n",
+    "solutionExplanation": "Each relationship is a single expression, so an anonymous function is enough. For c = 2 mmol/L the absorbance is 1.6 and the transmittance is 10^(−1.6) = 0.0251. PathFun{1}(0.5) selects the first handle and calls it; a longer path absorbs more light, so the transmittance falls from 0.6310 to 0.3981 to 0.1585. The handle direct calls absorb and transm inside its own expression, so it reproduces part b exactly. In part e, absorb captured len = 1 when it was created, so absorb(1) is still 0.80 after len changes to 2; absorb2, created afterward, gives 1.60.",
+    "concept": "Anonymous functions and cell arrays of handles",
+    "tags": [
+      "anonymous function",
+      "cell array",
+      "captured variables"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  },
+  {
+    "id": "U5-WB-I02",
+    "unit": 5,
+    "topic": "variable-scope",
+    "difficulty": "intermediate",
+    "title": "Dose Calculator: Inputs Versus Global Variables",
+    "context": "A weight-based dose is dose (mg) = rate (mg/kg) × weight (kg). You will write the calculation two ways: one function that receives the weight as an input, and one that gets the weight through a global variable. Then you will compare how each behaves when the weight changes. This is a programming exercise, not clinical dosing guidance.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write dose_input(w, rate) that returns the dose in mg. Inside, store the product in a helper variable mg_total before assigning the output. Call it with weight 70 kg and rate 15 mg/kg and display the result."
+      },
+      {
+        "label": "b",
+        "prompt": "Write dose_global(rate) that reads the weight from a global variable named weight_kg_g instead of an input. Declare the global in the script and in the function, set it to 70, and display the result."
+      },
+      {
+        "label": "c",
+        "prompt": "Show that the helper variable mg_total does not exist in the script workspace (use exist)."
+      },
+      {
+        "label": "d",
+        "prompt": "Change weight_kg_g to 82 and call dose_global(rate) again with the same line as before. Display the result."
+      },
+      {
+        "label": "e",
+        "prompt": "Call dose_input(82, rate). In a comment, say which version makes it clearer from the call itself which data was used."
+      }
+    ],
+    "starterCode": "% Problem: Dose Calculator: Inputs Versus Global Variables\n% Name:\n% Date:\n\nclear; clc; close all;\nrate_mg_per_kg = 15;\n\n% a) dose_input(w, rate)\n\n\n% b) global weight_kg_g and dose_global(rate)\n\n\n% c) Is mg_total in this workspace?\n\n\n% d) Change the global and call again\n\n\n% e) Input version with 82 kg\n\n\n% Functions go at the END of the file\n",
+    "hints": [
+      "A global must be declared with the global keyword in the script and in the function, using the same name.",
+      "The helper variable mg_total is local, so it exists only inside the function while it runs.",
+      "exist('mg_total') returns 0 when no such variable exists in the current workspace.",
+      "In part d, nothing about the call changes, but the answer does. That is the cost of a hidden dependency."
+    ],
+    "solutionCode": "clear; clc; close all;\n\n% a) Version 1: weight is passed as an input argument\nweight_kg = 70;\nrate_mg_per_kg = 15;\ndose1 = dose_input(weight_kg, rate_mg_per_kg);\nfprintf('Input version : %.1f mg\\n', dose1);\n\n% b) Version 2: weight is shared as a global variable\nglobal weight_kg_g\nweight_kg_g = 70;\ndose2 = dose_global(rate_mg_per_kg);\nfprintf('Global version: %.1f mg\\n', dose2);\n\n% c) The helper variable inside each function is not in this workspace\nfprintf('mg_total exists here: %d\\n', exist('mg_total'));\n\n% d) Change the global weight and call the same line again\nweight_kg_g = 82;\ndose3 = dose_global(rate_mg_per_kg);\nfprintf('After changing the global: %.1f mg\\n', dose3);\n\n% e) With the input version, the call itself shows what changed\ndose4 = dose_input(82, rate_mg_per_kg);\nfprintf('Input version, 82 kg: %.1f mg\\n', dose4);\n\nfunction dose = dose_input(w, rate)\n% Dose in mg = rate (mg/kg) times weight (kg)\nmg_total = rate * w;\ndose = mg_total;\nend\n\nfunction dose = dose_global(rate)\nglobal weight_kg_g\nmg_total = rate * weight_kg_g;\ndose = mg_total;\nend\n",
+    "solutionExplanation": "At 70 kg and 15 mg/kg the dose is 1050 mg in both versions. The helper variable mg_total is local to each function, so exist returns 0 in the script. After weight_kg_g changes to 82, the identical call dose_global(rate_mg_per_kg) returns 1230 mg because the function reads the shared value. dose_input(82, rate) gives the same answer, but the weight is visible in the call, which makes the data flow explicit and the function easier to reuse and test.",
+    "concept": "Local helper variables versus global variables",
+    "tags": [
+      "local variables",
+      "global",
+      "input arguments"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  },
+  {
+    "id": "U5-WB-A01",
+    "unit": 5,
+    "topic": "function-files",
+    "difficulty": "advanced",
+    "title": "Heart-Rate Summary Function",
+    "context": "A wearable records a heart-rate sample every few seconds. You will write a function that summarizes a recording with three outputs and a threshold input, then call it in the different ways MATLAB allows. The data are practice values, not a clinical record.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write hr_summary(data, limit) with three outputs [avg, sd, nAbove]: the mean of data, the standard deviation of data, and the number of samples greater than limit. Add help comments."
+      },
+      {
+        "label": "b",
+        "prompt": "Use hr = [72 75 71 90 104 88 76 69 110 95] and limit = 100. Call the function with all three outputs and print them."
+      },
+      {
+        "label": "c",
+        "prompt": "Call the function with a single output variable and print it. Which output did you receive?"
+      },
+      {
+        "label": "d",
+        "prompt": "Use the tilde to skip the first output and keep only the standard deviation: [~, sd2] = hr_summary(hr, limit)."
+      },
+      {
+        "label": "e",
+        "prompt": "Call the function with the transposed (column) vector and the limit 90 and keep only the mean and the count. Confirm that the function handles a column vector too."
+      }
+    ],
+    "starterCode": "% Problem: Heart-Rate Summary Function\n% Name:\n% Date:\n\nclear; clc; close all;\nhr = [72 75 71 90 104 88 76 69 110 95];\nlimit = 100;\n\n% b) All three outputs\n\n\n% c) One output\n\n\n% d) Skip the first output\n\n\n% e) Column vector input, limit 90\n\n\n% a) hr_summary goes at the END of the file\n",
+    "hints": [
+      "The function line is function [avg, sd, nAbove] = hr_summary(data, limit).",
+      "mean and std are built-in functions; they work for row and column vectors.",
+      "A comparison such as data > limit gives a logical vector of 1s and 0s; sum counts the 1s.",
+      "To ignore an output you do not need, put a tilde in its place: [~, sd2] = ... ."
+    ],
+    "solutionCode": "clear; clc; close all;\nhr = [72 75 71 90 104 88 76 69 110 95];     % heart rate, beats/min\nlimit = 100;\n\n% a, b) Call with all three outputs\n[avg, sd, nAbove] = hr_summary(hr, limit);\nfprintf('mean = %.2f bpm, std = %.2f bpm, above %d bpm: %d samples\\n', avg, sd, limit, nAbove);\n\n% c) Only the first output\navg_only = hr_summary(hr, limit);\nfprintf('Only the first output: %.2f\\n', avg_only);\n\n% d) Skip the first output and keep the second\n[~, sd2] = hr_summary(hr, limit);\nfprintf('Second output only: %.2f\\n', sd2);\n\n% e) A column vector works the same way\ncol = hr';\n[avg_c, ~, n_c] = hr_summary(col, 90);\nfprintf('Column input: mean %.2f, %d samples above 90\\n', avg_c, n_c);\n\nfunction [avg, sd, nAbove] = hr_summary(data, limit)\n% HR_SUMMARY  Mean, standard deviation, and number of samples above limit.\n% data  : vector of heart-rate samples\n% limit : threshold in the same units as data\navg = mean(data);\nsd = std(data);\nnAbove = sum(data > limit);\nend\n",
+    "solutionExplanation": "The recording has mean 85.00 bpm and standard deviation 14.61 bpm, and two samples (104 and 110) exceed 100 bpm. With a single output variable you receive only the first output, avg. The tilde discards outputs you do not want while keeping the position of the ones you do. With the limit set to 90, three samples (104, 110, 95) exceed it, and the column vector works because mean, std, and sum all handle both orientations.",
+    "concept": "Functions with several inputs and outputs",
+    "tags": [
+      "function m-file",
+      "multiple outputs",
+      "multiple inputs",
+      "logical"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  },
+  {
+    "id": "U5-WB-X01",
+    "unit": 5,
+    "topic": "anonymous-functions",
+    "difficulty": "expert",
+    "title": "Infusion Profile: Handles, Captured Parameters, and integral",
+    "context": "An infusion pump delivers a drug at a rate that falls off exponentially, rate(t) = R0·exp(−k·t), in mg/min. You will model the rate with an anonymous function, integrate it to find the total dose delivered, and see how captured parameters behave when you change them afterward. The numbers are practice values.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Set R0 = 5 (mg/min) and k = 0.02 (1/min), then define rate = @(t) R0*exp(-k*t). Explain in a comment why the parameters must be defined first."
+      },
+      {
+        "label": "b",
+        "prompt": "Display rate(0), rate(30), and rate(60) with fprintf."
+      },
+      {
+        "label": "c",
+        "prompt": "Use integral(rate, 0, 120) to find the total dose over 120 minutes and compare it with the exact value (R0/k)*(1 - exp(-k*120))."
+      },
+      {
+        "label": "d",
+        "prompt": "Change k to 0.05 and show that rate(30) is unchanged. Then create rate2 with the new k and display rate2(30)."
+      },
+      {
+        "label": "e",
+        "prompt": "Store rate and rate2 in a cell array profiles, call integral on each cell, and report both total doses."
+      }
+    ],
+    "starterCode": "% Problem: Infusion Profile\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Parameters, then the handle\n\n\n% b) Evaluate at 0, 30, 60 min\n\n\n% c) Numerical total vs exact total over 0-120 min\n\n\n% d) Change k; compare the old and new handle\n\n\n% e) Cell array of handles and integral on each\n",
+    "hints": [
+      "A handle captures the current value of any workspace variable it uses at the moment it is created.",
+      "integral takes the handle first, then the lower and upper limits: integral(rate, 0, 120).",
+      "The exact total is the integral of R0*exp(-k*t): (R0/k)*(1 - exp(-k*T)).",
+      "To pass a handle stored in a cell array to integral, index it with curly brackets: profiles{1}."
+    ],
+    "solutionCode": "clear; clc; close all;\n\n% a) Parameters first, then the handle (so they are captured)\nR0 = 5;          % initial infusion rate, mg/min\nk = 0.02;        % decay constant, 1/min\nrate = @(t) R0 * exp(-k * t);\n\n% b) Rate at a few times\nfprintf('rate(0)  = %.4f mg/min\\n', rate(0));\nfprintf('rate(30) = %.4f mg/min\\n', rate(30));\nfprintf('rate(60) = %.4f mg/min\\n', rate(60));\n\n% c) Total dose over 0 to 120 min, numerically and analytically\ntotal_num = integral(rate, 0, 120);\ntotal_exact = (R0/k) * (1 - exp(-k*120));\nfprintf('Total dose: integral = %.4f mg, exact = %.4f mg\\n', total_num, total_exact);\n\n% d) Changing k afterward does not change the existing handle\nk = 0.05;\nfprintf('rate(30) after changing k = %.4f (unchanged)\\n', rate(30));\nrate2 = @(t) R0 * exp(-k * t);\nfprintf('rate2(30) = %.4f (new handle sees the new k)\\n', rate2(30));\n\n% e) Compare the two profiles by storing them in a cell array\nprofiles = { rate; rate2 };\ntotal1 = integral(profiles{1}, 0, 120);\ntotal2 = integral(profiles{2}, 0, 120);\nfprintf('Totals: %.2f mg (k = 0.02) and %.2f mg (k = 0.05)\\n', total1, total2);\n",
+    "solutionExplanation": "The handle rate captured R0 = 5 and k = 0.02. At t = 0 the rate is 5 mg/min and it decays to about 2.744 mg/min at 30 min. The total over 120 minutes is 227.32 mg, matching the closed form (5/0.02)(1 − e^−2.4). Changing k to 0.05 does not alter rate, which kept k = 0.02; a new handle rate2 is needed to use the new value and it delivers only 99.75 mg over the same interval. Curly-bracket indexing returns the handle itself so it can be passed straight to integral.",
+    "concept": "Captured variables and handles passed to integral",
+    "tags": [
+      "anonymous function",
+      "integral",
+      "captured variables",
+      "cell array"
+    ],
+    "references": [
+      "Unit 5 – Lecture 5"
+    ]
+  }
+]

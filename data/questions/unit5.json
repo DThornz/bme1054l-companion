@@ -1,0 +1,1683 @@
+{
+  "function-files": {
+    "beginner": [
+      {
+        "id": "U5-FF-B01",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which word must begin the first line of a user-defined function M-file?",
+        "options": [
+          "script",
+          "function",
+          "def",
+          "return"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — a script has no required first word, and it is not the keyword that marks a function.",
+          "Correct — the first line of a function M-file starts with the keyword function.",
+          "Incorrect — def is used in other languages, not in MATLAB.",
+          "Incorrect — return can appear inside a function body, but it is not how a function line starts."
+        ],
+        "explanation": "The first line of a function M-file begins with the word function, followed by the output variable(s), the function name, and the input arguments in parentheses.",
+        "concept": "The function line",
+        "tags": [
+          "function line",
+          "function keyword"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-B02",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "A function M-file that requires input arguments can be executed directly with the Run button, with no inputs supplied.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — running the file alone gives the input variables no value, so MATLAB reports an error instead of running the function.",
+          "Correct — MATLAB reports \"Not enough input arguments\" because the input variables have no values until a caller provides them."
+        ],
+        "explanation": "False. A function needs its inputs defined by a caller. Calling it from the Command Window or from a script supplies them; pressing Run on the file does not.",
+        "concept": "Running a function file",
+        "tags": [
+          "function m-file",
+          "run",
+          "input arguments"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-B03",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "A function is defined with the first line  function y = polynomial(x).  What file name must it be saved under?",
+        "options": [
+          "y.m",
+          "x.m",
+          "function.m",
+          "polynomial.m"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — y is the output variable, not the function name.",
+          "Incorrect — x is the input argument, not the function name.",
+          "Incorrect — function is just the keyword that starts the line.",
+          "Correct — the M-file name must be the same as the function name."
+        ],
+        "explanation": "MATLAB finds a user-defined function by its file name, so the file must be named after the function: polynomial.m.",
+        "concept": "File name matches function name",
+        "tags": [
+          "file name",
+          "function name"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-B04",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "In the line  function result = calculation(a),  match each part to its role.",
+        "options": [
+          "result",
+          "calculation",
+          "a",
+          "function"
+        ],
+        "matchOptions": [
+          "Keyword that starts the line",
+          "Input argument",
+          "Function name",
+          "Output variable"
+        ],
+        "correctAnswer": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "explanation": "result is the output variable, calculation is the function name (and the M-file name), a is the input argument, and function is the keyword that begins every function M-file.",
+        "concept": "Parts of the function line",
+        "tags": [
+          "function line",
+          "syntax"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-B05",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Each user-defined function should be created in its own separate M-file.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — The course convention is one function per M-file, saved with the function’s name.",
+          "Incorrect — each user-defined function is stored in its own M-file."
+        ],
+        "explanation": "True. Each user-defined function gets its own M-file, named after the function and stored in the current folder.",
+        "concept": "One function per file",
+        "tags": [
+          "function m-file",
+          "current folder"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U5-FF-I01",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "The function below is saved as polynomial.m in the current folder. What does the call print?",
+        "code": "function y = polynomial(x)\n  y = 5*x.^4 + 3*x.^3 - 6*x.^2 + 1;\nend\n\n% In the Command Window:\ny = polynomial(4)",
+        "language": "matlab",
+        "options": [
+          "y = 1377",
+          "y = 1281",
+          "y = 1473",
+          "Error: Not enough input arguments"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — 5(256) + 3(64) − 6(16) + 1 = 1280 + 192 − 96 + 1 = 1377.",
+          "Incorrect — this drops the 3x³ and −6x² terms; all four terms must be included.",
+          "Incorrect — this forgets to subtract the 6x² term (1280 + 192 + 1).",
+          "Incorrect — the function is called with the input 4, so it has everything it needs."
+        ],
+        "explanation": "With x = 4: 5·4⁴ = 1280, 3·4³ = 192, −6·4² = −96, and +1, which sum to 1377.",
+        "concept": "Calling a user-defined function",
+        "tags": [
+          "function call",
+          "polynomial"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-I02",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The function  function c = g(a,b)  contains the single line  c = (a.^2).*b;.  What does g(3,5) return?",
+        "correctAnswer": {
+          "value": 45,
+          "tolerance": 0
+        },
+        "explanation": "a.^2 = 9, then 9 · 5 = 45.",
+        "concept": "Functions with multiple inputs",
+        "tags": [
+          "multiple inputs",
+          "element-wise"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-I03",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the first line so the function circle_area takes a radius r and returns the output variable area.",
+        "code": "______________________\n  area = pi * r.^2;\nend",
+        "language": "matlab",
+        "options": [
+          "function area = circle_area(r)",
+          "function circle_area = area(r)",
+          "function r = circle_area(area)",
+          "circle_area = function(r)"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — output on the left of =, then the function name, then the input in parentheses.",
+          "Incorrect — the names are swapped: this makes the function name area, which would not match circle_area.m.",
+          "Incorrect — the input and output are swapped.",
+          "Incorrect — the keyword function must come first on the line."
+        ],
+        "explanation": "The pattern is function output = name(input). Here the output is area, the name is circle_area, and the input is r.",
+        "concept": "Writing the function line",
+        "tags": [
+          "function line",
+          "syntax"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-I04",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "A function M-file begins with the lines shown. Which text does MATLAB print when you type  help g  at the prompt?",
+        "code": "function c = g(a,b)\n% This function multiplies (a.^2) and b together\n% a and b must be the same size matrices\nc = (a.^2) .* b;",
+        "language": "matlab",
+        "options": [
+          "The line c = (a.^2) .* b;",
+          "Only the function line",
+          "The two comment lines right after the function line",
+          "Nothing, because help works only for built-in functions"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — help prints comments, not the executable code.",
+          "Incorrect — the function line is not part of the help text.",
+          "Correct — comments immediately following the function line are returned by help.",
+          "Incorrect — help also works for user-defined functions with comments."
+        ],
+        "explanation": "MATLAB returns the comment lines that directly follow the first line of the function when you type help followed by the function name.",
+        "concept": "Help text from comments",
+        "tags": [
+          "help",
+          "comments"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-I05",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the first line of a function named bmi_calc that takes weight w and height h and returns one output named bmi.",
+        "acceptableAnswers": [
+          "function bmi = bmi_calc(w, h)",
+          "function bmi = bmi_calc(w,h)",
+          "function bmi=bmi_calc(w,h)",
+          "function bmi=bmi_calc(w, h)",
+          "function [bmi] = bmi_calc(w, h)",
+          "function [bmi] = bmi_calc(w,h)",
+          "function [bmi]=bmi_calc(w,h)"
+        ],
+        "correctAnswer": "function bmi = bmi_calc(w, h)",
+        "explanation": "The output variable bmi goes before the equals sign, the function name bmi_calc comes next, and the inputs w and h are separated by a comma in parentheses.",
+        "concept": "Writing the function line",
+        "tags": [
+          "function line",
+          "multiple inputs"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-I06",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which of these is a legal name for a user-defined function?",
+        "options": [
+          "3rd_order",
+          "my-func",
+          "for",
+          "my_func2"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — a name must start with a letter, and this starts with the digit 3.",
+          "Incorrect — the hyphen is not allowed; only letters, digits, and underscores are.",
+          "Incorrect — for is a reserved word and cannot be used as a name.",
+          "Correct — it starts with a letter and uses only letters, digits, and an underscore."
+        ],
+        "explanation": "Function names follow variable-naming rules: start with a letter, use letters, digits, and underscores only, and avoid reserved words. isvarname(\"my_func2\") returns 1.",
+        "concept": "Function naming rules",
+        "tags": [
+          "naming",
+          "isvarname"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U5-FF-A01",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The function below is saved as poly.m. A student types  polynomial(2)  in the Command Window and MATLAB cannot find the function. What is the problem and the fix?",
+        "code": "function y = polynomial(x)\n  y = 5*x.^4 + 3*x.^3 - 6*x.^2 + 1;\nend",
+        "language": "matlab",
+        "options": [
+          "The body should use ^ instead of .^; change the operators.",
+          "The file name does not match the function name; rename the file to polynomial.m.",
+          "The function needs a second input argument.",
+          "The function name must be capitalized to be found."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the dot operators are correct and have nothing to do with MATLAB failing to find the function.",
+          "Correct — MATLAB locates functions by file name, so the file must be polynomial.m.",
+          "Incorrect — one input is enough; the error is about finding the function, not about arguments.",
+          "Incorrect — MATLAB has no capitalization requirement; the file name just has to match the function name exactly."
+        ],
+        "explanation": "MATLAB finds a function through its file name. With the file saved as poly.m, the name polynomial is not available. Saving the file as polynomial.m in the current folder fixes it.",
+        "concept": "File name and current folder",
+        "tags": [
+          "file name",
+          "debugging"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-A02",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "Given the function motion below, what do these statements print?",
+        "code": "function [d, v, a] = motion(t)\n  a = t.^2;\n  v = t.^3/3;\n  d = t.^4/12;\nend\n\n% Script:\n[d, v] = motion(2);\nfprintf('%.4f %.4f\\n', d, v);",
+        "language": "matlab",
+        "options": [
+          "4.0000 2.6667",
+          "2.6667 1.3333",
+          "1.3333 2.6667",
+          "1.3333 4.0000"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — the first output is d, not a; d = 2⁴/12.",
+          "Incorrect — outputs come back in the order d, v, a, not v then d.",
+          "Correct — d = 16/12 = 1.3333 and v = 8/3 = 2.6667; outputs are matched by position.",
+          "Incorrect — the second output is v = 2.6667, not a = 4."
+        ],
+        "explanation": "Outputs are assigned by position. The first output d = 2⁴/12 = 1.3333 and the second output v = 2³/3 = 2.6667. The third output a is calculated but not collected.",
+        "concept": "Multiple outputs by position",
+        "tags": [
+          "multiple outputs",
+          "fprintf"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-A03",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This function is supposed to return both the sum and the product of two numbers. Calling [s, p] = sumprod(2,3) causes an error about an output argument. What is the cause?",
+        "code": "function [s, p] = sumprod(a, b)\n  s = a + b;\n  prod_val = a * b;\nend",
+        "language": "matlab",
+        "options": [
+          "The inputs a and b must be declared global.",
+          "A function may not have more than one output.",
+          "The second output p is never assigned a value inside the function.",
+          "The variable s is reserved by MATLAB."
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — no global declaration is needed to pass inputs into a function.",
+          "Incorrect — functions can return several outputs listed in square brackets.",
+          "Correct — the body assigns prod_val, but the output variable named on the function line is p.",
+          "Incorrect — s is an ordinary variable name."
+        ],
+        "explanation": "Every output variable named on the function line must be assigned in the body. The product is stored in prod_val, so p never receives a value. Assign p = a * b instead.",
+        "concept": "Assigning every output",
+        "tags": [
+          "multiple outputs",
+          "debugging"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-A04",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A function body contains  y = 5*x^4  (no dot). What happens when it is called with the vector x = [2 3]?",
+        "options": [
+          "It returns [80 405], computing each element.",
+          "MATLAB reports an error because ^ is a matrix power and x is not a square matrix.",
+          "It returns only the first element, 80.",
+          "It converts x to a scalar automatically."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — a plain ^ does not work element by element.",
+          "Correct — a 1×2 vector cannot be raised to a matrix power.",
+          "Incorrect — MATLAB does not silently drop elements.",
+          "Incorrect — MATLAB does not convert a vector to a scalar."
+        ],
+        "explanation": "Without the dot, ^ is the matrix power, which requires a square matrix. Writing x.^4 applies the power to each element and makes the function work for vectors.",
+        "concept": "Element-wise operators in functions",
+        "tags": [
+          "element-wise",
+          "vectors"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U5-FF-X01",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put these steps in a sensible order for creating and using your own function.",
+        "options": [
+          "Write the function line: function [outputs] = name(inputs)",
+          "Add comment lines under the function line describing the function",
+          "Write the body so every output variable is assigned",
+          "Save the file as name.m in the current folder",
+          "Call the function from the Command Window or a script and check the result"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Start with the function line, document it, write the body, save it under the function name in the current folder, and then call it with real inputs to test it.",
+        "concept": "Workflow for writing a function",
+        "tags": [
+          "workflow",
+          "function m-file"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-X02",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "For  function [d, v, a] = motion(t)  (with d = t.^4/12, v = t.^3/3, a = t.^2), which statements are true? Select all that apply.",
+        "options": [
+          "motion(10) with no output variables returns only the first output, d, in ans.",
+          "[d, v] = motion(10) assigns d = 833.3333 and v = 333.3333.",
+          "[a, v, d] = motion(10) assigns a = 100, because a is the acceleration.",
+          "Calling motion(1:5) can return vectors, because the function uses element-wise operators.",
+          "motion(10, 5) is allowed and ignores the extra input."
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Outputs are matched by position, so [a, v, d] gives a the first output (833.3333), not the acceleration. Calling with a vector works because the powers are written with .^. A call with more inputs than the function line defines produces a \"Too many input arguments\" error.",
+        "concept": "Calling functions with multiple outputs",
+        "tags": [
+          "multiple outputs",
+          "multiple inputs"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-FF-X03",
+        "unit": 5,
+        "topic": "function-files",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "With  function c = g(a,b)  containing  c = (a.^2).*b;,  the call g(3:7, 5:9) returns a vector. What is the sum of its elements?",
+        "correctAnswer": {
+          "value": 1045,
+          "tolerance": 0
+        },
+        "explanation": "The elements are 9·5, 16·6, 25·7, 36·8, 49·9 = 45, 96, 175, 288, 441. Their sum is 1045.",
+        "concept": "Evaluating a multi-input function on vectors",
+        "tags": [
+          "multiple inputs",
+          "vectors",
+          "sum"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ]
+  },
+  "variable-scope": {
+    "beginner": [
+      {
+        "id": "U5-VS-B01",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Variables defined inside a function M-file are local by default.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — Unless declared global, a function’s variables exist only for that function.",
+          "Incorrect — local is the default for variables inside functions."
+        ],
+        "explanation": "True. Variables inside a function are local to that function unless you explicitly declare them global.",
+        "concept": "Local variables",
+        "tags": [
+          "local variables"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-B02",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "When do the local variables of a function exist?",
+        "options": [
+          "Forever, once the function has been defined",
+          "Only while the function is running",
+          "Until the next script is opened",
+          "Only in the Command Window"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — local variables are not stored permanently.",
+          "Correct — they are created when the function runs and discarded when it finishes.",
+          "Incorrect — they are not tied to opening scripts.",
+          "Incorrect — they live in the function’s own workspace, not the Command Window’s."
+        ],
+        "explanation": "A function’s local variables exist only for the function to use while it executes. They do not appear in the Workspace afterward.",
+        "concept": "Lifetime of local variables",
+        "tags": [
+          "local variables",
+          "workspace"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-B03",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which command makes a variable global?",
+        "options": [
+          "public",
+          "shared",
+          "global",
+          "persist"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — public is not a MATLAB command for this.",
+          "Incorrect — shared is not a MATLAB command for this.",
+          "Correct — global declares a variable global.",
+          "Incorrect — persist is not the command; global is."
+        ],
+        "explanation": "The global command declares a variable as global. It must be used in both the script and the function that share it.",
+        "concept": "The global keyword",
+        "tags": [
+          "global"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-B04",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "After calling c = g(a,b) from the Command Window, the variable b that was used inside g appears as a new entry in the Workspace.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the function’s local copy of b is not stored in the Workspace.",
+          "Correct — the function’s own variables are local, so only the variable you assigned the result to (and any variables you made yourself) appear."
+        ],
+        "explanation": "False. The variables inside g are local. Only variables you created in the Command Window, plus the result you assigned, appear in the Workspace.",
+        "concept": "Function workspace is separate",
+        "tags": [
+          "workspace",
+          "local variables"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-B05",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "You call g(a,b) from the Command Window, and g contains the line  c = (a.^2).*b;.  Then you type  c  at the prompt. What does MATLAB report?",
+        "options": [
+          "The value of c computed inside g",
+          "An error, because c is not a variable in this workspace",
+          "The value 0",
+          "The value of ans"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — c was local to g and is not available here.",
+          "Correct — c existed only inside g while it ran.",
+          "Incorrect — MATLAB does not create c with a default value.",
+          "Incorrect — ans holds the returned value, but typing c does not look in ans."
+        ],
+        "explanation": "Because c is local to g, it does not exist in the Command Window workspace, and MATLAB reports that it cannot find it.",
+        "concept": "Local variables are not visible outside",
+        "tags": [
+          "local variables",
+          "error"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U5-VS-I01",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "x = 7;\ny = addone(x);\nfprintf('x = %d, y = %d\\n', x, y);\n\nfunction out = addone(x)\n  x = x + 1;\n  out = x;\nend",
+        "language": "matlab",
+        "options": [
+          "x = 8, y = 8",
+          "x = 7, y = 8",
+          "x = 7, y = 7",
+          "x = 8, y = 7"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the function changed its own local copy of x, not the script’s x.",
+          "Correct — the script’s x is untouched; the function returns its local result.",
+          "Incorrect — y receives the returned value 8.",
+          "Incorrect — this reverses what actually happens."
+        ],
+        "explanation": "Inside addone, x starts as a copy of 7 and is changed to 8, which is returned as out. The script’s own x remains 7.",
+        "concept": "Local copy of an input",
+        "tags": [
+          "local variables",
+          "function call"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-I02",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "A function g(a) needs the value of b, but you do not want to pass b as an input argument. Which approach lets the function use the script’s b?",
+        "options": [
+          "Type global b in the function only",
+          "Type global b in both the script and the function",
+          "Define b after calling g",
+          "Name the function the same as the variable"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the script’s b would still be a separate variable.",
+          "Correct — declaring it global in both places shares one variable.",
+          "Incorrect — g has already run by then.",
+          "Incorrect — names of functions and variables do not link them."
+        ],
+        "explanation": "A global variable must be declared with the global command in each place that uses it, so the script and the function refer to the same variable.",
+        "concept": "Sharing a global variable",
+        "tags": [
+          "global"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-I03",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "global G\nG = 5;\nfprintf('%d\\n', usesG(2));\nG = 10;\nfprintf('%d\\n', usesG(2));\n\nfunction c = usesG(a)\n  global G\n  c = a * G;\nend",
+        "language": "matlab",
+        "options": [
+          "10 and 10",
+          "10 and 20",
+          "5 and 10",
+          "An error, because G is not an input"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the second call sees the updated global, not the old one.",
+          "Correct — the global is shared, so the function reads 5 on the first call and 10 on the second.",
+          "Incorrect — the result is a times G, not G alone.",
+          "Incorrect — declaring G global makes it available without passing it."
+        ],
+        "explanation": "The first call computes 2·5 = 10. After G is changed to 10, the same call computes 2·10 = 20, because the function reads the shared global.",
+        "concept": "Global variable shared with a function",
+        "tags": [
+          "global",
+          "function call"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-I04",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Fill in the blank so that the function can use a variable b that the main script has also declared with the same keyword.",
+        "code": "function c = g(a)\n  ______ b\n  c = (a.^2) .* b;\nend",
+        "language": "matlab",
+        "options": [
+          "local",
+          "persistent",
+          "input",
+          "global"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — local is not a declaration command here; variables are local by default.",
+          "Incorrect — persistent keeps a value between calls but does not share it with the script.",
+          "Incorrect — input reads from the keyboard; it is not a declaration.",
+          "Correct — global shares b with every workspace that also declares it global."
+        ],
+        "explanation": "The global command makes b the same variable in the function and in the script.",
+        "concept": "Declaring a global in a function",
+        "tags": [
+          "global"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-I05",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A script sets x = 3 and calls y = triple(x). The function is  function out = triple(x)  with the body  x = x*3;  out = x;.  After the call, what is x + y in the script?",
+        "correctAnswer": {
+          "value": 12,
+          "tolerance": 0
+        },
+        "explanation": "The function’s x is a local copy, so the script’s x stays 3. The function returns 9, so y = 9 and x + y = 3 + 9 = 12.",
+        "concept": "Scope of function variables",
+        "tags": [
+          "local variables",
+          "function call"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-I06",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Two different functions can each use a local variable named temp without affecting one another.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — each function has its own workspace, so the two temp variables are unrelated.",
+          "Incorrect — local variables in separate functions are separate even when the names match."
+        ],
+        "explanation": "True. Each function call has its own workspace, so identically named local variables do not interfere.",
+        "concept": "Independent function workspaces",
+        "tags": [
+          "local variables"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U5-VS-A01",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "Running the script below produces an error from inside the function. What is the most direct fix that keeps the function reusable?",
+        "code": "b = 4;\nr = scale_it(3);\n\nfunction c = scale_it(a)\n  c = (a.^2) .* b;\nend",
+        "language": "matlab",
+        "options": [
+          "Add a second input argument b to the function and pass b when calling it",
+          "Rename the variable b to c",
+          "Remove the semicolon after b = 4",
+          "Move b = 4 below the function call"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — passing b as an input gives the function the value it needs, and keeps it reusable.",
+          "Incorrect — this would make c an undefined variable instead.",
+          "Incorrect — a semicolon only controls echoing and has no effect on scope.",
+          "Incorrect — b would be even less available to the call."
+        ],
+        "explanation": "The function has its own workspace, so it cannot see the script’s b. Passing b as an input argument is the cleanest fix. Declaring b global in both places also works but makes the function depend on hidden state.",
+        "concept": "Undefined variable inside a function",
+        "tags": [
+          "local variables",
+          "debugging",
+          "input arguments"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-A02",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code print?",
+        "code": "global counter\ncounter = 0;\nbump();\nbump();\nfprintf('%d\\n', counter);\n\nfunction bump()\n  global counter\n  counter = counter + 1;\nend",
+        "language": "matlab",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "An error, because bump has no outputs"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — the function changes the shared global, so the script’s counter is no longer 0.",
+          "Incorrect — bump is called twice, not once.",
+          "Correct — each call adds 1 to the shared global.",
+          "Incorrect — a function with no outputs is allowed."
+        ],
+        "explanation": "Because counter is global in both places, each call to bump increases the one shared variable. After two calls it equals 2.",
+        "concept": "A function that changes a global",
+        "tags": [
+          "global",
+          "side effects"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-A03",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "The function declares b global, but the script does not. What does this code print?",
+        "code": "b = 4;\nr = scale_it(3);\nfprintf('%d\\n', isempty(r));\n\nfunction c = scale_it(a)\n  global b\n  c = (a.^2) .* b;\nend",
+        "language": "matlab",
+        "options": [
+          "0",
+          "1",
+          "36",
+          "An error stating b is undefined"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the result would only be non-empty if the function saw b = 4.",
+          "Correct — the function’s global b is a different, empty variable, so the result is empty.",
+          "Incorrect — the function never sees the script’s b = 4, so it cannot compute 9·4.",
+          "Incorrect — a declared global that was never given a value is empty, not undefined."
+        ],
+        "explanation": "The script’s b is local to the script. The global b in the function is a separate variable holding [], so (a.^2) .* b is empty and isempty(r) is 1.",
+        "concept": "Declaring global in only one place",
+        "tags": [
+          "global",
+          "debugging"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-A04",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "Why do many programmers prefer passing values as input arguments over using global variables?",
+        "options": [
+          "Globals run slower than any other kind of variable",
+          "Globals are not allowed in function M-files",
+          "A function that relies on a global has a hidden dependency, which makes it harder to reuse and debug",
+          "Input arguments can hold only scalars"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — speed is not the main concern.",
+          "Incorrect — they are allowed; the global command works in functions.",
+          "Correct — the call does not show what the function needs, and any code can change the shared value.",
+          "Incorrect — inputs can be scalars, vectors, or matrices."
+        ],
+        "explanation": "Inputs make a function self-contained and easy to test. A global creates a hidden link between the function and every place that can change the variable.",
+        "concept": "Inputs versus globals",
+        "tags": [
+          "global",
+          "design"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U5-VS-X01",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You write a function dose_mg that is used by several scripts for different patients. Each call needs the patient’s weight in kg. Which design is best?",
+        "options": [
+          "Declare weight_kg global in every script and in the function",
+          "Pass weight_kg as an input argument: dose_mg(weight_kg, rate)",
+          "Hard-code 70 kg inside the function",
+          "Read the weight from a variable named weight_kg that the script happens to define"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — it works only if every caller remembers to declare and set it, and any code can change it.",
+          "Correct — every call states exactly what the function needs, so it is reusable and easy to test.",
+          "Incorrect — every patient would get the same weight.",
+          "Incorrect — a function cannot see the script’s variables without a global declaration."
+        ],
+        "explanation": "Passing the weight as an input keeps the function independent of any workspace and makes each call explicit about its data.",
+        "concept": "Choosing inputs over globals",
+        "tags": [
+          "design",
+          "input arguments",
+          "global"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-X02",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "Which statements about variables and functions are correct? Select all that apply.",
+        "options": [
+          "A variable named result inside two different functions refers to two separate variables.",
+          "Local variables of a function are listed in the Workspace window after the function finishes.",
+          "To share a variable between a script and a function, global must be declared in both.",
+          "Changing a global variable inside a function can change what the script sees.",
+          "Changing an input argument inside a function changes the caller’s variable."
+        ],
+        "correctAnswer": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "Each function has a separate workspace, local variables vanish when it finishes, and a global is one shared variable once it is declared in every place that uses it. A function changes only its local copy of an input.",
+        "concept": "Scope rules summary",
+        "tags": [
+          "local variables",
+          "global"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-VS-X03",
+        "unit": 5,
+        "topic": "variable-scope",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "Trace this code and compute r1 + r2 + x + k at the end. The function reads and updates the global k.",
+        "code": "global k\nk = 2;\nx = 1;\nr1 = fk(x);\nr2 = fk(x);\n\nfunction out = fk(x)\n  global k\n  x = x + k;\n  out = x*k;\n  k = k + 1;\nend",
+        "language": "matlab",
+        "correctAnswer": {
+          "value": 23,
+          "tolerance": 0
+        },
+        "explanation": "First call: k = 2, local x = 3, out = 6, then k becomes 3. Second call: k = 3, local x = 4, out = 12, then k becomes 4. The script’s x is still 1, so r1 + r2 + x + k = 6 + 12 + 1 + 4 = 23.",
+        "concept": "Tracing local and global values",
+        "tags": [
+          "global",
+          "local variables",
+          "tracing"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ]
+  },
+  "anonymous-functions": {
+    "beginner": [
+      {
+        "id": "U5-AF-B01",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which symbol is used to create an anonymous function?",
+        "options": [
+          "#",
+          "@",
+          "&",
+          "$"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — # is not used to create handles in MATLAB.",
+          "Correct — the @ symbol creates a function handle.",
+          "Incorrect — & is the logical AND operator.",
+          "Incorrect — $ has no role in defining functions."
+        ],
+        "explanation": "An anonymous function is written with @ followed by the input list in parentheses and then the expression, for example y = @(x) x.^2.",
+        "concept": "The @ operator",
+        "tags": [
+          "anonymous function",
+          "@"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-B02",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "An anonymous function is saved in its own M-file in the current folder.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — anonymous functions are not stored in program files.",
+          "Correct — it is stored in the workspace as a variable, not in a program file."
+        ],
+        "explanation": "False. An anonymous function lives in the workspace as a variable; no M-file is created.",
+        "concept": "Where anonymous functions live",
+        "tags": [
+          "anonymous function",
+          "workspace"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-B03",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What is the data type of the variable y after  y = @(x) x.^2 ?",
+        "options": [
+          "double",
+          "char",
+          "function_handle",
+          "logical"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — y does not hold a number.",
+          "Incorrect — y does not hold text.",
+          "Correct — y stores a handle to the function.",
+          "Incorrect — y does not hold a true/false value."
+        ],
+        "explanation": "An anonymous function is stored as a variable whose data type is function_handle.",
+        "concept": "function_handle type",
+        "tags": [
+          "function_handle",
+          "class"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-B04",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "For  y = @(x) x.^2,  match each piece to its role.",
+        "options": [
+          "y",
+          "@",
+          "(x)",
+          "x.^2"
+        ],
+        "matchOptions": [
+          "The expression that produces the output",
+          "Input argument list",
+          "Variable that stores the handle",
+          "Creates the function handle"
+        ],
+        "correctAnswer": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "explanation": "y is the variable that stores the handle, @ creates it, (x) lists the inputs, and x.^2 is the single expression that is evaluated.",
+        "concept": "Parts of an anonymous function",
+        "tags": [
+          "anonymous function",
+          "syntax"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-B05",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "How many executable statements can an anonymous function contain?",
+        "options": [
+          "Exactly one",
+          "Up to five",
+          "Any number, separated by semicolons",
+          "None, it holds only a constant"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — an anonymous function holds a single expression.",
+          "Incorrect — there is no such limit; the limit is one.",
+          "Incorrect — one expression only; use a function M-file for more.",
+          "Incorrect — it holds an expression that may use its inputs."
+        ],
+        "explanation": "Anonymous functions contain only a single executable statement. For longer calculations, write a function M-file.",
+        "concept": "Single-expression limit",
+        "tags": [
+          "anonymous function"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U5-AF-I01",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "y = @(x) x.^2;\nb = [1 2 3];\nfprintf('%d ', y(b));",
+        "language": "matlab",
+        "options": [
+          "1 4 9",
+          "1 2 3",
+          "14",
+          "An error, since b is a vector"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the .^ operator squares each element.",
+          "Incorrect — the elements are squared, not left alone.",
+          "Incorrect — that would be the sum of squares, but .^ keeps the elements separate.",
+          "Incorrect — with .^ the handle accepts vectors."
+        ],
+        "explanation": "The element-wise power squares each element of b, giving 1, 4, 9, which fprintf prints separated by spaces.",
+        "concept": "Anonymous function on a vector",
+        "tags": [
+          "anonymous function",
+          "element-wise",
+          "fprintf"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-I02",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the function f(x) = 3x + 5 as an anonymous function stored in a variable named f.",
+        "acceptableAnswers": [
+          "f = @(x) 3*x + 5",
+          "f = @(x) 3*x+5",
+          "f=@(x)3*x+5",
+          "f = @(x) 3 * x + 5",
+          "f = @(x) 5 + 3*x",
+          "f = @(x) 3*x + 5;",
+          "f=@(x) 3*x+5",
+          "f = @(x)3*x+5",
+          "f = @(x) 5 + 3*x;",
+          "f = @(x) 3.*x + 5",
+          "f = @(x) 3.*x + 5;",
+          "f = @(x) 5 + 3.*x",
+          "f = @(x) 5 + 3.*x;",
+          "f = @(x) (3*x + 5)",
+          "f = @(x) (3*x + 5);",
+          "f = @(x) x*3 + 5",
+          "f = @(x) x*3 + 5;"
+        ],
+        "correctAnswer": "f = @(x) 3*x + 5",
+        "explanation": "Use @, the input in parentheses, and the single expression: f = @(x) 3*x + 5.",
+        "concept": "Writing an anonymous function",
+        "tags": [
+          "anonymous function",
+          "syntax"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-I03",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Let  f = @(x,y) x.^2 + y.^2 + x.*y.  What is f(2,3)?",
+        "correctAnswer": {
+          "value": 19,
+          "tolerance": 0
+        },
+        "explanation": "x² = 4, y² = 9, and xy = 6, so f(2,3) = 4 + 9 + 6 = 19.",
+        "concept": "Multiple inputs",
+        "tags": [
+          "anonymous function",
+          "multiple inputs"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-I04",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code print?",
+        "code": "a = 3;\nf = @(x) a*x + 5;\na = 100;\nfprintf('%d\\n', f(2));",
+        "language": "matlab",
+        "options": [
+          "11",
+          "205",
+          "7",
+          "An error, because a changed"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the handle stored a = 3 when it was created: 3·2 + 5.",
+          "Incorrect — this would use the new value a = 100, which the handle did not capture.",
+          "Incorrect — this ignores the multiplication by a.",
+          "Incorrect — changing a does not break the handle."
+        ],
+        "explanation": "MATLAB saves the value of a (3) inside the handle when it is created. The later change to 100 has no effect, so f(2) = 3·2 + 5 = 11.",
+        "concept": "Captured variables",
+        "tags": [
+          "anonymous function",
+          "captured variables"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-I05",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the call so that MATLAB integrates f(x) = x^3 from 0 to 1.",
+        "code": "q = integral(______, 0, 1);\nfprintf('%.4f\\n', q);   % prints 0.2500",
+        "language": "matlab",
+        "options": [
+          "x.^3",
+          "@x.^3",
+          "@(x) x.^3",
+          "f(x) = x.^3"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — integral needs a function handle, not a bare expression.",
+          "Incorrect — the input list (x) is missing.",
+          "Correct — a handle with the input in parentheses and the expression.",
+          "Incorrect — this is not valid MATLAB syntax inside a call."
+        ],
+        "explanation": "Functions such as integral take a function handle as their first argument, so pass @(x) x.^3, followed by the lower and upper limits.",
+        "concept": "Passing a handle to integral",
+        "tags": [
+          "integral",
+          "function handle"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-I06",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "You want y = @(x) x^2 to work on a vector input. Which change is needed?",
+        "options": [
+          "Use .^ instead of ^",
+          "Use two inputs",
+          "Wrap the expression in square brackets",
+          "Nothing; ^ already works element by element"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the dot makes the power element-wise, so vectors work.",
+          "Incorrect — an extra input does not fix the operator.",
+          "Incorrect — brackets do not change how ^ behaves.",
+          "Incorrect — ^ is the matrix power and fails for a non-square vector."
+        ],
+        "explanation": "The element-wise operators .^, .* and ./ let the same expression handle scalars and vectors. A plain ^ is a matrix power.",
+        "concept": "Element-wise operators in handles",
+        "tags": [
+          "element-wise",
+          "anonymous function"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U5-AF-A01",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "A student writes the code below. Calling f(2) fails with an error. What is the cause and the fix?",
+        "code": "f = @(x) m*x + b;\nm = 2;\nb = 1;\ny = f(2);",
+        "language": "matlab",
+        "options": [
+          "The constants m and b were defined after the handle; define them first and then create f",
+          "The operator * must be .*",
+          "Anonymous functions cannot use more than one variable",
+          "The input name must be changed from x to t"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — a handle captures only variables that exist when it is created.",
+          "Incorrect — the multiplication with a scalar is fine as written.",
+          "Incorrect — they can use extra workspace variables as constants.",
+          "Incorrect — the input name is arbitrary."
+        ],
+        "explanation": "Constants used inside the expression must exist before the anonymous function is defined. Assign m = 2 and b = 1 first, then create f.",
+        "concept": "Define constants before the handle",
+        "tags": [
+          "anonymous function",
+          "captured variables",
+          "debugging"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-A02",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code print?",
+        "code": "conv = { @(c) 0.8*c; @(A) 10.^(-A) };\nT = conv{2}( conv{1}(1.25) );\nfprintf('%.2f\\n', T);",
+        "language": "matlab",
+        "options": [
+          "0.10",
+          "1.00",
+          "0.80",
+          "10.00"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — conv{1}(1.25) = 0.8·1.25 = 1.0, and conv{2}(1.0) = 10^(−1) = 0.10.",
+          "Incorrect — 1.00 is the output of the first handle; the second handle then raises 10 to the negative of it.",
+          "Incorrect — this applies neither handle correctly; the first handle gives 1.0, not 0.8.",
+          "Incorrect — 10.^(-A) uses a negative exponent, so the result is less than 1."
+        ],
+        "explanation": "conv{1}(1.25) = 0.8·1.25 = 1. conv{2}(1) = 10^(−1) = 0.10.",
+        "concept": "Cell array of anonymous functions",
+        "tags": [
+          "cell array",
+          "anonymous function",
+          "composition"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-A03",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "ops is a cell array whose first cell holds an anonymous function of one input. Which call applies it to the vector F?",
+        "options": [
+          "ops(1)(F)",
+          "ops[1](F)",
+          "ops{1}(F)",
+          "ops{1,F}"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — parentheses return a 1×1 cell, not the handle.",
+          "Incorrect — square brackets are not used for indexing.",
+          "Correct — curly brackets select the handle; the parentheses then supply the input.",
+          "Incorrect — the input does not go inside the curly brackets."
+        ],
+        "explanation": "Use the cell array name, the cell number in curly brackets, then the inputs in parentheses.",
+        "concept": "Calling a handle stored in a cell",
+        "tags": [
+          "cell array",
+          "anonymous function"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-A04",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The handle below is called with a vector and returns an error about matrix dimensions. What should be changed?",
+        "code": "f = @(x) x*x;\nv = [1 2 3];\nf(v)",
+        "language": "matlab",
+        "options": [
+          "Change x*x to x.*x (or x.^2)",
+          "Add a second input",
+          "Convert v to a scalar first",
+          "Replace @ with #"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the element-wise operator squares each entry.",
+          "Incorrect — the error comes from the operator, not the number of inputs.",
+          "Incorrect — this throws away the data you wanted to evaluate.",
+          "Incorrect — # is not valid; @ creates handles."
+        ],
+        "explanation": "x*x is a matrix multiplication, which is not defined for a 1×3 vector times itself. The element-wise operator .* (or .^2) works on each element.",
+        "concept": "Element-wise operators",
+        "tags": [
+          "element-wise",
+          "debugging"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U5-AF-X01",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "Trace this code. What does q equal (to 4 decimal places)?",
+        "code": "k = 1;\nq = integral(@(x) 3*x.^2 + k, 0, 2);\nk = 50;",
+        "language": "matlab",
+        "correctAnswer": {
+          "value": 10,
+          "tolerance": 0.0001
+        },
+        "explanation": "The handle captured k = 1. Then q = ∫₀² (3x² + 1) dx = [x³ + x] from 0 to 2 = 8 + 2 = 10. Changing k afterward has no effect on q.",
+        "concept": "Integrating a handle with a captured constant",
+        "tags": [
+          "integral",
+          "captured variables"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-X02",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "Which statements about anonymous functions are correct? Select all that apply.",
+        "options": [
+          "They are stored in the workspace as variables of type function_handle.",
+          "They can be passed to a function such as integral as an input.",
+          "They can contain several executable statements on separate lines.",
+          "They keep the values of workspace variables that existed when they were created.",
+          "They must be saved in a file named after the variable."
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Anonymous functions are workspace variables, can be passed to other functions, and capture existing variables. They hold a single expression, and they are not saved in files.",
+        "concept": "Anonymous function properties",
+        "tags": [
+          "anonymous function",
+          "function_handle"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      },
+      {
+        "id": "U5-AF-X03",
+        "unit": 5,
+        "topic": "anonymous-functions",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You need a calculation that has an if/else decision, three separate statements, and is used by four different scripts, with documentation that appears when someone types help. What should you write?",
+        "options": [
+          "An anonymous function in each script",
+          "A function M-file with help comments, saved in the current folder",
+          "A global variable that stores the result",
+          "A cell array of handles"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — an anonymous function cannot hold several statements or an if/else block, and copies would drift apart.",
+          "Correct — a function M-file holds many statements, can be called from every script, and shows its comments through help.",
+          "Incorrect — a global stores a value but does not hold the calculation.",
+          "Incorrect — each handle still contains only a single expression."
+        ],
+        "explanation": "Anonymous functions are for short single-expression calculations. Multi-statement, reusable, documented code belongs in a function M-file.",
+        "concept": "Choosing between anonymous functions and function files",
+        "tags": [
+          "design",
+          "function m-file",
+          "anonymous function"
+        ],
+        "references": [
+          "Unit 5 – Lecture 5"
+        ]
+      }
+    ]
+  }
+}
