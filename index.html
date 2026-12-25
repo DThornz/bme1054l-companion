@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060e1c" media="(prefers-color-scheme: dark)">
+<title>BME 1054L MATLAB Companion — Asad Mirza</title>
+<meta name="description" content="An interactive, client-side MATLAB and numerical methods practice companion for BME 1054L.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<!-- Cloudflare Web Analytics — aggregate visit counts only (page views, timing, referrers).
+     No accounts, no cookies, no per-user identity. This site token is public by design
+     (it ships to every visitor's browser) — see Cloudflare's docs, it is not a secret.
+     Replace with a token for this site's own Cloudflare Web Analytics entry —
+     the token below is still the bme2740-matlab-companion one, copied over by the clone. -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f03a35c268f849b38651b70961287d09"}'></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="window.renderMath = () => renderMathInElement(document.getElementById('appRoot'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); window.renderMath();"></script>
+</head>
+<body class="light-mode">
+
+<!-- ── Site Nav ─────────────────────────────────────────── -->
+<div class="site-nav">
+  <a class="site-nav-logo" href="https://dthornz.github.io/website-cv-tools/">A.Mirza <span>/</span> site</a>
+  <a class="site-nav-link" href="https://dthornz.github.io/website-cv-tools/">Home</a>
+  <a class="site-nav-link" href="https://dthornz.github.io/website-cv-tools/AsadMirza_CV.html">CV</a>
+  <div class="nav-dropdown">
+    <a class="site-nav-link curr" href="https://dthornz.github.io/website-cv-tools/projects.html">Projects ▾</a>
+    <div class="nav-dropdown-menu">
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/hodgkin-huxley/">🧠 HH Neuron Model</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/maxwell-boltzmann/">⚛ MB Gas Simulator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/lbm-cfd/">🌊 LBM CFD Simulator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/eng-fea-cfd-calc/">⚙ Eng / FEA / CFD Calc</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/academic-ref-validator/">📑 Reference Validator</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/1D-Energy-Transport-Sim/">🌡 1D Energy Transport Sim</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/curve-fitting-studio/">📈 Curve Fitting Studio</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/website-cv-tools/dissertation.html">📋 PhD Dissertation</a>
+      <a class="nav-dropdown-item" href="https://dthornz.github.io/bme2740-matlab-companion/">🧮 BME 2740 MATLAB Companion</a>
+      <a class="nav-dropdown-item" style="color:var(--teal);font-weight:600" href="https://dthornz.github.io/bme1054l-companion/">🧮 BME 1054L MATLAB Companion</a>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <!-- Every screen (dashboard, unit/topic browsing, quiz, results,
+       reference, search, instructor mode) is rendered into this
+       container by js/app.js — see js/views.js for the view functions. -->
+  <main id="appRoot" aria-live="polite"></main>
+</div>
+
+<!-- ── Accessibility panel ──────────────────────────────── -->
+<button class="acc-btn" id="accBtn" title="Display settings">⚙</button>
+<div class="acc-panel" id="accPanel">
+  <div class="acc-panel-title">Display Settings</div>
+  <div class="acc-row">
+    <div class="acc-row-label">Theme</div>
+    <div class="acc-toggle-row">
+      <span class="acc-toggle-label">Dark mode</span>
+      <label class="acc-switch"><input type="checkbox" id="darkToggle"><span class="acc-slider"></span></label>
+    </div>
+  </div>
+  <div class="acc-row">
+    <div class="acc-row-label">Font size</div>
+    <div class="acc-btn-group">
+      <button class="acc-opt" data-size="sm">S</button>
+      <button class="acc-opt active" data-size="md">M</button>
+      <button class="acc-opt" data-size="lg">L</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <div class="acc-row-label">Font style</div>
+    <div class="acc-btn-group">
+      <button class="acc-opt active" data-font="default">Sans</button>
+      <button class="acc-opt" data-font="serif">Serif</button>
+      <button class="acc-opt" data-font="mono">Mono</button>
+    </div>
+  </div>
+  <div class="acc-row">
+    <div class="acc-row-label">Experimental</div>
+    <div class="acc-toggle-row">
+      <span class="acc-toggle-label">Live MATLAB grading</span>
+      <label class="acc-switch"><input type="checkbox" id="liveGradingToggle"><span class="acc-slider"></span></label>
+    </div>
+    <div class="acc-toggle-hint">Runs your code-entry answers through a real MATLAB interpreter (~15 MB download) instead of just comparing text.</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script type="module" src="js/app.js"></script>
+
+<!-- Copyright footer -->
+<footer style="text-align:center;padding:20px 24px;font-family:'DM Mono',monospace;font-size:.72em;color:var(--dim);border-top:1px solid var(--border);margin-top:auto">
+  © <span id="cur-year">2026</span> Asad Mirza, Ph.D. · Research Assistant Professor · FIU Biomedical Engineering ·
+  <a href="https://github.com/DThornz/bme1054l-companion" target="_blank" style="color:var(--dim)">GitHub</a>
+  <br>
+  <span style="opacity:.75">This site uses privacy-friendly analytics to see aggregate visit counts and timing — no accounts, no names, no per-user tracking.</span>
+</footer>
+<script>document.getElementById('cur-year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
