@@ -1,0 +1,304 @@
+[
+  {
+    "unit": 3,
+    "id": "U3-WB-B01",
+    "topic": "creating-matrices",
+    "difficulty": "beginner",
+    "title": "Sampling Times and Heart-Rate Readings",
+    "context": "A bedside monitor records a patient’s heart rate (beats per minute) three times in each of three periods of the day. You will build the time axis for a short recording and organize the heart-rate readings as vectors and as a matrix.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create a row vector t1 containing the times 0, 0.25, 0.5, 0.75, and 1 second using the colon operator."
+      },
+      {
+        "label": "b",
+        "prompt": "Create the same vector as t2 using linspace, and use isequal to check that t1 and t2 match."
+      },
+      {
+        "label": "c",
+        "prompt": "Create row vectors hr_morning = [68 72 75], hr_afternoon = [80 78 82], and hr_evening = [74 70 66]. Merge them into one 1×9 row vector hr_all."
+      },
+      {
+        "label": "d",
+        "prompt": "Stack the three row vectors into a 3×3 matrix HR with one period per row."
+      },
+      {
+        "label": "e",
+        "prompt": "Create a column vector hr_col from hr_morning using transpose notation. Display the size of hr_all, HR, and hr_col."
+      }
+    ],
+    "starterCode": "% Sampling Times and Heart-Rate Readings\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n\n% Part e\n",
+    "hints": [
+      "The colon operator is start:step:stop. Here the step is 0.25.",
+      "linspace(e1,e2,n) needs the number of points, not the step. How many values are in 0, 0.25, 0.5, 0.75, 1?",
+      "A comma (or space) joins vectors into a longer row; a semicolon stacks them as rows.",
+      "The apostrophe after a variable name transposes it."
+    ],
+    "solutionCode": "% Part a: time vector from 0 to 1 s in 0.25 s steps (colon operator)\nt1 = 0:0.25:1;\n\n% Part b: the same vector with linspace (5 points from 0 to 1)\nt2 = linspace(0,1,5);\nsame = isequal(t1,t2);   % true: both give [0 0.25 0.5 0.75 1]\n\n% Part c: merge the three row vectors into one long row vector\nhr_morning   = [68 72 75];\nhr_afternoon = [80 78 82];\nhr_evening   = [74 70 66];\nhr_all = [hr_morning, hr_afternoon, hr_evening];   % 1x9\n\n% Part d: stack the three row vectors as rows of a 3x3 matrix\nHR = [hr_morning; hr_afternoon; hr_evening];\n\n% Part e: column vector from the morning readings using transpose\nhr_col = hr_morning';\n\ndisp(t1); disp(t2); disp(same)\ndisp(hr_all); disp(HR); disp(hr_col)\ndisp(size(hr_all)); disp(size(HR)); disp(size(hr_col))\n",
+    "solutionExplanation": "The colon vector 0:0.25:1 and linspace(0,1,5) both give five values spaced 0.25 apart. Joining row vectors with commas produces a 1×9 row, while separating them with semicolons stacks them into a 3×3 matrix. Transposing the 1×3 morning vector gives a 3×1 column.",
+    "concept": "Creating vectors and matrices",
+    "tags": [
+      "colon operator",
+      "linspace",
+      "concatenation",
+      "transpose"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  },
+  {
+    "unit": 3,
+    "id": "U3-WB-B02",
+    "topic": "matrix-functions",
+    "difficulty": "beginner",
+    "title": "Daily Sensor Summary",
+    "context": "A four-day trial logs readings from three sensors in a 4×3 matrix D. A reading of 0 means that sensor recorded nothing that day. You will summarize the data with built-in matrix functions.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Define D = [12 15 0; 14 0 18; 13 16 17; 15 17 19] and find its dimensions with size."
+      },
+      {
+        "label": "b",
+        "prompt": "Find the total of each sensor (each column) with sum."
+      },
+      {
+        "label": "c",
+        "prompt": "Find the highest and lowest reading in each column with max and min."
+      },
+      {
+        "label": "d",
+        "prompt": "Use [r,c] = find(D) to list the locations of the nonzero readings, then use length(r) to count them."
+      },
+      {
+        "label": "e",
+        "prompt": "Create a 4×3 matrix of zeros called Cal, a 4×3 matrix of ones called W, and a 3×3 identity matrix I3."
+      }
+    ],
+    "starterCode": "% Daily Sensor Summary\nD = [12 15 0; 14 0 18; 13 16 17; 15 17 19];\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n\n% Part e\n",
+    "hints": [
+      "size(D) returns [rows columns].",
+      "For a matrix, sum, max, and min work down each column.",
+      "find lists positions column by column, so r holds row numbers and c holds column numbers.",
+      "zeros(a,b) and ones(a,b) take rows first; eye(3) is the 3×3 identity."
+    ],
+    "solutionCode": "% Rows are days 1-4, columns are three sensors; a zero means no reading\nD = [12 15 0;\n     14 0 18;\n     13 16 17;\n     15 17 19];\n\n% Part a: dimensions\ndims = size(D);               % [4 3]\n\n% Part b: total of each sensor column\ncol_totals = sum(D);          % [54 48 54]\n\n% Part c: highest and lowest reading for each sensor\ncol_max = max(D);             % [15 17 19]\ncol_min = min(D);             % [12 0 0]\n\n% Part d: locations of the valid (nonzero) readings\n[r,c] = find(D);\nn_valid = length(r);          % 10 valid readings\n\n% Part e: matrices of zeros and ones, and the 3x3 identity matrix\nCal = zeros(4,3);\nW = ones(4,3);\nI3 = eye(3);\n\ndisp(dims); disp(col_totals); disp(col_max); disp(col_min)\ndisp([r c]); disp(n_valid); disp(Cal); disp(W); disp(I3)\n",
+    "solutionExplanation": "sum, max, and min each return a row vector with one result per column. find(D) returns the row and column index of every nonzero element, scanning column by column, so length(r) is the number of valid readings (10). zeros, ones, and eye create the constant matrices.",
+    "concept": "Built-in matrix functions",
+    "tags": [
+      "size",
+      "sum",
+      "max",
+      "min",
+      "find",
+      "zeros",
+      "ones",
+      "eye"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  },
+  {
+    "unit": 3,
+    "id": "U3-WB-I01",
+    "topic": "matrix-indexing",
+    "difficulty": "intermediate",
+    "title": "Glucose Tolerance Table",
+    "context": "Blood glucose (mg/dL) is measured for four patients at five sampling times and stored in a matrix G, with patients in rows and sampling times in columns. You will read, extract, and edit parts of the matrix.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Define G = [92 118 135 110 98; 88 125 142 120 101; 95 130 148 115 99; 90 122 139 108 94]. Store the value for patient 3 at sampling time 4 in g34."
+      },
+      {
+        "label": "b",
+        "prompt": "Extract every measurement for patient 2 as a row vector p2row."
+      },
+      {
+        "label": "c",
+        "prompt": "Extract the fasting values (sampling time 1) for all patients as a column vector fasting."
+      },
+      {
+        "label": "d",
+        "prompt": "Extract the submatrix for patients 2 and 3 at sampling times 3 through 5."
+      },
+      {
+        "label": "e",
+        "prompt": "Patient 4’s second value was recorded incorrectly. Replace it with 98."
+      },
+      {
+        "label": "f",
+        "prompt": "Patient 1 withdrew from the study. Set every element of patient 1’s row to 0."
+      }
+    ],
+    "starterCode": "% Glucose Tolerance Table\nG = [92 118 135 110 98; 88 125 142 120 101; 95 130 148 115 99; 90 122 139 108 94];\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n\n% Part e\n\n% Part f\n",
+    "hints": [
+      "G(row,column): the row comes first.",
+      "A colon by itself means all rows or all columns.",
+      "A range such as 3:5 picks consecutive columns.",
+      "Put the index on the left of the equal sign to change an element or a row."
+    ],
+    "solutionCode": "% Rows are patients 1-4, columns are the five sampling times\nG = [92 118 135 110 98;\n     88 125 142 120 101;\n     95 130 148 115 99;\n     90 122 139 108 94];\n\n% Part a: patient 3 at sampling time 4\ng34 = G(3,4);                 % 115\n\n% Part b: every measurement for patient 2\np2row = G(2,:);               % [88 125 142 120 101]\n\n% Part c: every patient at sampling time 1 (the fasting value)\nfasting = G(:,1);             % column vector [92; 88; 95; 90]\n\n% Part d: patients 2 and 3, sampling times 3 through 5\nsub = G(2:3,3:5);             % [142 120 101; 148 115 99]\n\n% Part e: correct patient 4's second value to 98\nG(4,2) = 98;\n\n% Part f: set patient 1's whole row to zero (patient withdrawn)\nG(1,:) = 0;\n\ndisp(g34); disp(p2row); disp(fasting); disp(sub); disp(G)\n",
+    "solutionExplanation": "G(3,4) reads one element. G(2,:) is row 2 and G(:,1) is column 1. G(2:3,3:5) is the block of rows 2–3 and columns 3–5. Assigning with indices on the left, such as G(4,2) = 98 or G(1,:) = 0, edits the stored matrix.",
+    "concept": "Accessing and modifying elements",
+    "tags": [
+      "indexing",
+      "colon",
+      "submatrix",
+      "assignment"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  },
+  {
+    "unit": 3,
+    "id": "U3-WB-I02",
+    "topic": "matrix-arithmetic",
+    "difficulty": "intermediate",
+    "title": "Element-wise Versus Matrix Operations",
+    "context": "Two 2×2 matrices describe how two sensor channels mix: A = [2 3; -4 4] and B = [4 3; 5 2]. You will compare every arithmetic operation from the lecture on these matrices and check the division identities.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Compute A + B, A − B, and 3*A."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute the element-by-element product A.*B, right division A./B, and left division A.\\B."
+      },
+      {
+        "label": "c",
+        "prompt": "Compute the matrix products A*B and B*A. Use isequal to test whether the order matters."
+      },
+      {
+        "label": "d",
+        "prompt": "Compute A/B and A\\B. Show that A/B matches A*inv(B) and that A\\B matches inv(A)*B by checking that the largest absolute difference is tiny."
+      }
+    ],
+    "starterCode": "% Element-wise Versus Matrix Operations\nA = [2 3; -4 4];\nB = [4 3; 5 2];\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n",
+    "hints": [
+      "A dot before * / \\ or ^ makes the operation act element by element.",
+      "For A*B each element is a row of A times a column of B.",
+      "Two matrices are equal if isequal returns 1; use ~ to negate.",
+      "For the check, max(max(abs(X - Y))) is the largest absolute difference. Compare it with a small number like 1e-12."
+    ],
+    "solutionCode": "A = [2 3; -4 4];\nB = [4 3; 5 2];\n\n% Part a: sum, difference, and scalar multiple\nS  = A + B;                   % [6 6; 1 6]\nDf = A - B;                   % [-2 0; -9 2]\nT  = 3*A;                     % [6 9; -12 12]\n\n% Part b: element-by-element product and quotients\nP  = A.*B;                    % [8 9; -20 8]\nQ  = A./B;                    % [0.5 1; -0.8 2]\nQl = A.\\B;                    % [2 1; -1.25 0.5]\n\n% Part c: true matrix product, and whether order matters\nAB = A*B;                     % [23 12; 4 -4]\nBA = B*A;                     % [-4 24; 2 23]\norder_matters = ~isequal(AB,BA);\n\n% Part d: matrix division versus inverses\nR  = A/B;                     % same as A*inv(B)\nLf = A\\B;                     % same as inv(A)*B\nerrR = max(max(abs(R - A*inv(B))));   % close to zero\nerrL = max(max(abs(Lf - inv(A)*B)));  % close to zero\n\ndisp(S); disp(Df); disp(T); disp(P); disp(Q); disp(Ql)\ndisp(AB); disp(BA); disp(order_matters)\ndisp(R); disp(Lf); disp(errR < 1e-12); disp(errL < 1e-12)\n",
+    "solutionExplanation": "Addition, subtraction, and the dotted operators act on matching elements. A*B and B*A are different matrices, so matrix multiplication is not commutative. A/B equals A*inv(B) and A\\B equals inv(A)*B, up to rounding error on the order of 1e-16.",
+    "concept": "Matrix and element-wise arithmetic",
+    "tags": [
+      "matrix multiplication",
+      "element-wise",
+      "division",
+      "inverse"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  },
+  {
+    "unit": 3,
+    "id": "U3-WB-A01",
+    "topic": "matrix-arithmetic",
+    "difficulty": "advanced",
+    "title": "Dose Table and Cost Matrix",
+    "context": "Three patients weighing 60, 75, and 82 kg receive four drugs at dose rates of 0.5, 2, 10, and 0.1 mg per kg. Each drug is prepared in a fixed volume, and each has a price per mg. You will build tables of doses, concentrations, and costs, choosing between matrix and element-wise operations at each step.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create the weight column vector w and dose-rate row vector r, then build the 3×4 matrix of doses (mg) with a single matrix multiplication."
+      },
+      {
+        "label": "b",
+        "prompt": "Convert the dose matrix from mg to g."
+      },
+      {
+        "label": "c",
+        "prompt": "The volumes are 100, 250, 500, and 100 mL for drugs 1–4, the same for every patient. Build a 3×4 matrix V and compute the concentration of each dose (mg/mL) with element-by-element division."
+      },
+      {
+        "label": "d",
+        "prompt": "The prices are 0.8, 0.05, 0.01, and 2.5 dollars per mg. Compute each patient’s total cost with a single matrix multiplication and store it in a 3×1 vector cost."
+      },
+      {
+        "label": "e",
+        "prompt": "Find the total cost for all three patients with sum. Explain why part a needs * but part c needs ./."
+      }
+    ],
+    "starterCode": "% Dose Table and Cost Matrix\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n\n% Part e\n",
+    "hints": [
+      "A 3×1 column times a 1×4 row gives a 3×4 matrix, with element (i,j) equal to w(i)*r(j).",
+      "Multiplying by a scalar scales every element.",
+      "./ divides matching elements, so V must have the same size as the dose matrix.",
+      "(3×4)*(4×1) gives a 3×1: each row of dose is multiplied by the price column and summed."
+    ],
+    "solutionCode": "% Part a: weights (3x1, kg) and dose rates (1x4, mg/kg)\nw = [60; 75; 82];\nr = [0.5 2 10 0.1];\ndose = w*r;                   % 3x4 matrix of doses in mg (outer product)\n\n% Part b: convert the doses from mg to g\ndose_g = dose*1e-3;\n\n% Part c: element-by-element division by the volume matrix\nV = [100 250 500 100;\n     100 250 500 100;\n     100 250 500 100];       % mL, same for every patient\nconc = dose ./ V;            % mg/mL\n\n% Part d: cost per patient; price vector is 4x1 (dollars per mg)\nprice = [0.8; 0.05; 0.01; 2.5];\ncost = dose*price;           % 3x1: (3x4)*(4x1)\n\n% Part e: total cost over all patients\ntotal_cost = sum(cost);\n\ndisp(dose); disp(dose_g); disp(conc); disp(cost); disp(total_cost)\n",
+    "solutionExplanation": "Multiplying a 3×1 column by a 1×4 row gives all 12 products w(i)*r(j) in one step. Dividing by V must match each dose to its own volume, so the operation is element by element. For the cost, each patient’s row of doses is multiplied by the price column and summed, which is exactly a matrix multiplication.",
+    "concept": "Choosing between * and .*",
+    "tags": [
+      "matrix multiplication",
+      "element-wise",
+      "scenario"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  },
+  {
+    "unit": 3,
+    "id": "U3-WB-X01",
+    "topic": "matrix-functions",
+    "difficulty": "expert",
+    "title": "Channel Cross-Talk Matrix",
+    "context": "A four-channel recording amplifier has a 4×4 coupling matrix M. The diagonal holds each channel’s own response and the off-diagonal entries are cross-talk between channels. You will separate the two parts, count the cross-talk paths, and apply per-channel gains using diagonal matrices.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Define M = [4 1 0 2; 1 5 1 0; 0 1 3 1; 2 0 1 6]."
+      },
+      {
+        "label": "b",
+        "prompt": "Keep only the diagonal of M using element-by-element multiplication with eye(4), and call it Dg."
+      },
+      {
+        "label": "c",
+        "prompt": "Compute the cross-talk matrix Off = M − Dg."
+      },
+      {
+        "label": "d",
+        "prompt": "Use [r,c] = find(Off) to list the cross-talk locations, and count them with length(r)."
+      },
+      {
+        "label": "e",
+        "prompt": "The channel gains are 0.9, 1.1, 1.0, and 1.2. Type the 4×4 diagonal gain matrix Gd, with the gains in order on the diagonal and zeros elsewhere, and compute S = Gd*M."
+      },
+      {
+        "label": "f",
+        "prompt": "Extract the diagonal of S as a row vector with diag(S)'. Then show that M\\M is the identity matrix by checking that the largest absolute difference from eye(4) is tiny."
+      }
+    ],
+    "starterCode": "% Channel Cross-Talk Matrix\n% Part a\n\n% Part b\n\n% Part c\n\n% Part d\n\n% Part e\n\n% Part f\n",
+    "hints": [
+      "eye(4) has ones on the diagonal; multiplying element by element keeps only those positions.",
+      "Off has zeros on its diagonal, so find returns only cross-talk entries.",
+      "Each row of Gd has one gain and three zeros. The first row is [0.9 0 0 0].",
+      "Gd*M is a matrix product: it multiplies row i of M by the gain g(i)."
+    ],
+    "solutionCode": "% Part a: 4x4 coupling matrix between four recording channels\nM = [4 1 0 2; 1 5 1 0; 0 1 3 1; 2 0 1 6];\n\n% Part b: keep only the diagonal (self-coupling) with an element-by-element mask\nDg = M.*eye(4);\n\n% Part c: the off-diagonal (cross-talk) part\nOff = M - Dg;\n\n% Part d: number of nonzero cross-talk entries and their locations\n[r,c] = find(Off);\nn_cross = length(r);\n\n% Part e: channel gains as a diagonal matrix, then scale each row of M\nGd = [0.9 0 0 0; 0 1.1 0 0; 0 0 1.0 0; 0 0 0 1.2];\nS = Gd*M;\n\n% Part f: diagonal of S, and the matrix division check\nd = diag(S)';\nchk = M\\M;                        % should be the 4x4 identity\nerr = max(max(abs(chk - eye(4))));\n\ndisp(Dg); disp(Off); disp(n_cross); disp([r c]); disp(S); disp(d); disp(err < 1e-12)\n",
+    "solutionExplanation": "Masking with eye(4) keeps the diagonal and M − Dg leaves only the cross-talk, which has 8 nonzero entries. Multiplying a diagonal gain matrix on the left scales each row of M by its gain, so the diagonal of S is 0.9·4, 1.1·5, 1.0·3, and 1.2·6, which is [3.6 5.5 3.0 7.2]. M\\M is the identity matrix up to rounding error.",
+    "concept": "Matrix creation, arithmetic, and functions combined",
+    "tags": [
+      "eye",
+      "diag",
+      "find",
+      "matrix multiplication",
+      "matrix division"
+    ],
+    "references": [
+      "Unit 3 – Lecture 3"
+    ]
+  }
+]

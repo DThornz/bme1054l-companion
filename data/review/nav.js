@@ -28,6 +28,12 @@ export const REVIEW_CHAPTERS = [
   { unit: 2, id: 'math-functions', topic: 'math-functions', title: 'Math Functions & Function Syntax', keywords: ['function syntax', 'arguments', 'outputs', 'sqrt', 'log', 'log10', 'exp', 'rem', 'round', 'floor', 'ceil', 'fix', 'gcd', 'lcm', 'isprime', 'sin', 'sind', 'radians', 'degrees'] },
   { unit: 2, id: 'data-analysis', topic: 'data-analysis', title: 'Data Analysis Functions', keywords: ['max', 'min', 'mean', 'median', 'mode', 'std', 'sort', 'sortrows', 'cumsum', 'column dominant', 'transpose', 'size', 'numel'] },
   { unit: 2, id: 'random-numbers', topic: 'random-numbers', title: 'Random Numbers', keywords: ['rand', 'randn', 'uniform', 'gaussian', 'normal distribution', 'scaling', 'mean', 'standard deviation', 'random integers'] },
+
+  // ─ Unit 3 ─
+  { unit: 3, id: 'creating-matrices', topic: 'creating-matrices', title: 'Creating Vectors & Matrices', keywords: ['matrix', 'row vector', 'column vector', 'brackets', 'colon operator', 'linspace', 'transpose', 'concatenation', 'merge vectors'] },
+  { unit: 3, id: 'matrix-indexing', topic: 'matrix-indexing', title: 'Accessing & Modifying Elements', keywords: ['indexing', 'element', 'row', 'column', 'submatrix', 'colon', 'assignment', 'a(2,3)'] },
+  { unit: 3, id: 'matrix-arithmetic', topic: 'matrix-arithmetic', title: 'Matrix & Element-wise Arithmetic', keywords: ['matrix multiplication', 'element-wise', '.*', './', '.\\', '.^', 'left division', 'right division', 'inverse', 'scalar'] },
+  { unit: 3, id: 'matrix-functions', topic: 'matrix-functions', title: 'Built-In Matrix Functions', keywords: ['size', 'sum', 'max', 'min', 'find', 'zeros', 'ones', 'eye', 'diag', 'identity matrix'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

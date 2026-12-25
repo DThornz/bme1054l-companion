@@ -1,0 +1,2512 @@
+{
+  "creating-matrices": {
+    "beginner": [
+      {
+        "id": "U3-CM-B01",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which statement creates the 1×3 row vector with elements 1, 4, and 5?",
+        "options": [
+          "[1;4;5]",
+          "[1,4,5]",
+          "1:4:5",
+          "{1,4,5}"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — semicolons separate rows, so this is a 3×1 column vector.",
+          "Correct — commas (or spaces) inside square brackets separate elements within one row.",
+          "Incorrect — this colon expression starts at 1 and steps by 4, giving [1 5].",
+          "Incorrect — curly braces create a cell array, not a numeric row vector."
+        ],
+        "explanation": "A row vector is typed inside square brackets with its elements separated by commas or spaces. A semicolon starts a new row.",
+        "concept": "Creating a row vector",
+        "tags": [
+          "row vector",
+          "brackets"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-B02",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The statement cv = [1;4;5] creates a column vector with three rows and one column.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — each semicolon starts a new row, so three numbers separated by semicolons stack into a 3×1 column.",
+          "Incorrect — semicolons separate rows, so the three values land in three different rows."
+        ],
+        "explanation": "Inside square brackets, semicolons separate rows. Three values separated by semicolons form a 3×1 column vector.",
+        "concept": "Creating a column vector",
+        "tags": [
+          "column vector",
+          "semicolon"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-B03",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does rv = 1:2:5 create?",
+        "options": [
+          "[1 2 3 4 5]",
+          "[1 3 5]",
+          "[1 5]",
+          "[2 4]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the middle number is the increment, which is 2, not 1.",
+          "Correct — it starts at 1, adds 2 each time, and stops at 5.",
+          "Incorrect — that would require an increment of 4.",
+          "Incorrect — the vector starts at the first number, 1, not at the step."
+        ],
+        "explanation": "The syntax is start:step:stop. Starting at 1 and adding 2 each time gives 1, 3, 5.",
+        "concept": "Colon operator with a step",
+        "tags": [
+          "colon operator"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-B04",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does linspace(0,20,5) return?",
+        "options": [
+          "[0 4 8 12 16 20]",
+          "[0 20]",
+          "[5 10 15 20 25]",
+          "[0 5 10 15 20]"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — that has six elements; the third argument is the number of elements, 5.",
+          "Incorrect — linspace returns n elements, not only the endpoints.",
+          "Incorrect — the vector starts at the first argument, 0.",
+          "Correct — five regularly spaced elements from 0 to 20, with spacing (20−0)/(5−1) = 5."
+        ],
+        "explanation": "linspace(e1,e2,n) returns n regularly spaced elements from e1 to e2. The spacing is (e2−e1)/(n−1) = 5 here.",
+        "concept": "linspace",
+        "tags": [
+          "linspace"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-B05",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each MATLAB syntax to what it does.",
+        "options": [
+          "e1:step:e2",
+          "linspace(e1,e2,n)",
+          "[a, b]",
+          "[a; b]",
+          "v'"
+        ],
+        "matchOptions": [
+          "Regularly spaced values given an increment",
+          "Regularly spaced values given the number of points",
+          "Joins vectors side by side in one row",
+          "Stacks vectors vertically",
+          "Swaps rows and columns"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "e1:step:e2 builds a vector from an increment. linspace(e1,e2,n) builds one from a number of points. Commas merge side by side, semicolons stack vertically, and the apostrophe transposes.",
+        "concept": "Vector creation syntax",
+        "tags": [
+          "matching",
+          "syntax"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-B06",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In linspace(e1,e2,n), the third argument n is the increment between elements.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the increment is not an input; it is computed as (e2−e1)/(n−1).",
+          "Correct — n is the number of elements, not the step size."
+        ],
+        "explanation": "The colon operator takes an increment; linspace takes a number of points. Mixing them up is a common mistake.",
+        "concept": "linspace versus the colon operator",
+        "commonMistakes": [
+          "Treating the third argument of linspace as the step size."
+        ],
+        "tags": [
+          "linspace",
+          "colon operator"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U3-CM-I01",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does the last line display?",
+        "code": "rv1 = [1,2,3];\nrv2 = [4,5,6];\nrv3 = [rv1,rv2];\nsize(rv3)",
+        "language": "matlab",
+        "options": [
+          "2  3",
+          "1  6",
+          "6  1",
+          "1  3"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that would be a 2×3 matrix, which requires a semicolon between rv1 and rv2.",
+          "Correct — a comma merges the two row vectors into one longer row, 1 row by 6 columns.",
+          "Incorrect — that would be a column vector.",
+          "Incorrect — the result contains both vectors, so it has six elements."
+        ],
+        "explanation": "[rv1,rv2] places the vectors side by side, giving [1 2 3 4 5 6]. Its size is 1×6.",
+        "concept": "Merging row vectors",
+        "tags": [
+          "concatenation",
+          "size"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-I02",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "How many elements does the vector 0:0.5:10 contain?",
+        "correctAnswer": {
+          "value": 21,
+          "tolerance": 0
+        },
+        "explanation": "The values run 0, 0.5, 1, …, 10, so there are 10/0.5 + 1 = 21 elements.",
+        "concept": "Counting elements of a colon vector",
+        "hint": "Number of steps is (stop − start)/step; add one for the starting value.",
+        "tags": [
+          "colon operator",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-I03",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the code so that A is the 3×3 matrix whose rows are a, b, and c.",
+        "code": "a = [1 2 3];\nb = [4 5 6];\nc = [7 8 9];\nA = [ ___ ];",
+        "language": "matlab",
+        "options": [
+          "a, b, c",
+          "a; b; c",
+          "a:b:c",
+          "a.b.c"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — commas merge the vectors into one long 1×9 row.",
+          "Correct — semicolons stack the row vectors as rows 1, 2, and 3.",
+          "Incorrect — the colon operator does not combine vectors this way.",
+          "Incorrect — this is not valid MATLAB syntax."
+        ],
+        "explanation": "A=[a;b;c] stacks the three row vectors into a 3×3 matrix, while [a,b,c] would produce a 1×9 row.",
+        "concept": "Building a matrix from vectors",
+        "tags": [
+          "matrix",
+          "concatenation"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-I04",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "A row vector rv already exists. Write one line that creates the column vector cv from it using transpose notation.",
+        "correctAnswer": "cv = rv'",
+        "acceptableAnswers": [
+          "cv = rv'",
+          "cv=rv'",
+          "cv = rv';",
+          "cv=rv';",
+          "cv = transpose(rv)",
+          "cv=transpose(rv)",
+          "cv = transpose(rv);",
+          "cv=transpose(rv);",
+          "cv = rv.'",
+          "cv=rv.'",
+          "cv = rv.';",
+          "cv=rv.';"
+        ],
+        "explanation": "The apostrophe transposes a vector: cv = rv' turns a row into a column.",
+        "concept": "Transpose to make a column vector",
+        "hint": "The transpose operator is the apostrophe.",
+        "tags": [
+          "transpose",
+          "column vector"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-I05",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "Which commands create the vector [0 5 10 15 20]? Select all that apply.",
+        "options": [
+          "0:5:20",
+          "linspace(0,20,5)",
+          "linspace(0,20,4)",
+          "[0:5:20]",
+          "0:5:25"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "0:5:20 and [0:5:20] both step by 5 from 0 to 20, and linspace(0,20,5) gives five points with spacing 5. linspace(0,20,4) gives four points with spacing 6.67, and 0:5:25 ends at 25.",
+        "concept": "Equivalent ways to create a vector",
+        "tags": [
+          "colon operator",
+          "linspace"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-I06",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "What vector does rv = -10:5:4 create?",
+        "options": [
+          "[-10 -5 0 5]",
+          "[-10 -5 0]",
+          "[-10 -5 0 4]",
+          "[-10 5]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — 5 is larger than the stop value 4, so it is not included.",
+          "Correct — the colon vector stops at the last value that does not pass 4.",
+          "Incorrect — the stop value is only included if the steps land on it.",
+          "Incorrect — the step is 5, so every fifth value is produced, not just two."
+        ],
+        "explanation": "Starting at −10 and adding 5 gives −10, −5, 0, and then 5, which exceeds the stop value 4. The vector ends at 0.",
+        "concept": "Colon vector stop value",
+        "tags": [
+          "colon operator"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U3-CM-A01",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "x = 10:-3:0",
+        "language": "matlab",
+        "options": [
+          "10  7  4  1",
+          "10  7  4  1  -2",
+          "10  -3  0",
+          "an empty vector"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — a negative step counts down and stops before passing 0.",
+          "Incorrect — values below the stop value 0 are never included.",
+          "Incorrect — the three numbers are start, step, and stop, not the elements.",
+          "Incorrect — a negative step works when the start is larger than the stop."
+        ],
+        "explanation": "With a negative step the vector counts down from 10: 10, 7, 4, 1. The next value, −2, would pass the stop value 0, so it is dropped.",
+        "concept": "Negative increments",
+        "tags": [
+          "colon operator"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-A02",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code produces an error. Why?",
+        "code": "A = [1,2,3;4,5;7,8,9]",
+        "language": "matlab",
+        "options": [
+          "Commas cannot be used inside matrices.",
+          "The rows do not all have the same number of elements.",
+          "Matrices must be created with the linspace command.",
+          "Semicolons can only be used at the end of a line."
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — commas are fine; they separate elements within a row.",
+          "Correct — row 2 has two elements while rows 1 and 3 have three, so a rectangular matrix cannot be formed.",
+          "Incorrect — brackets are the usual way to type a small matrix.",
+          "Incorrect — inside brackets a semicolon separates rows."
+        ],
+        "explanation": "Every row of a matrix must have the same number of elements. Adding the missing element to row 2 fixes the error \"Dimensions of arrays being concatenated are not consistent.\"",
+        "concept": "Rectangular matrices",
+        "tags": [
+          "matrix",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-A03",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "What is the spacing between adjacent elements of linspace(0,2,1000)? Give your answer to six decimal places.",
+        "correctAnswer": {
+          "value": 0.002002,
+          "tolerance": 5e-07
+        },
+        "explanation": "The spacing is (e2−e1)/(n−1) = 2/999 ≈ 0.002002.",
+        "concept": "Spacing produced by linspace",
+        "hint": "Use (e2 − e1)/(n − 1).",
+        "tags": [
+          "linspace",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-A04",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "A sensor is sampled at exactly 1000 evenly spaced times from 0 s to 2 s, both ends included. Which command builds the time vector?",
+        "options": [
+          "0:0.002:2",
+          "linspace(0,2,1000)",
+          "0:1000:2",
+          "linspace(0,2,0.002)"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — this gives 1001 points, one too many.",
+          "Correct — linspace takes the number of points directly, so it gives exactly 1000 points with both ends included.",
+          "Incorrect — a step of 1000 with stop value 2 returns only 0.",
+          "Incorrect — the third argument must be a number of points, not a step."
+        ],
+        "explanation": "When you know how many points you need, linspace is the natural choice. The colon operator is best when you know the step.",
+        "concept": "Choosing between linspace and the colon operator",
+        "tags": [
+          "linspace",
+          "scenario"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-A05",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What do the two disp lines display?",
+        "code": "a = [1 2 3];\nb = [4 5 6];\nM = [a;b];\nN = [a,b];\ndisp(size(M))\ndisp(size(N))",
+        "language": "matlab",
+        "options": [
+          "1  6, then 2  3",
+          "2  3, then 1  6",
+          "2  3, then 2  3",
+          "3  2, then 6  1"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — M and N are swapped in this answer.",
+          "Correct — M stacks the vectors into two rows, N joins them into one row of six.",
+          "Incorrect — only M is 2×3; the comma makes N a single 1×6 row.",
+          "Incorrect — rows and columns are reversed in this answer."
+        ],
+        "explanation": "A semicolon stacks vectors (2×3). A comma joins them side by side (1×6).",
+        "concept": "Semicolon versus comma in brackets",
+        "tags": [
+          "concatenation",
+          "size"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U3-CM-X01",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "expert",
+        "type": "code-debug",
+        "cognitiveLevel": "evaluate",
+        "question": "This code is meant to build one long column vector, but it fails. What is the correct fix?",
+        "code": "cv1 = [1;2;3];\ncv2 = [4 5 6];\ncv3 = [cv1;cv2]",
+        "language": "matlab",
+        "options": [
+          "Change cv2 to a column: cv2 = [4;5;6];",
+          "Replace the semicolon with a colon: [cv1:cv2]",
+          "Use [cv1,cv2] instead",
+          "Add a final semicolon to suppress the error"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — stacking vertically needs both pieces to have the same number of columns, and cv2 must be a column.",
+          "Incorrect — a colon does not merge vectors.",
+          "Incorrect — that would try to place a 3×1 next to a 1×3, which also fails.",
+          "Incorrect — a semicolon at the end only suppresses printing; it does not suppress errors."
+        ],
+        "explanation": "Vertical concatenation requires the same number of columns. cv1 is 3×1 and cv2 is 1×3, so cv2 must be written as a column (or transposed with cv2').",
+        "concept": "Dimension compatibility in concatenation",
+        "tags": [
+          "concatenation",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-X02",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "evaluate",
+        "question": "Order these vectors from fewest elements to most elements.",
+        "options": [
+          "10:-5:0",
+          "0:3:9",
+          "1:2:9",
+          "linspace(0,1,6)"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "10:-5:0 has 3 elements, 0:3:9 has 4, 1:2:9 has 5, and linspace(0,1,6) has 6.",
+        "concept": "Counting elements in generated vectors",
+        "tags": [
+          "ordering",
+          "colon operator",
+          "linspace"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-CM-X03",
+        "unit": 3,
+        "topic": "creating-matrices",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "a = [1 2 3] is a 1×3 row vector and b = [4;5;6] is a 3×1 column vector. Which expression creates the 1×6 row vector [1 2 3 4 5 6]?",
+        "options": [
+          "[a;b]",
+          "[a,b]",
+          "[a,b']",
+          "[a:b]"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — vertical stacking needs equal column counts, and a has 3 columns while b has 1.",
+          "Incorrect — horizontal joining needs equal row counts, and a has 1 row while b has 3.",
+          "Correct — b' is a 1×3 row, so it joins a side by side to give 1×6.",
+          "Incorrect — the colon is not a joining operator."
+        ],
+        "explanation": "Join only pieces with matching orientation. Transposing b turns it into a row so it can be joined to a.",
+        "concept": "Transposing before concatenating",
+        "tags": [
+          "transpose",
+          "concatenation"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ]
+  },
+  "matrix-indexing": {
+    "beginner": [
+      {
+        "id": "U3-IX-B01",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is A(2,3)?",
+        "options": [
+          "20",
+          "7",
+          "5",
+          "10"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that is A(2,1), second row and first column.",
+          "Incorrect — that is A(1,2).",
+          "Correct — row 2, column 3 holds 5.",
+          "Incorrect — that is A(2,2)."
+        ],
+        "explanation": "A(r,c) is the element in row r and column c. Row 2 is [20 10 5], and its third element is 5.",
+        "concept": "(row, column) indexing",
+        "tags": [
+          "indexing"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-B02",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In A(r,c), the first index is the column number and the second is the row number.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — MATLAB always lists the row first, then the column.",
+          "Correct — the first index is the row and the second is the column."
+        ],
+        "explanation": "MATLAB indexes as A(row, column). A(2,4) is the element in the second row and fourth column.",
+        "concept": "Order of indices",
+        "commonMistakes": [
+          "Swapping row and column indices."
+        ],
+        "tags": [
+          "indexing"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-B03",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what does A(:,1) return?",
+        "options": [
+          "The first row, [4 7 6]",
+          "The single element 4",
+          "The first column, [4; 20; 8]",
+          "The whole matrix"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — the colon in the row position selects all rows, so this is a column, not a row.",
+          "Incorrect — the colon selects every row, not just the first.",
+          "Correct — the colon stands for all rows and 1 selects column 1.",
+          "Incorrect — only column 1 is returned."
+        ],
+        "explanation": "A colon by itself means \"all\". A(:,1) is all rows of column 1.",
+        "concept": "Colon as \"all\"",
+        "tags": [
+          "colon",
+          "column"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-B04",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does the command A(1,1) = 25 do?",
+        "options": [
+          "Replaces the element in row 1, column 1 with 25",
+          "Multiplies the first row by 25",
+          "Creates a 25×25 matrix",
+          "Adds 25 to every element"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — this assigns a new value to that single location.",
+          "Incorrect — only one element is assigned.",
+          "Incorrect — 25 is the new value, not a size.",
+          "Incorrect — only one element changes."
+        ],
+        "explanation": "Indexing on the left side of = changes the stored element. Every other element of A stays the same.",
+        "concept": "Modifying an element",
+        "tags": [
+          "assignment",
+          "indexing"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-B05",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], match each expression to its value.",
+        "options": [
+          "A(1,2)",
+          "A(3,1)",
+          "A(2,2)",
+          "A(1,3)"
+        ],
+        "matchOptions": [
+          "7",
+          "8",
+          "10",
+          "6"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "A(1,2) is row 1, column 2 → 7. A(3,1) → 8. A(2,2) → 10. A(1,3) → 6.",
+        "concept": "Reading single elements",
+        "tags": [
+          "matching",
+          "indexing"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-B06",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which expression returns the entire second row of a matrix A?",
+        "options": [
+          "A(:,2)",
+          "A(2)",
+          "A(2,:)",
+          "A(2,2)"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that is the second column.",
+          "Incorrect — a single index refers to one element by its position, not a row.",
+          "Correct — row 2, all columns.",
+          "Incorrect — that is a single element."
+        ],
+        "explanation": "A(2,:) means row 2, all columns.",
+        "concept": "Extracting a row",
+        "tags": [
+          "colon",
+          "row"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U3-IX-I01",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what does this display?",
+        "code": "A(2:3,1:2)",
+        "language": "matlab",
+        "options": [
+          "[20 10; 8 9]",
+          "[7 6; 10 5]",
+          "[4 7; 20 10]",
+          "[10 5; 9 6]"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — rows 2 and 3, columns 1 and 2.",
+          "Incorrect — that block is rows 1–2, columns 2–3.",
+          "Incorrect — that block is rows 1–2, columns 1–2.",
+          "Incorrect — that block is rows 2–3, columns 2–3."
+        ],
+        "explanation": "The first range picks rows 2 and 3 and the second picks columns 1 and 2, giving the submatrix [20 10; 8 9].",
+        "concept": "Submatrix with ranges",
+        "tags": [
+          "submatrix",
+          "colon"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-I02",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is A(3,1) + A(1,3)?",
+        "correctAnswer": {
+          "value": 14,
+          "tolerance": 0
+        },
+        "explanation": "A(3,1) = 8 and A(1,3) = 6, so the sum is 14.",
+        "concept": "Reading single elements",
+        "tags": [
+          "indexing",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-I03",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write a single statement that sets every element of the second row of a 3×3 matrix A to 0.",
+        "correctAnswer": "A(2,:) = 0",
+        "acceptableAnswers": [
+          "A(2,:) = 0",
+          "A(2,:)=0",
+          "A(2,:) = 0;",
+          "A(2,:)=0;",
+          "A(2,1:3) = 0",
+          "A(2,1:3)=0",
+          "A(2,1:3) = 0;",
+          "A(2,1:3)=0;",
+          "A(2,1:end) = 0",
+          "A(2,1:end) = 0;",
+          "A(2,:) = zeros(1,3)",
+          "A(2,:) = zeros(1,3);",
+          "A(2,:) = [0 0 0]",
+          "A(2,:) = [0 0 0];",
+          "A(2,:) = [0,0,0]",
+          "A(2,:) = [0,0,0];"
+        ],
+        "explanation": "A(2,:) = 0 assigns the scalar 0 to every column of row 2.",
+        "concept": "Assigning to a row",
+        "hint": "Use the colon for \"all columns\".",
+        "tags": [
+          "assignment",
+          "colon"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-I04",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the code so col3 holds the third column of A.",
+        "code": "col3 = A(___, 3);",
+        "language": "matlab",
+        "options": [
+          "3",
+          "0",
+          "[]",
+          ":"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — that selects only row 3.",
+          "Incorrect — MATLAB indices start at 1.",
+          "Incorrect — an empty index returns an empty result.",
+          "Correct — the colon selects all rows of column 3."
+        ],
+        "explanation": "A(:,3) is every row of column 3.",
+        "concept": "Extracting a column",
+        "tags": [
+          "colon",
+          "column"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-I05",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "For a 3×3 matrix A, which expressions return a 1×3 row vector? Select all that apply.",
+        "options": [
+          "A(1,:)",
+          "A(:,1)",
+          "A(2,1:3)",
+          "A(3,:)",
+          "A(1:2,1)"
+        ],
+        "correctAnswer": [
+          0,
+          2,
+          3
+        ],
+        "explanation": "A(1,:), A(2,1:3), and A(3,:) are rows of three elements. A(:,1) is a 3×1 column and A(1:2,1) is a 2×1 column.",
+        "concept": "Shape of indexed results",
+        "tags": [
+          "indexing",
+          "shape"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-I06",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "For a 3×3 matrix A, A(1:3,1:3) returns the entire matrix.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — rows 1 through 3 and columns 1 through 3 cover every element.",
+          "Incorrect — both ranges cover the full extent of the matrix."
+        ],
+        "explanation": "The lecture notes that A(1:3,1:3) is the same as A for a 3×3 matrix.",
+        "concept": "Ranges that cover the whole matrix",
+        "tags": [
+          "submatrix"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U3-IX-A01",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is B after this code?",
+        "code": "B = A;\nB(1:2,1:2) = 0;\nB",
+        "language": "matlab",
+        "options": [
+          "[0 0 0; 0 0 0; 8 9 6]",
+          "[0 0 6; 0 0 5; 8 9 6]",
+          "[4 7 6; 20 10 5; 0 0 0]",
+          "[0 0 0; 20 10 5; 8 9 6]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — only the first two columns and the first two rows are changed.",
+          "Correct — the 2×2 block in the upper left is zeroed.",
+          "Incorrect — the last row is not affected.",
+          "Incorrect — two rows and two columns are selected, not just row 1."
+        ],
+        "explanation": "B(1:2,1:2) names the upper-left 2×2 block. Assigning 0 to it leaves the third row and third column unchanged.",
+        "concept": "Assigning to a submatrix",
+        "tags": [
+          "submatrix",
+          "assignment"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-A02",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code fails. What is the cause?",
+        "code": "A = [4 7 6; 20 10 5; 8 9 6];\nfirst = A(0,1);",
+        "language": "matlab",
+        "options": [
+          "A(0,1) is valid but returns zero",
+          "MATLAB indices start at 1, so index 0 is invalid",
+          "A needs to be transposed first",
+          "The semicolon after A(0,1) is not allowed"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — MATLAB does not treat index 0 as zero.",
+          "Correct — the first row is row 1, so use A(1,1).",
+          "Incorrect — transposition has nothing to do with the error.",
+          "Incorrect — a semicolon only suppresses printing."
+        ],
+        "explanation": "MATLAB counts from 1. Asking for row 0 produces an error saying that indices must be positive integers.",
+        "concept": "One-based indexing",
+        "tags": [
+          "indexing",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-A03",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is size(A) after this code?",
+        "code": "A(4,4) = 1;\nsize(A)",
+        "language": "matlab",
+        "options": [
+          "3  3",
+          "an error",
+          "4  4",
+          "1  1"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — assigning outside the matrix does not leave the size unchanged.",
+          "Incorrect — assigning outside the current size is allowed for a new element.",
+          "Correct — MATLAB enlarges A to 4×4 and fills unassigned new elements with zeros.",
+          "Incorrect — size reports the dimensions of the whole matrix, not just the new element."
+        ],
+        "explanation": "Assigning to an element beyond the current size expands the matrix and pads the new locations with zeros.",
+        "concept": "Growing a matrix by assignment",
+        "tags": [
+          "assignment",
+          "size"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-A04",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is the sum of all four elements in A(2:3,2:3)?",
+        "correctAnswer": {
+          "value": 30,
+          "tolerance": 0
+        },
+        "explanation": "A(2:3,2:3) = [10 5; 9 6], and 10 + 5 + 9 + 6 = 30.",
+        "concept": "Submatrix sums",
+        "tags": [
+          "submatrix",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-A05",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This line fails with a size-mismatch error. Why?",
+        "code": "A = [4 7 6; 20 10 5; 8 9 6];\nA(2,:) = [1 2];",
+        "language": "matlab",
+        "options": [
+          "Row 2 has three elements, but only two values are supplied",
+          "The colon cannot be used on the left of =",
+          "A must be created with zeros first",
+          "2 is an invalid row index"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the left side is 1×3 and the right side is 1×2, so they do not match.",
+          "Incorrect — a colon is allowed on the left side of an assignment.",
+          "Incorrect — A already exists.",
+          "Incorrect — row 2 exists in a 3×3 matrix."
+        ],
+        "explanation": "The number of values assigned must match the size of the target (or be a single scalar).",
+        "concept": "Matching sizes in assignment",
+        "tags": [
+          "assignment",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U3-IX-X01",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "D is a 3×4 matrix: each row is a patient and each column is a measurement. Which expression returns patient 2’s measurements 2 through 4?",
+        "options": [
+          "D(2:4,2)",
+          "D(2,2:4)",
+          "D(2:4,2:4)",
+          "D(2,2,4)"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that picks rows 2–4 of column 2.",
+          "Correct — row 2, columns 2 through 4.",
+          "Incorrect — that is a block of three rows and three columns.",
+          "Incorrect — this is not a valid way to name three elements in a matrix."
+        ],
+        "explanation": "A single row index plus a range of columns picks consecutive elements from one row.",
+        "concept": "Row segments",
+        "tags": [
+          "scenario",
+          "submatrix"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-X02",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "expert",
+        "type": "code-debug",
+        "cognitiveLevel": "evaluate",
+        "question": "This code is meant to swap rows 1 and 2 of A, but afterward both rows are identical. What is the fix?",
+        "code": "A(1,:) = A(2,:);\nA(2,:) = A(1,:);",
+        "language": "matlab",
+        "options": [
+          "Save row 1 in a temporary variable first, then assign it to row 2",
+          "Reverse the order of the two lines",
+          "Replace both colons with 1:3",
+          "Use A(1,2) and A(2,1)"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the first line overwrote row 1, so the original is lost unless it was saved.",
+          "Incorrect — the second row would then be overwritten the same way.",
+          "Incorrect — the ranges do not change the overwrite.",
+          "Incorrect — those are single elements, not rows."
+        ],
+        "explanation": "After the first line both rows hold the old row 2. Write temp = A(1,:); A(1,:) = A(2,:); A(2,:) = temp; to swap them.",
+        "concept": "Swapping rows",
+        "tags": [
+          "assignment",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-IX-X03",
+        "unit": 3,
+        "topic": "matrix-indexing",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "For A = [4 7 6; 20 10 5; 8 9 6], what is the sum of row 2 of D after this code?",
+        "code": "D = A;\nD(:,2) = D(:,1);",
+        "language": "matlab",
+        "correctAnswer": {
+          "value": 45,
+          "tolerance": 0
+        },
+        "explanation": "The second column becomes a copy of the first: row 2 is [20 20 5], so the sum is 45.",
+        "concept": "Copying columns",
+        "tags": [
+          "assignment",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ]
+  },
+  "matrix-arithmetic": {
+    "beginner": [
+      {
+        "id": "U3-AR-B01",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which operator performs element-by-element multiplication of two matrices?",
+        "options": [
+          "*",
+          ".*",
+          "./",
+          "^"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — this performs true matrix multiplication.",
+          "Correct — the dot makes the operation act on matching elements.",
+          "Incorrect — this performs element-by-element division.",
+          "Incorrect — this raises a square matrix to a power."
+        ],
+        "explanation": ".* multiplies elements at the same location. * is matrix multiplication.",
+        "concept": "Element-wise multiplication",
+        "tags": [
+          "operators"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B02",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In MATLAB, adding two matrices of the same size with + works element by element: each element is added to the element at the same location in the other matrix.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — each element is added to the element at the same location.",
+          "Incorrect — + never combines whole rows with whole columns; it pairs up elements at matching locations."
+        ],
+        "explanation": "A + B adds corresponding elements, and a scalar is added to every element.",
+        "concept": "Addition and subtraction",
+        "tags": [
+          "addition"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B03",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "For two 2×2 matrices A and B, what does A*B compute?",
+        "options": [
+          "Element-by-element products",
+          "True matrix multiplication (rows times columns)",
+          "The sum of A and B",
+          "Element-by-element division"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that is .*, not *.",
+          "Correct — * is matrix multiplication.",
+          "Incorrect — that is +.",
+          "Incorrect — that is ./."
+        ],
+        "explanation": "Each element of A*B is a row of A multiplied element by element with a column of B and summed.",
+        "concept": "Matrix multiplication",
+        "tags": [
+          "matrix multiplication"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B04",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A = [2 3; -4 4] and B = [4 3; 5 2]. What is the element in row 1, column 1 of A.*B?",
+        "correctAnswer": {
+          "value": 8,
+          "tolerance": 0
+        },
+        "explanation": "A(1,1)·B(1,1) = 2·4 = 8.",
+        "concept": "Element-by-element product",
+        "tags": [
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B05",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "What does [2,3].^2 return?",
+        "options": [
+          "[4 6]",
+          "[8 9]",
+          "an error",
+          "[4 9]"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — only multiplying by 2 gives that; .^2 squares.",
+          "Incorrect — .^2 squares each element, and 2 squared is 4, not 8.",
+          "Incorrect — a scalar exponent on a vector with .^ is allowed.",
+          "Correct — each element is squared."
+        ],
+        "explanation": ".^ raises every element to the power individually.",
+        "concept": "Element-wise exponentiation",
+        "tags": [
+          "exponent"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B06",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each operator to the operation it performs.",
+        "options": [
+          ".*",
+          "./",
+          ".\\",
+          ".^"
+        ],
+        "matchOptions": [
+          "Element-by-element multiplication",
+          "Element-by-element right division",
+          "Element-by-element left division",
+          "Element-by-element exponentiation"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The dot before an operator makes it act element by element; \\ is matrix left division.",
+        "concept": "Operators",
+        "tags": [
+          "matching",
+          "operators"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-B07",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Multiplying a matrix by a scalar multiplies every element of the matrix by that scalar.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — 3*A scales every element by 3.",
+          "Incorrect — scalar multiplication always applies to every element."
+        ],
+        "explanation": "For a scalar s and a matrix A, s*A scales every element.",
+        "concept": "Scalar multiplication",
+        "tags": [
+          "scalar"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U3-AR-I01",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "With A = [2 3; -4 4] and B = [4 3; 5 2], what does A.*B display?",
+        "code": "A = [2 3; -4 4];\nB = [4 3; 5 2];\nA.*B",
+        "language": "matlab",
+        "options": [
+          "[23 12; 4 -4]",
+          "[8 9; -20 8]",
+          "[6 6; 1 6]",
+          "[0.5 1; -0.8 2]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — those are the entries of A*B.",
+          "Correct — each element of A times the matching element of B.",
+          "Incorrect — that is A+B.",
+          "Incorrect — that is A./B."
+        ],
+        "explanation": "2·4 = 8, 3·3 = 9, (−4)·5 = −20, 4·2 = 8.",
+        "concept": "Element-wise multiplication",
+        "tags": [
+          "output prediction"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-I02",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "With A = [2 3; -4 4] and B = [4 3; 5 2], what does A*B display?",
+        "code": "A = [2 3; -4 4];\nB = [4 3; 5 2];\nA*B",
+        "language": "matlab",
+        "options": [
+          "[8 9; -20 8]",
+          "[6 6; 1 6]",
+          "[23 12; 4 -4]",
+          "[23 4; 12 -4]"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that is A.*B.",
+          "Incorrect — that is A+B.",
+          "Correct — row i of A times column j of B: for example 2·4 + 3·5 = 23.",
+          "Incorrect — the entries are right, but the matrix is transposed."
+        ],
+        "explanation": "(2·4+3·5, 2·3+3·2; −4·4+4·5, −4·3+4·2) = [23 12; 4 -4].",
+        "concept": "Matrix multiplication",
+        "tags": [
+          "output prediction",
+          "matrix multiplication"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-I03",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "What does [1 2 3]*[4;5;6] evaluate to?",
+        "correctAnswer": {
+          "value": 32,
+          "tolerance": 0
+        },
+        "explanation": "A 1×3 times a 3×1 is a 1×1: 1·4 + 2·5 + 3·6 = 32.",
+        "concept": "Row times column",
+        "tags": [
+          "matrix multiplication",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-I04",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the expression for element-by-element right division of A by B.",
+        "correctAnswer": "A./B",
+        "acceptableAnswers": [
+          "A./B",
+          "A ./ B",
+          "A./B;",
+          "A ./ B;",
+          "rdivide(A,B)",
+          "rdivide(A, B)",
+          "rdivide(A,B);"
+        ],
+        "explanation": "./ divides each element of A by the matching element of B.",
+        "concept": "Element-wise division",
+        "tags": [
+          "operators"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-I05",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "A and B are both 2×3 matrices. Which expressions are valid? Select all that apply.",
+        "options": [
+          "A+B",
+          "A.*B",
+          "A*B",
+          "A./B"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Addition, element-wise multiplication, and element-wise division need matching sizes. True matrix multiplication needs the inner dimensions to match, and 2×3 times 2×3 does not satisfy that.",
+        "concept": "Size requirements",
+        "tags": [
+          "dimensions"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-I06",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "analyze",
+        "question": "For square matrices, A\\B and A.\\B return the same result.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the two operators have different definitions.",
+          "Correct — A\\B is matrix left division, equivalent to inv(A)*B, while A.\\B divides element by element."
+        ],
+        "explanation": "\\ solves A·X = B (matrix left division). .\\ divides B by A element by element.",
+        "concept": "Left division",
+        "tags": [
+          "division"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U3-AR-A01",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code produces a dimension error. What is the fix?",
+        "code": "x = [1 2 3];\ny = [4 5 6];\nz = x*y",
+        "language": "matlab",
+        "options": [
+          "Use x.*y to multiply element by element",
+          "Change the semicolons to commas",
+          "Convert y to a scalar",
+          "Use x+y instead"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — 1×3 times 1×3 is not defined for matrix multiplication, but .* works on same-size vectors.",
+          "Incorrect — the semicolons are not the problem.",
+          "Incorrect — that discards data.",
+          "Incorrect — that changes the calculation."
+        ],
+        "explanation": "For matrix multiplication the inner dimensions must agree. Use .* for products of matching elements.",
+        "concept": "Choosing * versus .*",
+        "tags": [
+          "debugging",
+          "operators"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-A02",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this display?",
+        "code": "2.^[2,4]",
+        "language": "matlab",
+        "options": [
+          "[4 8]",
+          "[4 16]",
+          "[4 6]",
+          "[2 4]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that would be 2*[2 4].",
+          "Correct — each exponent is applied to the base 2.",
+          "Incorrect — the result is not a sum.",
+          "Incorrect — the base is not left unchanged."
+        ],
+        "explanation": "A scalar base with a vector exponent gives 2^2 and 2^4.",
+        "concept": "Element-wise exponentiation",
+        "tags": [
+          "exponent"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-A03",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this display?",
+        "code": "[1,3]./[2,8]",
+        "language": "matlab",
+        "options": [
+          "[0.5000 0.3750]",
+          "[2 2.6667]",
+          "[0.5000 2.6667]",
+          "[3 11]"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — 1/2 and 3/8.",
+          "Incorrect — that is the left division [1,3].\\[2,8].",
+          "Incorrect — the two elements are divided in the same direction.",
+          "Incorrect — division is not addition."
+        ],
+        "explanation": "Right division divides the first by the second: 1/2 = 0.5 and 3/8 = 0.375.",
+        "concept": "Right division",
+        "tags": [
+          "division"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-A04",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "With A = [2 3; -4 4] and B = [4 3; 5 2], what is the element in row 2, column 1 of A\\B?",
+        "correctAnswer": {
+          "value": 1.3,
+          "tolerance": 0.001
+        },
+        "explanation": "A\\B = inv(A)*B = [0.05 0.3; 1.3 0.8], so the element in row 2, column 1 is 1.3.",
+        "concept": "Matrix left division",
+        "tags": [
+          "numeric",
+          "division"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-A05",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "M is 2×3 and N is 3×4. What is the size of M*N?",
+        "options": [
+          "2×3",
+          "3×4",
+          "3×3",
+          "2×4"
+        ],
+        "correctAnswer": 3,
+        "optionExplanations": [
+          "Incorrect — the result does not keep M’s columns.",
+          "Incorrect — the result does not keep N’s rows.",
+          "Incorrect — the result does not take the inner dimensions.",
+          "Correct — the inner dimensions (3) cancel, leaving rows of M and columns of N."
+        ],
+        "explanation": "The inner dimensions must match, and the result has the outer dimensions.",
+        "concept": "Dimensions of products",
+        "tags": [
+          "dimensions"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U3-AR-X01",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "With A = [2 3; -4 4] and B = [4 3; 5 2], what is the element in row 1, column 1 of B*A? Note that A*B has 23 in that position.",
+        "correctAnswer": {
+          "value": -4,
+          "tolerance": 0
+        },
+        "explanation": "(B*A)(1,1) = 4·2 + 3·(−4) = −4. Matrix multiplication is not commutative.",
+        "concept": "Order matters",
+        "tags": [
+          "matrix multiplication",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-X02",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "Q is a 1×5 vector of flow rates and dP is a 1×5 vector of pressure drops. You want a 1×5 vector of hydraulic powers, each flow multiplied by its own pressure drop. Which expression is correct?",
+        "options": [
+          "Q*dP",
+          "Q.*dP",
+          "Q+dP",
+          "Q.^dP"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — 1×5 times 1×5 fails the inner-dimension rule.",
+          "Correct — each flow rate is multiplied by its own pressure drop.",
+          "Incorrect — that adds the values.",
+          "Incorrect — this raises flows to powers."
+        ],
+        "explanation": ".* pairs up matching elements, which is exactly what is needed.",
+        "concept": "Choosing element-wise operators",
+        "tags": [
+          "scenario"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-X03",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "expert",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this display?",
+        "code": "[1 2 3].^2 - 2",
+        "language": "matlab",
+        "options": [
+          "[-1 2 7]",
+          "[1 4 9]",
+          "[-1 0 1]",
+          "an error"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — squares first, then subtracts 2 from each.",
+          "Incorrect — the subtraction of 2 is missing.",
+          "Incorrect — subtraction is not before squaring.",
+          "Incorrect — a scalar can be subtracted from a vector."
+        ],
+        "explanation": ".^ has higher precedence than subtraction, so each element is squared and then 2 is subtracted.",
+        "concept": "Precedence",
+        "tags": [
+          "precedence"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-AR-X04",
+        "unit": 3,
+        "topic": "matrix-arithmetic",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A is an invertible square matrix. Which expression equals A\\B?",
+        "options": [
+          "inv(A)*B",
+          "A.\\B",
+          "B/A",
+          "A*inv(B)"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — left division solves A·X = B, so X = inv(A)*B.",
+          "Incorrect — that divides element by element.",
+          "Incorrect — that equals B*inv(A).",
+          "Incorrect — that has the matrices in the wrong roles."
+        ],
+        "explanation": "Left division is the same as multiplying by the inverse on the left. Right division A/B is A*inv(B).",
+        "concept": "Division and inverses",
+        "tags": [
+          "inverse",
+          "division"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ]
+  },
+  "matrix-functions": {
+    "beginner": [
+      {
+        "id": "U3-FN-B01",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "For B = [1 2 3; 4 5 6], what does size(B) return?",
+        "options": [
+          "[3 2]",
+          "[2 3]",
+          "6",
+          "[1 6]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — rows come first; B has two rows.",
+          "Correct — two rows and three columns.",
+          "Incorrect — that is the count of elements.",
+          "Incorrect — the matrix is not reshaped."
+        ],
+        "explanation": "size returns [rows columns].",
+        "concept": "size",
+        "tags": [
+          "size"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-B02",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "For S = [1 2 3; 4 5 6; 7 8 9], what does sum(S) return?",
+        "options": [
+          "45",
+          "[6 15 24]",
+          "[12 15 18]",
+          "[1 2 3]"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that would be the sum of all elements.",
+          "Incorrect — those are row sums.",
+          "Correct — sum adds each column.",
+          "Incorrect — the first row is not returned."
+        ],
+        "explanation": "For a matrix, sum returns a row vector of column sums: 1+4+7, 2+5+8, 3+6+9.",
+        "concept": "sum",
+        "tags": [
+          "sum"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-B03",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "For S = [1 2 3; 4 5 6; 7 8 9], what does max(S) return?",
+        "options": [
+          "[7 8 9]",
+          "9",
+          "[3 6 9]",
+          "[1 2 3]"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the largest value in each column.",
+          "Incorrect — that would be the overall maximum.",
+          "Incorrect — those are row maxima.",
+          "Incorrect — those are column minima."
+        ],
+        "explanation": "For a matrix, max works column by column.",
+        "concept": "max",
+        "tags": [
+          "max"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-B04",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "When applied to a matrix, sum(A) adds up the elements in each column and returns a row vector.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — that is how sum, max, and min work by default.",
+          "Incorrect — these functions act on each column separately."
+        ],
+        "explanation": "The lecture shows sum(A) for a 3×3 matrix returning a row of three column sums.",
+        "concept": "Column-wise functions",
+        "tags": [
+          "sum"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-B05",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each function to what it does.",
+        "options": [
+          "zeros(a,b)",
+          "ones(a,b)",
+          "eye(a,b)",
+          "size(A)",
+          "find(A)"
+        ],
+        "matchOptions": [
+          "Matrix filled with zeros",
+          "Matrix filled with ones",
+          "Ones on the main diagonal, zeros elsewhere",
+          "Number of rows and columns",
+          "Locations of nonzero elements"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "zeros and ones fill a matrix with a constant, eye builds the identity pattern, size reports dimensions, and find locates nonzero elements.",
+        "concept": "Function summary",
+        "tags": [
+          "matching"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-B06",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "zeros(4,2) creates a matrix with 2 rows and 4 columns.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — the first argument is the number of rows.",
+          "Correct — zeros(a,b) has a rows and b columns, so zeros(4,2) has 4 rows and 2 columns."
+        ],
+        "explanation": "The first input is rows and the second is columns.",
+        "concept": "zeros dimensions",
+        "tags": [
+          "zeros"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U3-FN-I01",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this display?",
+        "code": "eye(3,4)",
+        "language": "matlab",
+        "options": [
+          "[1 1 1 1; 1 1 1 1; 1 1 1 1]",
+          "[1 0 0 0; 0 1 0 0; 0 0 1 0]",
+          "[0 0 0 0; 0 0 0 0; 0 0 0 0]",
+          "[1 0 0; 0 1 0; 0 0 1; 0 0 0]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — that is ones(3,4).",
+          "Correct — ones on the main diagonal of a 3×4 matrix.",
+          "Incorrect — that is zeros(3,4).",
+          "Incorrect — that is eye(4,3)."
+        ],
+        "explanation": "eye(a,b) puts ones on the main diagonal and zeros elsewhere.",
+        "concept": "eye",
+        "tags": [
+          "eye"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I02",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this display?",
+        "code": "B = [1 2 3; 4 5 6];\nmin(B)",
+        "language": "matlab",
+        "options": [
+          "[1 2 3]",
+          "1",
+          "[3 6]",
+          "[4 5 6]"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the minimum of each column.",
+          "Incorrect — that would be the overall minimum.",
+          "Incorrect — row maxima are not shown.",
+          "Incorrect — those are column maxima."
+        ],
+        "explanation": "min works down each column.",
+        "concept": "min",
+        "tags": [
+          "min"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I03",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For S = [1 2 3; 4 5 6; 7 8 9], what does sum(sum(S)) evaluate to?",
+        "correctAnswer": {
+          "value": 45,
+          "tolerance": 0
+        },
+        "explanation": "sum(S) = [12 15 18], and summing again gives 45.",
+        "concept": "Total of a matrix",
+        "tags": [
+          "sum",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I04",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the command that creates a 3-row, 5-column matrix of zeros.",
+        "correctAnswer": "zeros(3,5)",
+        "acceptableAnswers": [
+          "zeros(3,5)",
+          "zeros(3, 5)",
+          "zeros(3,5);",
+          "zeros(3, 5);",
+          "A = zeros(3,5)",
+          "A=zeros(3,5)",
+          "A = zeros(3,5);",
+          "A=zeros(3,5);",
+          "A = zeros(3, 5);"
+        ],
+        "explanation": "zeros(3,5) gives 3 rows and 5 columns.",
+        "concept": "zeros",
+        "tags": [
+          "zeros"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I05",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "M = [1 2 3; 4 5 0; 7 0 9]. What does a' display?",
+        "code": "M = [1 2 3; 4 5 0; 7 0 9];\n[a,b] = find(M);\na'",
+        "language": "matlab",
+        "options": [
+          "1  1  1  2  2  3  3",
+          "1  2  3  1  2  1  3",
+          "1  2  3  4  5  7  9",
+          "1  2  3  4  5  6  7"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — those are the column indices, which are stored in b.",
+          "Correct — nonzeros are listed down column 1, then column 2, then column 3.",
+          "Incorrect — those are the values, not the rows.",
+          "Incorrect — those are not row numbers."
+        ],
+        "explanation": "find scans column by column and returns row indices in a and column indices in b.",
+        "concept": "find",
+        "tags": [
+          "find"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I06",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "K is a square matrix. What does diag(K) return?",
+        "options": [
+          "The main diagonal elements as a column vector",
+          "The sum of all elements",
+          "The identity matrix",
+          "The number of rows"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — this extracts the diagonal.",
+          "Incorrect — that is sum(sum(K)).",
+          "Incorrect — that is eye.",
+          "Incorrect — that is size."
+        ],
+        "explanation": "diag(K) extracts the main diagonal as a column vector.",
+        "concept": "diag",
+        "tags": [
+          "diag"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-I07",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "[r,c] = find(A) returns the nonzero values of A.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — r and c hold the row and column indices.",
+          "Correct — find returns the positions of the nonzero elements, not the values."
+        ],
+        "explanation": "To get the values, index A with those positions.",
+        "concept": "find",
+        "tags": [
+          "find"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U3-FN-A01",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "N = [0 0 3; 4 5 6]. What do r and c contain after [r,c] = find(N)?",
+        "code": "N = [0 0 3; 4 5 6];\n[r,c] = find(N);",
+        "language": "matlab",
+        "options": [
+          "r = 1 2 3 4, c = 3 4 5 6",
+          "r = 2 2 1 2, c = 1 2 3 3",
+          "r = 1 1 2 2 2, c = 3 1 2 3 3",
+          "r = 2 1, c = 1 3"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — those are not indices.",
+          "Correct — nonzeros in column order: (2,1), (2,2), (1,3), (2,3).",
+          "Incorrect — this list is not in column order.",
+          "Incorrect — there are four nonzero elements, not two."
+        ],
+        "explanation": "Column 1 has a nonzero in row 2, column 2 in row 2, column 3 in rows 1 and 2.",
+        "concept": "find with positions",
+        "tags": [
+          "find"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-A02",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "For S = [1 2 3; 4 5 6; 7 8 9], what is sum(max(S))?",
+        "correctAnswer": {
+          "value": 24,
+          "tolerance": 0
+        },
+        "explanation": "max(S) = [7 8 9], and 7 + 8 + 9 = 24.",
+        "concept": "Nesting functions",
+        "tags": [
+          "max",
+          "sum",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-A03",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The goal is the total of all elements of S, but the code displays a row vector. How do you fix it?",
+        "code": "total = sum(S)",
+        "language": "matlab",
+        "options": [
+          "total = sum(sum(S))",
+          "total = size(S)",
+          "total = max(S)",
+          "total = S+S"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — the inner sum adds each column, the outer sum adds those.",
+          "Incorrect — size returns dimensions.",
+          "Incorrect — max is a different calculation.",
+          "Incorrect — that doubles the matrix."
+        ],
+        "explanation": "Apply sum twice.",
+        "concept": "Summing a whole matrix",
+        "tags": [
+          "sum",
+          "debugging"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-A04",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this display?",
+        "code": "S = [1 2 3; 4 5 6; 7 8 9];\nS.*eye(3)",
+        "language": "matlab",
+        "options": [
+          "[1 2 3; 4 5 6; 7 8 9]",
+          "[1 0 0; 0 5 0; 0 0 9]",
+          "[0 2 3; 4 0 6; 7 8 0]",
+          "[1 0 0; 0 1 0; 0 0 1]"
+        ],
+        "correctAnswer": 1,
+        "optionExplanations": [
+          "Incorrect — multiplying by eye(3) removes the off-diagonal.",
+          "Correct — eye(3) is 1 on the diagonal and 0 elsewhere.",
+          "Incorrect — that keeps the off-diagonal.",
+          "Incorrect — that is eye(3) itself."
+        ],
+        "explanation": "Element-wise multiplication by eye(3) keeps the diagonal.",
+        "concept": "Masking with eye",
+        "tags": [
+          "eye"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U3-FN-X01",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "For S = [1 2 3; 4 5 6; 7 8 9], what does sum(sum(S.*eye(3))) evaluate to?",
+        "correctAnswer": {
+          "value": 15,
+          "tolerance": 0
+        },
+        "explanation": "S.*eye(3) keeps 1, 5, 9 and zeros the rest. The total is 15.",
+        "concept": "Diagonal sum",
+        "tags": [
+          "numeric",
+          "eye"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-X02",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "M = [1 2 3; 4 5 0; 7 0 9]. What does length(find(M)) evaluate to?",
+        "correctAnswer": {
+          "value": 7,
+          "tolerance": 0
+        },
+        "explanation": "find returns one index per nonzero element: 1, 2, 3, 4, 5, 7, and 9, so there are 7.",
+        "concept": "Counting nonzero elements",
+        "tags": [
+          "find",
+          "numeric"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-X03",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "expert",
+        "type": "code-completion",
+        "cognitiveLevel": "create",
+        "question": "Complete the code to build a 4×4 matrix with 5 in every diagonal position and zeros elsewhere.",
+        "code": "T = 5 * ___;",
+        "language": "matlab",
+        "options": [
+          "ones(4)",
+          "zeros(4)",
+          "eye(4)",
+          "4"
+        ],
+        "correctAnswer": 2,
+        "optionExplanations": [
+          "Incorrect — that puts 5 in all sixteen positions, not only on the diagonal.",
+          "Incorrect — that would make every element zero.",
+          "Correct — eye(4) has ones on the main diagonal and zeros elsewhere, so multiplying by 5 puts 5 in each diagonal position.",
+          "Incorrect — that gives the single number 20, not a matrix."
+        ],
+        "explanation": "Multiplying a matrix by a scalar multiplies every element. The ones on the diagonal of eye(4) become 5, and the zeros stay zero.",
+        "concept": "Building a diagonal matrix",
+        "tags": [
+          "eye"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      },
+      {
+        "id": "U3-FN-X04",
+        "unit": 3,
+        "topic": "matrix-functions",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "D is a 5×3 matrix of daily readings: each row is a day and each column is a different measurement. Which command gives the total of each measurement across the five days?",
+        "options": [
+          "sum(D)",
+          "sum(D')",
+          "sum(sum(D))",
+          "max(D)"
+        ],
+        "correctAnswer": 0,
+        "optionExplanations": [
+          "Correct — a row vector of three column sums.",
+          "Incorrect — that sums each row of D, giving one total per day instead of one per measurement.",
+          "Incorrect — this gives one grand total.",
+          "Incorrect — that returns column maxima."
+        ],
+        "explanation": "sum acts on columns by default.",
+        "concept": "Column-wise summaries",
+        "tags": [
+          "sum",
+          "scenario"
+        ],
+        "references": [
+          "Unit 3 – Lecture 3"
+        ]
+      }
+    ]
+  }
+}
