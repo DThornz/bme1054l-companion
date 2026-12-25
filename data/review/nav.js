@@ -53,6 +53,11 @@ export const REVIEW_CHAPTERS = [
   // ─ Unit 7 ─
   { unit: 7, id: 'signal-fundamentals', topic: 'signal-fundamentals', title: 'Biosignals, Sampling & Aliasing', keywords: ['biosignal', 'ecg', 'emg', 'fmri', 'amplitude', 'period', 'frequency', 'hertz', 'continuous', 'discrete', 'sampling rate', 'sampling period', 'shannon-nyquist', 'nyquist', 'aliasing', 'time domain', 'time vector'] },
   { unit: 7, id: 'fourier-analysis', topic: 'fourier-analysis', title: 'Frequency Domain & the Fourier Transform', keywords: ['fourier transform', 'inverse fourier transform', 'dft', 'fft', 'fft', 'ifft', 'frequency domain', 'spectrum', 'magnitude', 'abs', 'symmetry', 'frequency vector', 'filter', 'low pass', 'high pass', 'bandpass', 'bandstop', 'powerline interference', 'noise'] },
+
+  // ─ Unit 8 ─
+  { unit: 8, id: 'linear-systems', topic: 'linear-systems', title: 'Solving Linear Systems', keywords: ['linear systems', 'a*x = b', 'matrix form', 'inv', 'inverse', 'left division', 'backslash', 'gaussian elimination', 'identity matrix', 'determinant', 'singular'] },
+  { unit: 8, id: 'interpolation', topic: 'interpolation', title: 'Interpolation', keywords: ['interpolation', 'interp1', 'linear interpolation', 'spline', 'cubic spline', 'extrapolation', 'nan', 'xnew'] },
+  { unit: 8, id: 'curve-fitting', topic: 'curve-fitting', title: 'Curve Fitting & Regression', keywords: ['curve fitting', 'regression', 'least squares', 'residual', 'polyfit', 'polyval', 'polynomial', 'sum of squared errors', 'norm', 'basic fitting'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

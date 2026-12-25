@@ -1,0 +1,1633 @@
+{
+  "linear-systems": {
+    "beginner": [
+      {
+        "id": "U8-LS-B01",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "A system of linear equations is written in matrix form as A*X = B. What does A hold?",
+        "options": [
+          "The column vector of constants on the right-hand side",
+          "The identity matrix",
+          "The matrix of coefficients multiplying the unknowns",
+          "The column vector of unknowns"
+        ],
+        "correctAnswer": 2,
+        "explanation": "In A*X = B, A is the matrix of coefficients, X is the column vector of unknowns, and B is the column vector of constants.",
+        "optionExplanations": [
+          "Incorrect — that is B, not A.",
+          "Incorrect — the identity matrix is a separate matrix with 1s on the diagonal; it is not part of the A*X = B form.",
+          "Correct — A collects the coefficients of x, y, z, ... from every equation, one row per equation.",
+          "Incorrect — that is X, not A."
+        ],
+        "concept": "Matrix form of a linear system",
+        "tags": [
+          "matrix form",
+          "coefficients"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-B02",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In MATLAB, the expression A\\B solves the system A*X = B using Gaussian elimination.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Left division (the backslash operator) solves A*X = B by Gaussian elimination. It is one of the two methods in the lecture, the other being X = inv(A)*B.",
+        "optionExplanations": [
+          "Correct — the lecture describes left division as using Gaussian elimination.",
+          "Incorrect — the backslash operator is MATLAB’s direct solver for linear systems."
+        ],
+        "concept": "Left division",
+        "tags": [
+          "left division",
+          "backslash"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-B03",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which command solves A*X = B using the inverse of A?",
+        "options": [
+          "X = inv(A)*B",
+          "X = B*inv(A)",
+          "X = A*inv(B)",
+          "X = inv(A)/B"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Starting from A*X = B, left-multiply both sides by inv(A): X = inv(A)*B.",
+        "optionExplanations": [
+          "Correct — left-multiplying B by the inverse gives X = A⁻¹·B.",
+          "Incorrect — the inverse must multiply B from the left; B*inv(A) has the order reversed and normally fails on dimensions.",
+          "Incorrect — this inverts B, which is a vector of constants, not the coefficient matrix.",
+          "Incorrect — there is no such solution formula; the inverse multiplies B."
+        ],
+        "concept": "Inverse method",
+        "tags": [
+          "inv",
+          "inverse"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-B04",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What is the identity matrix?",
+        "options": [
+          "A matrix whose rows and columns are swapped",
+          "A matrix with all zero entries",
+          "A matrix of all ones",
+          "A square matrix with 1s on the diagonal and 0s everywhere else"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The identity matrix I has 1s on the main diagonal and 0s elsewhere. The product of a matrix and its inverse is I, which is why X = inv(A)*B works.",
+        "optionExplanations": [
+          "Incorrect — that describes a transpose, not an identity matrix.",
+          "Incorrect — that is a zero matrix.",
+          "Incorrect — the identity has ones only on its diagonal.",
+          "Correct — multiplying any matrix by I leaves it unchanged, and inv(A)*A gives I."
+        ],
+        "concept": "Identity matrix",
+        "tags": [
+          "identity matrix",
+          "inverse"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-B05",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each item in A*X = B (or its solution) to what it represents.",
+        "options": [
+          "A",
+          "X",
+          "B",
+          "inv(A)*A"
+        ],
+        "matchOptions": [
+          "The identity matrix",
+          "The matrix of coefficients",
+          "The column vector of constants",
+          "The column vector of unknowns"
+        ],
+        "correctAnswer": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "explanation": "A holds the coefficients, X the unknowns, B the constants, and multiplying a matrix by its own inverse gives the identity matrix.",
+        "concept": "Parts of A*X = B",
+        "tags": [
+          "matrix form",
+          "identity matrix"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U8-LS-I01",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Solve the system 2x + y = 11 and x + 3y = 13 in MATLAB. What is the value of y?",
+        "correctAnswer": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "explanation": "With A = [2 1; 1 3] and B = [11; 13], X = A\\B returns x = 4 and y = 3. Check: 2(4) + 3 = 11 and 4 + 3(3) = 13.",
+        "concept": "Solving a 2×2 system",
+        "hint": "Put the coefficients in A row by row and the constants in a column vector B.",
+        "tags": [
+          "left division",
+          "numeric"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-I02",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the line so that X holds the solution of the system, using left division.",
+        "code": "A = [3 2 -1; -1 3 2; 1 -1 -1];\nB = [10; 5; -1];\nX = _____;",
+        "language": "matlab",
+        "options": [
+          "A.\\B",
+          "A\\B",
+          "A/B",
+          "B\\A"
+        ],
+        "correctAnswer": 1,
+        "explanation": "X = A\\B is the left-division solution of A*X = B. Reversing the order or using element-wise division changes the meaning of the operation.",
+        "optionExplanations": [
+          "Incorrect — the dot makes the division element by element; it does not solve the linear system.",
+          "Correct — left division with the coefficient matrix on the left of the backslash solves A*X = B.",
+          "Incorrect — right division expects B to have the same number of columns as A; here it errors.",
+          "Incorrect — this divides in the wrong order and does not solve A*X = B."
+        ],
+        "concept": "Left division syntax",
+        "tags": [
+          "left division",
+          "code completion"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-I03",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write one MATLAB statement that solves A*X = B for X using left division.",
+        "correctAnswer": "X = A\\B",
+        "acceptableAnswers": [
+          "X = A\\B",
+          "X=A\\B",
+          "A\\B",
+          "X = A \\ B",
+          "X = mldivide(A,B)",
+          "X=mldivide(A,B)",
+          "X = mldivide(A, B)",
+          "X = A\\B;",
+          "A\\B;",
+          "X = mldivide(A,B);"
+        ],
+        "explanation": "X = A\\B solves the system by Gaussian elimination. The function form mldivide(A,B) does the same thing.",
+        "concept": "Left division syntax",
+        "tags": [
+          "left division",
+          "code entry"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-I04",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "A = [1 2; 3 4];\nB = [5; 6];\nX = A\\B;\nfprintf('%.1f %.1f\\n', X)",
+        "language": "matlab",
+        "options": [
+          "1.0 2.0",
+          "-4.0 4.5",
+          "5.0 6.0",
+          "4.0 -4.5"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The solution is x = -4, y = 4.5. Check: 1(-4) + 2(4.5) = 5 and 3(-4) + 4(4.5) = 6.",
+        "optionExplanations": [
+          "Incorrect — that is the first row of A, not the solution X.",
+          "Correct — solving x + 2y = 5 and 3x + 4y = 6 gives x = -4 and y = 4.5.",
+          "Incorrect — those are the constants in B, not the solution.",
+          "Incorrect — the signs are reversed; check by substituting into the first equation."
+        ],
+        "concept": "Predicting a solved system",
+        "tags": [
+          "left division",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-I05",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "A is a 3×3 coefficient matrix with a unique solution and B is a 3×1 column vector. Which commands return the solution X of A*X = B? Select all that apply.",
+        "options": [
+          "X = A\\B",
+          "X = inv(A)*B",
+          "X = B\\A",
+          "X = A^-1*B"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "A\\B and inv(A)*B are the two methods from the lecture, and A^-1 is another way of writing inv(A). B\\A has the arguments reversed and does not solve this system.",
+        "concept": "Equivalent ways to solve A*X = B",
+        "tags": [
+          "left division",
+          "inv"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-I06",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "A model has 4 equations in 4 unknowns. What shape must the constants vector B have for X = A\\B to work?",
+        "options": [
+          "Any shape, since MATLAB resizes it",
+          "1×4 row vector",
+          "4×4 matrix",
+          "4×1 column vector"
+        ],
+        "correctAnswer": 3,
+        "explanation": "B has one entry per equation, so it is a 4×1 column vector. A row vector such as [10 5 -1 2] has the wrong shape and causes a dimension error.",
+        "optionExplanations": [
+          "Incorrect — MATLAB does not reshape B for you; the number of rows must match A.",
+          "Incorrect — B must be a column vector with one entry per equation.",
+          "Incorrect — a 4×4 B would solve four systems at once, which is not what this setup describes.",
+          "Correct — A is 4×4, so B needs 4 rows. One constant per equation, stacked in a column."
+        ],
+        "concept": "Shape of B",
+        "tags": [
+          "dimensions",
+          "column vector"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U8-LS-A01",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script produces an error on the last line. What is the cause?",
+        "code": "A = [3 2 -1; -1 3 2; 1 -1 -1];\nB = [10 5 -1];\nX = inv(A)*B",
+        "language": "matlab",
+        "options": [
+          "B is a 1×3 row vector, so the inner dimensions of inv(A)*B (3×3 times 1×3) do not match",
+          "A must be defined after B",
+          "The semicolon is missing after the last line",
+          "inv cannot be applied to a 3×3 matrix"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Matrix multiplication requires the number of columns of the first matrix to equal the number of rows of the second. A 3×3 times a 1×3 fails. Writing B = [10; 5; -1] fixes it.",
+        "optionExplanations": [
+          "Correct — B has to be a column vector, written [10; 5; -1], so that the matrix product is 3×3 times 3×1.",
+          "Incorrect — the order of the assignments makes no difference.",
+          "Incorrect — a missing semicolon only displays the output; it never causes an error.",
+          "Incorrect — inv works on any square matrix whose determinant is not zero."
+        ],
+        "concept": "Row versus column vector for B",
+        "commonMistakes": [
+          "Typing the constants separated by spaces instead of semicolons, which creates a row vector."
+        ],
+        "tags": [
+          "debugging",
+          "dimensions"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-A02",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "The coefficient matrix below has a unique inverse. What does the last line display?",
+        "code": "A = [3 2 -1; -1 3 2; 1 -1 -1];\ndisp(isequal(round(A*inv(A)), eye(3)))",
+        "language": "matlab",
+        "options": [
+          "0",
+          "3",
+          "1",
+          "An error, because inv(A) is undefined"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A matrix times its inverse is the identity matrix. Floating-point roundoff leaves tiny errors such as 1e-15, so rounding first lets isequal confirm the match.",
+        "optionExplanations": [
+          "Incorrect — the product A*inv(A) is the identity up to roundoff, so after rounding it matches eye(3).",
+          "Incorrect — isequal returns a single logical value, not a count.",
+          "Correct — A*inv(A) equals the identity matrix (apart from tiny roundoff), and round removes that roundoff.",
+          "Incorrect — det(A) = 1, so the inverse exists."
+        ],
+        "concept": "A times its inverse",
+        "tags": [
+          "inv",
+          "identity matrix",
+          "roundoff"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-A03",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "The determinant of a 2×2 coefficient matrix A = [2 1; 4 2] is 0. What does this tell you about the system A*X = B?",
+        "options": [
+          "MATLAB can still return the exact inverse of A",
+          "The system has exactly one solution for every B",
+          "The inverse of A does not exist, so inv(A)*B cannot give a unique solution",
+          "The solution is X = [0; 0]"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A zero determinant means A is singular: its rows are dependent (row 2 is twice row 1). There is no inverse, so the system does not have a unique solution.",
+        "optionExplanations": [
+          "Incorrect — a singular matrix has no inverse, and MATLAB warns when you try to invert one.",
+          "Incorrect — a nonzero determinant is the condition for a unique solution; here it is zero.",
+          "Correct — with det(A) = 0 the matrix is singular, so the system has either no solution or infinitely many.",
+          "Incorrect — a zero determinant says nothing about the solution being zero."
+        ],
+        "concept": "Singular matrices",
+        "tags": [
+          "determinant",
+          "singular",
+          "inverse"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-A04",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "A = [2 1; 4 2];\nfprintf('%d\\n', det(A))",
+        "language": "matlab",
+        "options": [
+          "0",
+          "4",
+          "8",
+          "2"
+        ],
+        "correctAnswer": 0,
+        "explanation": "det([a b; c d]) = a*d - b*c = 2*2 - 1*4 = 0. The matrix is singular.",
+        "optionExplanations": [
+          "Correct — the second row is twice the first, so 2*2 - 1*4 = 0.",
+          "Incorrect — that is the product of the off-diagonal entries only; the determinant subtracts it from 2*2.",
+          "Incorrect — that is not a quantity that the determinant formula produces for this matrix.",
+          "Incorrect — the determinant is 2*2 - 1*4, not either diagonal entry."
+        ],
+        "concept": "Determinant of a 2×2 matrix",
+        "tags": [
+          "det",
+          "determinant"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U8-LS-X01",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Three unknown quantities satisfy:  2x + y - z = 1,  x + 3y + 2z = 13,  x - y + z = 2.  Use MATLAB to solve the system. What is x + y + z?",
+        "correctAnswer": {
+          "value": 6,
+          "tolerance": 0
+        },
+        "explanation": "With A = [2 1 -1; 1 3 2; 1 -1 1] and B = [1; 13; 2], X = A\\B gives x = 1, y = 2, z = 3, so x + y + z = 6.",
+        "concept": "Solving a 3×3 system",
+        "hint": "Build A row by row, then B as a column, then use A\\B.",
+        "tags": [
+          "left division",
+          "multi-step"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-X02",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "Both inv(A)*B and A\\B solve A*X = B. Which statement best explains why most MATLAB users prefer A\\B in practice?",
+        "options": [
+          "It works only when inv(A) fails",
+          "It returns a different answer that is always more correct",
+          "inv is not available in the current MATLAB release",
+          "It forms the solution directly by elimination, without first computing the whole inverse matrix, which is generally faster and numerically more accurate"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The lecture presents both methods. They agree for a well-behaved system, but left division skips the extra step of building the full inverse, so it is the usual choice for numerical work.",
+        "optionExplanations": [
+          "Incorrect — both methods work on any system with a unique solution.",
+          "Incorrect — when A is well conditioned the two answers agree to many digits.",
+          "Incorrect — inv is a standard MATLAB function.",
+          "Correct — solving by elimination avoids the extra work and roundoff of building inv(A)."
+        ],
+        "concept": "inv versus left division",
+        "tags": [
+          "inv",
+          "left division",
+          "numerical accuracy"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-LS-X03",
+        "unit": 8,
+        "topic": "linear-systems",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put the steps in order for solving a linear system in MATLAB and checking the answer.",
+        "options": [
+          "Write each equation with all unknowns on the left and the constant on the right",
+          "Enter the coefficients as matrix A and the constants as column vector B",
+          "Compute X = A\\B",
+          "Check that A*X - B is (nearly) zero"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Standard form comes first, then A and B are built from it, then the system is solved, and finally the residual A*X - B confirms the result.",
+        "concept": "Workflow for a linear system",
+        "tags": [
+          "workflow",
+          "left division"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ]
+  },
+  "interpolation": {
+    "beginner": [
+      {
+        "id": "U8-INT-B01",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does interpolation do with a set of measured x–y data?",
+        "options": [
+          "It predicts values far outside the measured range",
+          "It estimates y at values of x where no measurement was taken",
+          "It removes noise from every measurement",
+          "It solves a system of linear equations"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Interpolation uses the measured data to estimate y at x values between the measurements.",
+        "optionExplanations": [
+          "Incorrect — estimating outside the range is extrapolation, which is much less reliable.",
+          "Correct — interpolation fills in values between the measured points.",
+          "Incorrect — smoothing noise is a different job; interpolation works from the data points as given.",
+          "Incorrect — that is a separate topic from interpolation."
+        ],
+        "concept": "What interpolation is",
+        "tags": [
+          "interpolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-B02",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which two interpolation techniques does the lecture call the most common?",
+        "options": [
+          "Least squares and residual interpolation",
+          "Linear interpolation and cubic spline interpolation",
+          "Quadratic and quartic interpolation",
+          "Gaussian elimination and matrix inversion"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Linear interpolation joins neighboring points with straight lines; spline interpolation passes a smooth cubic curve through them.",
+        "optionExplanations": [
+          "Incorrect — least squares is a curve-fitting technique, not an interpolation method.",
+          "Correct — these are the two methods the lecture names, both available through interp1.",
+          "Incorrect — these are not the standard pair for interp1.",
+          "Incorrect — those are methods for solving linear systems."
+        ],
+        "concept": "Linear and spline interpolation",
+        "tags": [
+          "linear",
+          "spline"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-B03",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Calling interp1(x, y, xnew) with no extra argument uses linear interpolation.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "With no method given, interp1 connects the data points with straight line segments. The method 'spline' must be requested explicitly.",
+        "optionExplanations": [
+          "Correct — linear is the default method of interp1.",
+          "Incorrect — the default is linear, not spline."
+        ],
+        "concept": "Default method of interp1",
+        "tags": [
+          "interp1",
+          "linear"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-B04",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "How do you ask interp1 for cubic spline interpolation?",
+        "options": [
+          "spline(x, y, xnew, 'interp1')",
+          "interp1(x, y, 'spline', xnew)",
+          "interp1(x, y, xnew, 'cubic')",
+          "interp1(x, y, xnew, 'spline')"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The syntax is interp1(x, y, xnew, 'spline'). The method string always comes last.",
+        "optionExplanations": [
+          "Incorrect — the arguments are swapped, which is not valid usage.",
+          "Incorrect — the method string comes after xnew, not before it.",
+          "Incorrect — this is not the argument the lecture uses for a spline.",
+          "Correct — the string 'spline' as the fourth argument selects spline interpolation."
+        ],
+        "concept": "interp1 syntax",
+        "tags": [
+          "interp1",
+          "spline"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-B05",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "beginner",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For the data x = 0:5 and y = [15 10 9 6 2 0], what does interp1(x, y, 2.5) return? (Linear interpolation, Example 1 of the lecture.)",
+        "correctAnswer": {
+          "value": 7.5,
+          "tolerance": 0
+        },
+        "explanation": "Between (2, 9) and (3, 6) the line has slope -3, so at x = 2.5 the estimate is the midpoint, (9 + 6)/2 = 7.5.",
+        "concept": "Linear interpolation by hand",
+        "tags": [
+          "interp1",
+          "linear"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U8-INT-I01",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Using the data x = 0:5 and y = [15 10 9 6 2 0], estimate y at x = 3.2 with linear interpolation.",
+        "correctAnswer": {
+          "value": 5.2,
+          "tolerance": 0.001
+        },
+        "explanation": "Between (3, 6) and (4, 2), the slope is -4. At x = 3.2: 6 + (-4)(0.2) = 5.2.",
+        "concept": "Linear interpolation",
+        "tags": [
+          "interp1",
+          "linear"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-I02",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the call so that ynew holds spline-interpolated values at xnew.",
+        "code": "x = 0:5;\ny = [15 10 9 6 2 0];\nxnew = 0.1:0.2:4.9;\nynew = interp1(x, y, xnew, _____);",
+        "language": "matlab",
+        "options": [
+          "'spline'",
+          "'poly'",
+          "'curve'",
+          "'smooth'"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The lecture’s Example 2 uses interp1(x, y, xnew, 'spline') to get the smooth curve.",
+        "optionExplanations": [
+          "Correct — the method string for cubic spline interpolation.",
+          "Incorrect — not a valid interp1 method.",
+          "Incorrect — not a valid interp1 method.",
+          "Incorrect — not a method name that interp1 accepts for this purpose in the lecture."
+        ],
+        "concept": "Requesting spline interpolation",
+        "tags": [
+          "interp1",
+          "spline",
+          "code completion"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-I03",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "x = 0:5;\ny = [15 10 9 6 2 0];\nfprintf('%.1f %.1f\\n', interp1(x, y, [0.5 4.5]))",
+        "language": "matlab",
+        "options": [
+          "15.0 0.0",
+          "12.5 2.0",
+          "12.5 1.0",
+          "10.0 0.0"
+        ],
+        "correctAnswer": 2,
+        "explanation": "interp1 accepts a vector xnew and returns one estimate per element: 12.5 at x = 0.5 and 1.0 at x = 4.5.",
+        "optionExplanations": [
+          "Incorrect — those are the first and last data values.",
+          "Incorrect — the second estimate is the midpoint of 2 and 0, which is 1.0, not 2.0.",
+          "Correct — x = 0.5 is the midpoint of (0, 15) and (1, 10), and x = 4.5 is the midpoint of (4, 2) and (5, 0).",
+          "Incorrect — those are the values at x = 1 and x = 5, not at 0.5 and 4.5."
+        ],
+        "concept": "Vector xnew",
+        "tags": [
+          "interp1",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-I04",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which statements about linear and spline interpolation of the same data are true? Select all that apply.",
+        "options": [
+          "Both pass through every original data point",
+          "Linear interpolation connects neighboring points with straight lines",
+          "Spline interpolation produces a smooth curve",
+          "Linear interpolation is smoother than spline interpolation"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "Both methods reproduce the measured points. Linear interpolation draws straight segments (visible corners), and a spline is a smooth cubic curve, so the last statement is reversed.",
+        "concept": "Linear versus spline",
+        "tags": [
+          "linear",
+          "spline"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-I05",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In interp1(x, y, xnew), xnew can be a vector, and interp1 returns one estimate for each element of xnew.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The lecture notes that xnew can be a single value or a vector of points. The output has one estimate per element.",
+        "optionExplanations": [
+          "Correct — a vector xnew returns a vector of estimates.",
+          "Incorrect — interp1 accepts a vector xnew and does not need a loop."
+        ],
+        "concept": "xnew as a vector",
+        "tags": [
+          "interp1",
+          "vectors"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-I06",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which statement draws the data as stars, the linear estimates as a red line, and the spline estimates as a blue line?",
+        "options": [
+          "plot('*',x,y,'r-',xnew,ynewlinear,'b-',xnew,ynewspline)",
+          "plot(x,y,xnew,ynewlinear,ynewspline)",
+          "plot(x,y,'*', xnew,ynewlinear,'r-', xnew,ynewspline,'b-')",
+          "plot(x,y,xnew,ynewlinear,xnew,ynewspline,'*','r-','b-')"
+        ],
+        "correctAnswer": 2,
+        "explanation": "plot(x,y,'*', xnew,ynewlinear,'r-', xnew,ynewspline,'b-') matches the plot in Example 2: data as stars, linear in red, spline in blue.",
+        "optionExplanations": [
+          "Incorrect — a style string cannot come before the data it styles.",
+          "Incorrect — this omits xnew for the spline and the style strings.",
+          "Correct — each x–y pair is followed by its own style string, as in Example 2 of the lecture.",
+          "Incorrect — the style strings must follow the pair they style, not be collected at the end."
+        ],
+        "concept": "Plotting interpolation results",
+        "tags": [
+          "plot",
+          "interp1"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U8-INT-A01",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "The data cover x = 0 to 5. What does this code display?",
+        "code": "x = 0:5;\ny = [15 10 9 6 2 0];\nfprintf('%d\\n', isnan(interp1(x, y, 6)))",
+        "language": "matlab",
+        "options": [
+          "1",
+          "0",
+          "6",
+          "An error that stops the script"
+        ],
+        "correctAnswer": 0,
+        "explanation": "By default interp1 returns NaN for any xnew outside the range of x. Extrapolation has to be requested explicitly.",
+        "optionExplanations": [
+          "Correct — x = 6 is outside the data range, so interp1 returns NaN and isnan returns 1.",
+          "Incorrect — interp1 does not extend the line past x = 5 by default.",
+          "Incorrect — isnan returns a logical value, not the query point.",
+          "Incorrect — interp1 does not stop; it returns NaN for points outside the data range."
+        ],
+        "concept": "Query points outside the data range",
+        "tags": [
+          "interp1",
+          "NaN",
+          "extrapolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-A02",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A script calls interp1(x, y, 6) with x = 0:5 and gets NaN. Which call returns a number by extending the last line segment?",
+        "options": [
+          "interp1(x, y, 6, 'nan')",
+          "interp1(x, y, 6) + 1",
+          "interp1(y, x, 6)",
+          "interp1(x, y, 6, 'linear', 'extrap')"
+        ],
+        "correctAnswer": 3,
+        "explanation": "interp1(x, y, xnew, 'linear', 'extrap') extends the end segment. For these data the estimate at x = 6 is -2, a reminder that extrapolated values can be physically meaningless.",
+        "optionExplanations": [
+          "Incorrect — 'nan' is not a valid interpolation method, so this call produces an error.",
+          "Incorrect — adding 1 to NaN is still NaN.",
+          "Incorrect — swapping x and y answers a different question: it returns 3, the x at which y = 6, not an estimate of y at x = 6.",
+          "Correct — adding 'extrap' after the method tells interp1 to extrapolate; for these data the result is -2."
+        ],
+        "concept": "extrap option",
+        "tags": [
+          "interp1",
+          "extrapolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-A03",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "For the data x = 0:5, y = [15 10 9 6 2 0], compute the spline estimate minus the linear estimate at x = 3.2, that is interp1(x,y,3.2,'spline') - interp1(x,y,3.2). Give the value.",
+        "correctAnswer": {
+          "value": -0.0128,
+          "tolerance": 0.001
+        },
+        "explanation": "The linear estimate is 5.2 and the spline estimate is 5.1872. The two methods agree closely between the points but not exactly, and the spline bends below the straight segment here.",
+        "concept": "Comparing linear and spline estimates",
+        "tags": [
+          "interp1",
+          "spline",
+          "linear"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-A04",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This call stops with the error “Sample points must be unique.” What is the cause?",
+        "code": "x = [1 2 2 3];\ny = [4 7 8 9];\nv = interp1(x, y, 2.5)",
+        "language": "matlab",
+        "options": [
+          "y must have fewer elements than x",
+          "The value 2 appears twice in x, so there is no single y for that x",
+          "interp1 only accepts integer x values",
+          "xnew lies outside the range of x"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The repeated x = 2 would assign two different y values (7 and 8) to the same x. Remove the duplicate or average the two measurements before interpolating.",
+        "optionExplanations": [
+          "Incorrect — x and y must have the same number of elements.",
+          "Correct — interp1 needs each x to appear once, because the data must describe y as a function of x.",
+          "Incorrect — x can be any real numbers.",
+          "Incorrect — that would give NaN, not an error."
+        ],
+        "concept": "Unique sample points",
+        "tags": [
+          "interp1",
+          "debugging"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U8-INT-X01",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "The data x = 0:5, y = [15 10 9 6 2 0] are smooth measurements of a quantity that decreases steadily. You need an estimate at x = 6. interp1(x, y, 6, 'spline') returns about 3.07, higher than any recent data value. How should you judge this result?",
+        "options": [
+          "Accept it, because spline is the more accurate method",
+          "Distrust it: the data are decreasing toward 0, so a rising estimate signals that the spline is extrapolating beyond the measured range, where it cannot be trusted",
+          "Replace it with NaN, since NaN is the correct answer for every query",
+          "Average it with y at x = 5 and report that"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Interpolation estimates lie between measurements. At x = 6, the spline extrapolates, and the result (3.07) conflicts with the downward trend, so it should not be trusted. Collect more data instead.",
+        "optionExplanations": [
+          "Incorrect — accuracy of a spline applies between the data points, not beyond them.",
+          "Correct — outside the data range there is no information to constrain the curve, and the cubic can turn upward.",
+          "Incorrect — NaN is simply what interp1 returns by default; it does not make the estimate more correct.",
+          "Incorrect — averaging does not turn an extrapolation into a measurement."
+        ],
+        "concept": "Extrapolation risk",
+        "tags": [
+          "interp1",
+          "spline",
+          "extrapolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-X02",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "For the data x = 0:5, y = [15 10 9 6 2 0], at what x does the data cross y = 5? Use linear interpolation with the roles swapped, interp1(y, x, 5).",
+        "correctAnswer": {
+          "value": 3.25,
+          "tolerance": 0.001
+        },
+        "explanation": "Swapping the roles makes y the independent variable. Between (x, y) = (3, 6) and (4, 2), y = 5 is a quarter of the way down from 6 to 2, so x = 3.25.",
+        "concept": "Interpolating with roles swapped",
+        "hint": "interp1 needs distinct sample points. y = [15 10 9 6 2 0] has no repeated values.",
+        "tags": [
+          "interp1",
+          "inverse interpolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-INT-X03",
+        "unit": 8,
+        "topic": "interpolation",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put the steps in order for comparing linear and spline interpolation of a data set on one plot.",
+        "options": [
+          "Enter the measured x and y vectors",
+          "Create a fine grid of new x values, xnew",
+          "Call interp1 with and without the 'spline' option",
+          "Plot the data points and both estimated curves"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The data come first, then the grid at which to estimate, then the two interp1 calls, and the plot comes last because it needs all of them.",
+        "concept": "Interpolation workflow",
+        "tags": [
+          "workflow",
+          "interp1"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ]
+  },
+  "curve-fitting": {
+    "beginner": [
+      {
+        "id": "U8-FIT-B01",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "In curve fitting, what is a residual?",
+        "options": [
+          "The number of data points",
+          "The slope of the fitted line",
+          "The largest x-value in the data",
+          "The difference between a measured y-value and the value the fitted function predicts at that x"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The residual at each point is y minus the fitted value. The lecture uses residuals to judge how well a function describes the data.",
+        "optionExplanations": [
+          "Incorrect — that is the length of the data vector, not a residual.",
+          "Incorrect — the slope is one of the fit coefficients.",
+          "Incorrect — the residual is about y, not the range of x.",
+          "Correct — residual = actual value minus calculated value."
+        ],
+        "concept": "Residual",
+        "tags": [
+          "residual"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-B02",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "A least-squares fit squares each residual before adding them so that positive and negative errors do not cancel each other.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Summing raw residuals can give zero even when the fit is poor, because positive and negative values cancel. Squaring first makes every term positive.",
+        "optionExplanations": [
+          "Correct — squaring keeps each term positive, so errors cannot cancel.",
+          "Incorrect — squaring is exactly what prevents cancellation."
+        ],
+        "concept": "Sum of squared residuals",
+        "tags": [
+          "least squares",
+          "residual"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-B03",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What does a = polyfit(x, y, n) return?",
+        "options": [
+          "The vector of coefficients of the degree-n polynomial that best fits the data",
+          "The sum of squared errors of the fit",
+          "A plot of the fit",
+          "The value of the polynomial at each x"
+        ],
+        "correctAnswer": 0,
+        "explanation": "polyfit returns the coefficient vector a. For n = 2 it holds [a2 a1 a0], the coefficients of a2*x^2 + a1*x + a0.",
+        "optionExplanations": [
+          "Correct — polyfit returns the coefficients, starting with the highest power.",
+          "Incorrect — polyfit does not return an error value in this form.",
+          "Incorrect — polyfit computes coefficients; it does not plot anything.",
+          "Incorrect — that is the job of polyval."
+        ],
+        "concept": "polyfit",
+        "tags": [
+          "polyfit",
+          "coefficients"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-B04",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What is polyval used for?",
+        "options": [
+          "Computing the sum of squared errors directly",
+          "Plotting data points",
+          "Evaluating a polynomial with given coefficients at chosen x values",
+          "Finding the coefficients of a polynomial"
+        ],
+        "correctAnswer": 2,
+        "explanation": "polyval(a, xvalues) evaluates the polynomial whose coefficient vector is a at each x in xvalues. It is how you plot a fitted curve or compute residuals.",
+        "optionExplanations": [
+          "Incorrect — polyval does not compute errors by itself.",
+          "Incorrect — polyval does not draw anything.",
+          "Correct — ypol = polyval(a, smoothx) returns the polynomial’s value at each point of smoothx.",
+          "Incorrect — that is polyfit."
+        ],
+        "concept": "polyval",
+        "tags": [
+          "polyval"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-B05",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "A polynomial of degree n can pass exactly through n + 1 data points.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "For two points there is a line (degree 1), and in general n + 1 points determine a polynomial of degree n that interpolates them.",
+        "optionExplanations": [
+          "Correct — n + 1 data points determine a unique degree-n polynomial through them.",
+          "Incorrect — the lecture states that n + 1 points can be matched exactly by a degree-n polynomial."
+        ],
+        "concept": "Interpolating polynomial",
+        "tags": [
+          "polynomial",
+          "interpolation"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U8-FIT-I01",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The points (1,3), (2,5), (3,7), (4,9) lie exactly on a line. If p = polyfit(1:4, [3 5 7 9], 1), what does polyval(p, 10) return?",
+        "correctAnswer": {
+          "value": 21,
+          "tolerance": 0.001
+        },
+        "explanation": "The fitted line is y = 2x + 1, so at x = 10 the value is 21.",
+        "concept": "polyfit then polyval",
+        "tags": [
+          "polyfit",
+          "polyval"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-I02",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the line so that p holds the coefficients of a quadratic (2nd-order) fit.",
+        "code": "x = [1 2 4 5 7];\ny = [11 13 15 25 40];\np = polyfit(x, y, _____);",
+        "language": "matlab",
+        "options": [
+          "1",
+          "5",
+          "2",
+          "3"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The third argument of polyfit is the polynomial order. A quadratic has order 2 and returns three coefficients.",
+        "optionExplanations": [
+          "Incorrect — this fits a straight line.",
+          "Incorrect — this would exceed the degree allowed for 5 data points.",
+          "Correct — the third argument is the degree of the polynomial; 2 gives a quadratic.",
+          "Incorrect — this fits a cubic with four coefficients."
+        ],
+        "concept": "Order argument of polyfit",
+        "tags": [
+          "polyfit",
+          "code completion"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-I03",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "p = polyfit([0 1], [1 4], 1);\nfprintf('%.1f %.1f\\n', p)",
+        "language": "matlab",
+        "options": [
+          "3.0 1.0",
+          "4.0 1.0",
+          "0.0 1.0",
+          "1.0 3.0"
+        ],
+        "correctAnswer": 0,
+        "explanation": "With two points the line is exact: slope (4 - 1)/(1 - 0) = 3 and intercept 1, so p = [3 1].",
+        "optionExplanations": [
+          "Correct — the line through (0,1) and (1,4) is y = 3x + 1, so the vector is [slope intercept] = [3 1].",
+          "Incorrect — the slope is the change in y over the change in x, which is 3.",
+          "Incorrect — the slope is not zero because y changes from 1 to 4.",
+          "Incorrect — the coefficients are listed from the highest power down, slope first."
+        ],
+        "concept": "Coefficient order",
+        "tags": [
+          "polyfit",
+          "coefficients",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-I04",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Fit a 2nd-order polynomial to x = 0:5, y = [15 10 9 6 2 0] (Example 2 of the lecture) and compute the sum of squared errors, sum((y - polyval(p, x)).^2). What value do you get?",
+        "correctAnswer": {
+          "value": 3.264,
+          "tolerance": 0.01
+        },
+        "explanation": "The fit is y = 0.0536x² - 3.1821x + 14.4643. The sum of the squared residuals is about 3.264.",
+        "concept": "Sum of squared errors",
+        "hint": "Compute the residual vector y - polyval(p, x), square it element by element, and add.",
+        "tags": [
+          "polyfit",
+          "SSE"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-I05",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the MATLAB statement that stores the coefficients of a 3rd-order polynomial fit of y versus x in a variable p.",
+        "correctAnswer": "p = polyfit(x,y,3)",
+        "acceptableAnswers": [
+          "p = polyfit(x,y,3)",
+          "p = polyfit(x, y, 3)",
+          "p=polyfit(x,y,3)",
+          "p=polyfit(x, y, 3)",
+          "p = polyfit(x,y,3);",
+          "p = polyfit(x, y, 3);",
+          "p=polyfit(x,y,3);",
+          "p=polyfit(x, y, 3);"
+        ],
+        "explanation": "polyfit(x, y, 3) returns the four coefficients of the cubic that best fits the data.",
+        "concept": "Calling polyfit",
+        "tags": [
+          "polyfit",
+          "code entry"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-I06",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "A quadratic is fitted to 6 data points with p = polyfit(x, y, 2). Which statements are true? Select all that apply.",
+        "options": [
+          "p contains three coefficients",
+          "The fitted curve is not required to go through every point",
+          "Evaluating the fit at each x with polyval(p, x) lets you compute residuals",
+          "p contains six coefficients, one per data point"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "A degree-2 polynomial has three coefficients. With more points than coefficients, the fit is a regression: it minimizes the squared error but need not hit each point. polyval gives the fitted values that you subtract from y to get residuals.",
+        "concept": "Regression with polyfit",
+        "tags": [
+          "polyfit",
+          "regression"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U8-FIT-A01",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "You have 5 data points. Which fit interpolates the data, and which regresses them?",
+        "options": [
+          "A 2nd-order polynomial interpolates; a 4th-order polynomial regresses",
+          "Both interpolate, because 5 points are enough for any order",
+          "Neither can interpolate; only splines can",
+          "A 4th-order polynomial interpolates; a 2nd-order polynomial regresses"
+        ],
+        "correctAnswer": 3,
+        "explanation": "With 5 points, a degree-4 polynomial has 5 coefficients and passes through every point, so its residuals are essentially zero. Lower orders cannot, so they are best fits.",
+        "optionExplanations": [
+          "Incorrect — this is reversed.",
+          "Incorrect — a 2nd-order polynomial has too few coefficients to pass through all 5 points in general.",
+          "Incorrect — a degree-4 polynomial through 5 points is an interpolating polynomial.",
+          "Correct — n + 1 = 5 coefficients can hit all 5 points; fewer coefficients can only give a best fit."
+        ],
+        "concept": "Interpolation versus regression",
+        "tags": [
+          "polyfit",
+          "interpolation",
+          "regression"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-A02",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code print?",
+        "code": "x = [1 2 4 5 7];\ny = [11 13 15 25 40];\np = polyfit(x, y, 4);\nr = y - polyval(p, x);\nfprintf('%d\\n', max(abs(r)) < 1e-6)",
+        "language": "matlab",
+        "options": [
+          "An error, because degree 4 is too high",
+          "1",
+          "0",
+          "5"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Five points determine a degree-4 polynomial exactly, so the residuals are limited only by roundoff (around 1e-13).",
+        "optionExplanations": [
+          "Incorrect — for 5 points, degree 4 is the maximum allowed and works.",
+          "Correct — a degree-4 polynomial interpolates 5 points, so every residual is essentially zero.",
+          "Incorrect — a 4th-order polynomial has enough coefficients to match all 5 points.",
+          "Incorrect — the comparison returns a single logical value, not the number of points."
+        ],
+        "concept": "Residuals of an interpolating polynomial",
+        "tags": [
+          "polyfit",
+          "residual"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-A03",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "The lecture fits y = 0.94x² - 2.8x + 13 to x = [1 2 4 5 7], y = [11 13 15 25 40] and reports a total squared error of 13.33, using coefficients rounded to two digits. Compute the quadratic with p = polyfit(x, y, 2) and its sum of squared errors using the full-precision coefficients. What do you get?",
+        "correctAnswer": {
+          "value": 11.56,
+          "tolerance": 0.02
+        },
+        "explanation": "The full-precision fit is y = 0.9437x² - 2.7662x + 13.381, with SSE 11.558. Rounding the coefficients to 0.94, -2.8, and 13 moves the curve slightly away from the true minimum, which raises the error to about 13.3. The exact least-squares solution always has the smallest possible SSE.",
+        "concept": "Rounded versus exact coefficients",
+        "tags": [
+          "polyfit",
+          "SSE",
+          "least squares"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-A04",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script stops with an error on the polyfit line. Why?",
+        "code": "x = 1:5;\ny = [2 4 7 11];\np = polyfit(x, y, 1)",
+        "language": "matlab",
+        "options": [
+          "polyfit requires y to be a column vector",
+          "x has 5 elements but y has 4; polyfit needs one y for every x",
+          "A line needs at least five points",
+          "The order must be 2 or higher"
+        ],
+        "correctAnswer": 1,
+        "explanation": "polyfit pairs each x with a y, so the two vectors must be the same length. Here the last y-value is missing.",
+        "optionExplanations": [
+          "Incorrect — row or column vectors both work as long as x and y have the same number of elements.",
+          "Correct — the two inputs must have the same number of elements.",
+          "Incorrect — a line can be fitted to two or more points.",
+          "Incorrect — order 1 (a line) is allowed."
+        ],
+        "concept": "Matching x and y lengths",
+        "tags": [
+          "polyfit",
+          "debugging"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U8-FIT-X01",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You have 12 noisy measurements of a nearly linear relationship. A straight-line fit leaves small residuals scattered around zero (SSE 0.4). An 11th-degree polynomial passes through every point (SSE essentially 0). A teammate says the polynomial must be the better model because its error is smaller. What is the best response?",
+        "options": [
+          "Agree, because a smaller error always means a better model",
+          "Agree, but only if the SSE is exactly zero",
+          "Disagree: a polynomial with as many coefficients as points can fit the noise too, and may swing wildly between points. The line’s small, patternless residuals suggest it captures the trend, and it will likely predict new readings better",
+          "Disagree, because polyfit cannot return an 11th-degree polynomial for 12 points"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Error always falls as the order rises, and with n+1 points a degree-n polynomial reaches zero error. A simpler model with small, patternless residuals is usually the better description of a noisy, nearly linear relationship.",
+        "optionExplanations": [
+          "Incorrect — a model with as many coefficients as data points always reaches zero error, so error alone cannot show it is better.",
+          "Incorrect — zero error is exactly what an interpolating polynomial gives, regardless of whether it is a good model.",
+          "Correct — an interpolating polynomial reproduces the noise as well as the trend, and can oscillate between points. Patternless small residuals from a simple model are a good sign.",
+          "Incorrect — 12 points allow a polynomial of degree up to 11."
+        ],
+        "concept": "Judging a fit",
+        "tags": [
+          "residual",
+          "overfitting",
+          "model selection"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      },
+      {
+        "id": "U8-FIT-X02",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A flow sensor’s calibration line, found with polyfit, is V = 0.25*Q - 3.0, where V is the output in volts and Q is the flow in mL/min (p = [0.25 -3.0]). A new reading is V = 9.5 V. What flow does it correspond to, in mL/min?",
+        "correctAnswer": {
+          "value": 50,
+          "tolerance": 0.01
+        },
+        "explanation": "Solve the line for Q: Q = (V - b)/m = (9.5 + 3.0)/0.25 = 50 mL/min. Inverting a calibration line is how a fit turns raw readings into the physical quantity.",
+        "concept": "Inverting a calibration line",
+        "tags": [
+          "polyfit",
+          "calibration"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ],
+        "hint": "Solve V = m*Q + b for Q."
+      },
+      {
+        "id": "U8-FIT-X03",
+        "unit": 8,
+        "topic": "curve-fitting",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put the steps in order for fitting a polynomial to data and checking the fit.",
+        "options": [
+          "Plot the measured data as markers",
+          "Fit the polynomial with polyfit",
+          "Evaluate the fit on a smooth, finely spaced x grid with polyval and plot it",
+          "Compute the residuals y - polyval(p, x) and examine their size"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "The data plot comes first so you can choose a sensible order. Then fit, evaluate and overlay the curve, and finally quantify the error with residuals.",
+        "concept": "Fit and check workflow",
+        "tags": [
+          "workflow",
+          "polyfit",
+          "polyval"
+        ],
+        "references": [
+          "Unit 8 – Lecture 8"
+        ]
+      }
+    ]
+  }
+}

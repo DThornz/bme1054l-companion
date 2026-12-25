@@ -1,0 +1,291 @@
+[
+  {
+    "id": "U8-WB-B01",
+    "unit": 8,
+    "topic": "linear-systems",
+    "difficulty": "beginner",
+    "title": "Preparing a Mixed Solution",
+    "context": "A lab technician needs to combine three stock solutions to deliver exact amounts of three dissolved compounds. Let x, y, and z be the volumes (in mL) of stock 1, stock 2, and stock 3. Each mL of stock contributes the following mg of compound 1, 2, and 3: stock 1 gives 3, 1, 2; stock 2 gives 2, 4, 1; stock 3 gives 1, 2, 5. The final mixture must contain 16 mg of compound 1, 22 mg of compound 2, and 27 mg of compound 3. This gives three equations in three unknowns, which you will solve both ways covered in the lecture.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write the three equations (one per compound) and enter them in MATLAB as a coefficient matrix A (3×3) and a constants column vector B (3×1)."
+      },
+      {
+        "label": "b",
+        "prompt": "Solve for X = [x; y; z] using the inverse method, X = inv(A)*B. Print the volumes with fprintf."
+      },
+      {
+        "label": "c",
+        "prompt": "Solve again using left division, X = A\\B. How large is the largest difference between the two answers?"
+      },
+      {
+        "label": "d",
+        "prompt": "Verify the solution by computing A*X - B. What should this vector be?"
+      },
+      {
+        "label": "e",
+        "prompt": "Compute det(A). Why does a nonzero determinant tell you that exactly one set of volumes works?"
+      }
+    ],
+    "starterCode": "% Problem: Preparing a Mixed Solution\nclear; clc;\n\n% a) Build A and B (one row per compound, one column per stock)\n\n\n% b) Inverse method\n\n\n% c) Left division; compare with (b)\n\n\n% d) Check A*X - B\n\n\n% e) det(A)\n",
+    "hints": [
+      "Each row of A is one compound: the first row is [3 2 1] because stocks 1, 2, 3 contribute 3, 2, 1 mg of compound 1 per mL.",
+      "B must be a column vector. Separate its entries with semicolons: B = [16; 22; 27].",
+      "Both methods should agree to about 15 digits. A tiny nonzero difference comes from floating-point roundoff, not from a mistake."
+    ],
+    "solutionCode": "% a) Coefficient matrix (mg of each compound per mL of each stock) and targets (mg)\nA = [3 2 1;\n     1 4 2;\n     2 1 5];\nB = [16; 22; 27];\n\n% b) Inverse method\nX1 = inv(A)*B;\nfprintf('Inverse method:      x = %.4f, y = %.4f, z = %.4f mL\\n', X1);\n\n% c) Left division (Gaussian elimination)\nX2 = A\\B;\nfprintf('Left division:       x = %.4f, y = %.4f, z = %.4f mL\\n', X2);\nfprintf('Largest difference between methods: %.1e\\n', max(abs(X1 - X2)));\n\n% d) Verify: A*X should reproduce B\nresidual = A*X2 - B;\nfprintf('Largest |A*X - B|: %.1e\\n', max(abs(residual)));\n\n% e) Determinant tells us a unique solution exists\nfprintf('det(A) = %.1f\\n', det(A));\n",
+    "solutionExplanation": "The equations are 3x + 2y + z = 16, x + 4y + 2z = 22, and 2x + y + 5z = 27, so A = [3 2 1; 1 4 2; 2 1 5] and B = [16; 22; 27]. Both X = inv(A)*B and X = A\\B return x = 2 mL, y = 3 mL, z = 4 mL; the two answers differ only by roundoff on the order of 1e-15. The residual A*X - B is zero up to the same roundoff. det(A) = 45 is nonzero, so A is invertible and the system has exactly one solution.",
+    "concept": "Solving A*X = B",
+    "tags": [
+      "linear systems",
+      "inv",
+      "left division",
+      "det"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  },
+  {
+    "id": "U8-WB-B02",
+    "unit": 8,
+    "topic": "interpolation",
+    "difficulty": "beginner",
+    "title": "Estimating Drug Concentration Between Blood Draws",
+    "context": "Blood samples were drawn at six times after a drug dose. The measured plasma concentrations are: t = [0 1 2 4 6 8] hours and c = [0 8.2 11.5 9.1 5.3 2.4] mg/L. No samples were taken at 3 h or 5 h, and you want estimates at those times using both interpolation methods from the lecture.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Enter the data and plot concentration versus time as black circles with labeled axes."
+      },
+      {
+        "label": "b",
+        "prompt": "Use linear interpolation to estimate the concentration at t = 3 h and t = 5 h in a single interp1 call. Print the results."
+      },
+      {
+        "label": "c",
+        "prompt": "Repeat with spline interpolation."
+      },
+      {
+        "label": "d",
+        "prompt": "Build a fine time grid, tf = 0:0.1:8, and plot the measured points with the linear estimate (red) and spline estimate (blue) on one set of axes. Does the spline curve rise above the highest measured value? Where?"
+      },
+      {
+        "label": "e",
+        "prompt": "What does interp1(t, c, 10) return, and why? Would a number there be trustworthy?"
+      }
+    ],
+    "starterCode": "% Problem: Drug Concentration Between Blood Draws\nclear; clc; close all;\n\n% a) Data and plot\n\n\n% b) Linear interpolation at 3 h and 5 h\n\n\n% c) Spline interpolation at 3 h and 5 h\n\n\n% d) Fine grid, linear vs spline on one plot\n\n\n% e) Query at 10 h\n",
+    "hints": [
+      "interp1(t, c, tq) with no method string uses linear interpolation; tq can be a vector such as [3 5].",
+      "For the spline version add the string 'spline' as the fourth argument.",
+      "To mark measured points only, plot(t, c, 'ko'). Put each style string right after the x–y pair it belongs to.",
+      "Outside the range of t, interp1 returns NaN unless you ask for extrapolation."
+    ],
+    "solutionCode": "% a) Data and plot\nt = [0 1 2 4 6 8];                 % hours\nc = [0 8.2 11.5 9.1 5.3 2.4];      % mg/L\nplot(t, c, 'ko', 'MarkerFaceColor', 'k')\nxlabel('Time (h)'); ylabel('Concentration (mg/L)')\ntitle('Plasma Concentration Samples')\n\n% b) Linear interpolation at 3 h and 5 h\ntq = [3 5];\ncLin = interp1(t, c, tq);\nfprintf('Linear:  C(3 h) = %.2f, C(5 h) = %.2f mg/L\\n', cLin);\n\n% c) Spline interpolation at 3 h and 5 h\ncSpl = interp1(t, c, tq, 'spline');\nfprintf('Spline:  C(3 h) = %.2f, C(5 h) = %.2f mg/L\\n', cSpl);\n\n% d) Compare on a fine grid\ntf = 0:0.1:8;\ncfLin = interp1(t, c, tf);\ncfSpl = interp1(t, c, tf, 'spline');\nfigure\nplot(t, c, 'ko', tf, cfLin, 'r-', tf, cfSpl, 'b-')\nxlabel('Time (h)'); ylabel('Concentration (mg/L)')\nlegend('Measured', 'Linear', 'Spline')\nfprintf('Spline peak on the grid: %.2f mg/L at %.1f h\\n', max(cfSpl), tf(cfSpl == max(cfSpl)));\nfprintf('Largest measured value:  %.2f mg/L at %.0f h\\n', max(c), t(c == max(c)));\n\n% e) Query outside the measured range\nc10 = interp1(t, c, 10);\nfprintf('interp1 at 10 h returns: %f\\n', c10);\n",
+    "solutionExplanation": "Linear interpolation gives about 10.30 mg/L at 3 h and 7.20 mg/L at 5 h; the spline gives about 11.16 and 7.05. The spline is smooth, and on the fine grid it peaks near 11.70 mg/L at about 2.4 h, slightly above the largest measured value of 11.50 mg/L at 2 h. That overshoot is typical of a spline, which bends smoothly through the points rather than connecting them with straight segments. At 10 h, interp1 returns NaN because 10 h is outside the sampled range (0 to 8 h). Any number there would be an extrapolation with no data behind it.",
+    "concept": "Linear and spline interpolation with interp1",
+    "tags": [
+      "interp1",
+      "linear",
+      "spline",
+      "plotting"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  },
+  {
+    "id": "U8-WB-I01",
+    "unit": 8,
+    "topic": "curve-fitting",
+    "difficulty": "intermediate",
+    "title": "Choosing a Polynomial Order for Sensor Data",
+    "context": "A biosensor produces an output signal at five concentrations. The data are x = [1 2 4 5 7] and y = [11 13 15 25 40]. This is the data set used in the lecture to illustrate both interpolation and regression with polynomials. You will fit polynomials of order 1 through 4, compare them using the sum of squared errors, and use the fits to estimate the signal at x = 3, where no measurement exists.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use polyfit to fit polynomials of order 1, 2, 3, and 4. Print the quadratic as an equation using the coefficients."
+      },
+      {
+        "label": "b",
+        "prompt": "For each order, compute the residuals and the sum of squared errors. Which orders interpolate the data and which regress it?"
+      },
+      {
+        "label": "c",
+        "prompt": "Plot the data as red circles and all four fits on a smooth grid between x = 1 and x = 7. Label the axes and add a legend."
+      },
+      {
+        "label": "d",
+        "prompt": "Estimate y at x = 3 using the quadratic fit, linear interpolation (interp1), and spline interpolation. Compare the three answers."
+      }
+    ],
+    "starterCode": "% Problem: Choosing a Polynomial Order for Sensor Data\nclear; clc; close all;\n\nx = [1 2 4 5 7];\ny = [11 13 15 25 40];\n\n% a) polyfit for orders 1 to 4\n\n\n% b) Residuals and SSE for each order\n\n\n% c) Plot data and the four fits\n\n\n% d) Estimates at x = 3\n",
+    "hints": [
+      "polyfit(x, y, n) returns coefficients from the highest power down, so for n = 2 the vector is [a2 a1 a0].",
+      "Residuals are y - polyval(p, x). Square them element by element with .^2 before summing.",
+      "Five points need a polynomial with five coefficients to pass through all of them. Which order has five coefficients?",
+      "To plot a smooth curve, evaluate polyval on a fine grid such as linspace(1, 7, 200), not just at the data x-values."
+    ],
+    "solutionCode": "x = [1 2 4 5 7];\ny = [11 13 15 25 40];\n\n% a) Fit orders 1 to 4\np1 = polyfit(x, y, 1);\np2 = polyfit(x, y, 2);\np3 = polyfit(x, y, 3);\np4 = polyfit(x, y, 4);\nfprintf('Quadratic: y = %.4f x^2 + %.4f x + %.4f\\n', p2);\n\n% b) Sum of squared errors for each order\nSSE = zeros(1,4);\nP = {p1, p2, p3, p4};\nfor n = 1:4\n    r = y - polyval(P{n}, x);\n    SSE(n) = sum(r.^2);\n    fprintf('Order %d: SSE = %.4f\\n', n, SSE(n));\nend\n\n% c) Plot data and all four fits on a smooth grid\nxs = linspace(1, 7, 200);\nfigure\nplot(x, y, 'ro', 'MarkerFaceColor', 'r'); hold on\nfor n = 1:4\n    plot(xs, polyval(P{n}, xs))\nend\nhold off\nxlabel('x'); ylabel('y')\nlegend('Data', 'Order 1', 'Order 2', 'Order 3', 'Order 4', 'Location', 'northwest')\n\n% d) Estimate y at x = 3 three ways\nyQuad = polyval(p2, 3);\nyLin  = interp1(x, y, 3);\nySpl  = interp1(x, y, 3, 'spline');\nfprintf('At x = 3: quadratic %.2f, linear interp %.2f, spline %.2f\\n', yQuad, yLin, ySpl);\n",
+    "solutionExplanation": "The quadratic is y = 0.9437x² - 2.7662x + 13.381. The sums of squared errors are about 76.53 (order 1), 11.56 (order 2), 11.55 (order 3), and essentially 0 (order 4). The 4th-order polynomial has five coefficients, so it interpolates the five points; orders 1 to 3 regress them. Raising the order from 2 to 3 barely improves the error, while order 4 reaches zero error by passing through every point, including any measurement noise. At x = 3 the quadratic gives about 13.58, linear interpolation 14.00, and the spline 12.26. The estimates differ because they make different assumptions about the data between the points. Note that the lecture’s total error of 13.33 for the quadratic comes from coefficients rounded to two digits; the full-precision coefficients give 11.56.",
+    "concept": "Comparing polynomial fits",
+    "tags": [
+      "polyfit",
+      "polyval",
+      "SSE",
+      "interpolation vs regression"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  },
+  {
+    "id": "U8-WB-I02",
+    "unit": 8,
+    "topic": "linear-systems",
+    "difficulty": "intermediate",
+    "title": "Four-Stock Mixing and a Redundant Design",
+    "context": "A lab blends four stock solutions with volumes x1 through x4 (mL) to hit four target amounts. The coefficient matrix has rows [2 1 0 1], [1 3 1 0], [0 1 4 2], and [1 0 2 5], and the target amounts are B = [5; 10; 16; 12]. In a second design, the fourth row is replaced by the sum of the first two rows (and the fourth target by 15), so the fourth equation adds no new information.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Solve the first design with left division and print the four volumes."
+      },
+      {
+        "label": "b",
+        "prompt": "Solve it again with inv(A)*B and report the largest difference between the two solutions."
+      },
+      {
+        "label": "c",
+        "prompt": "Compute the largest absolute value of A*X - B."
+      },
+      {
+        "label": "d",
+        "prompt": "Build the second design in MATLAB by overwriting row 4 of A with the sum of rows 1 and 2. Compute its determinant and rank, and explain why the system no longer has a unique solution."
+      }
+    ],
+    "starterCode": "% Problem: Four-Stock Mixing\nclear; clc;\n\nA = [2 1 0 1;\n     1 3 1 0;\n     0 1 4 2;\n     1 0 2 5];\nB = [5; 10; 16; 12];\n\n% a) Left division\n\n\n% b) Inverse method and comparison\n\n\n% c) Residual check\n\n\n% d) Redundant design: row 4 = row 1 + row 2\n",
+    "hints": [
+      "X = A\\B returns a 4×1 column; print it with fprintf and a format that has four numbers.",
+      "max(abs(X1 - X2)) gives the largest elementwise difference.",
+      "You can overwrite a row with A(4,:) = A(1,:) + A(2,:).",
+      "rank(A) is the number of independent rows. A 4×4 matrix with rank 3 has a determinant of zero (up to roundoff)."
+    ],
+    "solutionCode": "% a) Four-stock system\nA = [2 1 0 1;\n     1 3 1 0;\n     0 1 4 2;\n     1 0 2 5];\nB = [5; 10; 16; 12];\nX = A\\B;\nfprintf('Volumes (mL): %.3f %.3f %.3f %.3f\\n', X);\n\n% b) Compare with the inverse method\nXinv = inv(A)*B;\nfprintf('Largest difference: %.1e\\n', max(abs(X - Xinv)));\n\n% c) Residual check\nfprintf('Largest |A*X - B|: %.1e\\n', max(abs(A*X - B)));\n\n% d) Singular design: new row 4 is the sum of rows 1 and 2\nAs = A;\nAs(4,:) = A(1,:) + A(2,:);\nBs = B;\nBs(4) = 15;\nfprintf('det(As) = %.1e, rank(As) = %d\\n', det(As), rank(As));\nfprintf('Rows 1 and 2 of As are independent; row 4 is their sum, so one equation adds no new information.\\n');\n",
+    "solutionExplanation": "The first design has the unique solution x = [1; 2; 3; 1] mL, found identically by A\\B and inv(A)*B, with roundoff-level differences. In the second design row 4 equals row 1 plus row 2, so the matrix has rank 3 and its determinant is zero apart from roundoff (about -2e-15). A singular matrix has no inverse and the system no longer has a unique solution: MATLAB warns when you solve it. Good experimental design keeps the equations independent.",
+    "concept": "Unique solutions and singular matrices",
+    "tags": [
+      "linear systems",
+      "det",
+      "rank",
+      "left division"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  },
+  {
+    "id": "U8-WB-A01",
+    "unit": 8,
+    "topic": "curve-fitting",
+    "difficulty": "advanced",
+    "title": "Calibrating a Pressure Sensor",
+    "context": "A catheter-tip pressure sensor outputs a voltage that should change in proportion to the applied pressure. To calibrate it, a technician applied eight known pressures (mmHg) and recorded the output (mV): P = [0 20 40 60 80 100 120 140] and V = [1.8 5.1 8.3 12.2 15.0 18.4 21.7 24.5]. You will fit a calibration line, use it to convert new readings into pressure, measure the fit with the sum of squared errors, see what one faulty reading does to the line, and compare regression with interpolation.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Plot V against P as black circles with axis labels and a title. Fit a straight line V = m*P + b with polyfit and print m and b."
+      },
+      {
+        "label": "b",
+        "prompt": "Three new sensor readings are 7.0, 16.5 and 20.0 mV. Invert the calibration line to convert them to pressures in mmHg and print the results."
+      },
+      {
+        "label": "c",
+        "prompt": "Compute the fit values with polyval, then the residuals, their squares, and the sum of squared errors, as in the lecture’s error table. Print the SSE and the largest absolute residual."
+      },
+      {
+        "label": "d",
+        "prompt": "Suppose the reading at 120 mmHg had been recorded as 14.0 mV by mistake. Refit the line to the corrupted data. Compare the slope, intercept and SSE with part (c), and convert 7.0 mV again. Which residual stands out?"
+      },
+      {
+        "label": "e",
+        "prompt": "Estimate the output at 90 mmHg with the calibration line and with interp1. Then, for the corrupted data, compare the line’s value at 120 mmHg with interp1’s value there. Explain why regression and interpolation behave differently."
+      }
+    ],
+    "starterCode": "% Problem: Calibrating a Pressure Sensor\nclear; clc; close all;\n\nP = [0 20 40 60 80 100 120 140];                    % mmHg\nV = [1.8 5.1 8.3 12.2 15.0 18.4 21.7 24.5];         % mV\n\n% a) Plot and fit V = m*P + b\n\n\n% b) Convert readings 7.0, 16.5, 20.0 mV to pressure\n\n\n% c) Fit values, residuals, squared residuals, SSE\n\n\n% d) Corrupt the 120 mmHg reading (14.0 mV), refit, and compare\n\n\n% e) Line versus interp1 at 90 mmHg and at 120 mmHg (corrupted data)\n",
+    "hints": [
+      "polyfit(P, V, 1) returns [slope intercept], so m = c(1) and b = c(2).",
+      "The line is V = m*P + b. Solve for P to convert a reading: P = (V - b)/m. This works on a whole vector of readings at once.",
+      "Residuals are V - polyval(c, P). Square them element by element with .^2, then sum.",
+      "To corrupt one reading without retyping the data, copy V and assign to the element whose P equals 120.",
+      "interp1 is forced through every data point, including a faulty one. A least-squares line is pulled toward it but averages it with the other points."
+    ],
+    "solutionCode": "% Data: known applied pressure (mmHg) and sensor output (mV)\nP = [0 20 40 60 80 100 120 140];\nV = [1.8 5.1 8.3 12.2 15.0 18.4 21.7 24.5];\n\n% a) Plot and fit a calibration line V = m*P + b\nplot(P, V, 'ko', 'MarkerFaceColor', 'k')\nxlabel('Applied Pressure (mmHg)'); ylabel('Sensor Output (mV)')\ntitle('Pressure Sensor Calibration')\nc = polyfit(P, V, 1);\nm = c(1); b = c(2);\nfprintf('V = %.4f P + %.4f\\n', m, b);\n\n% b) Convert new readings to pressure by inverting the line\nVnew = [7.0 16.5 20.0];\nPnew = (Vnew - b) / m;\nfprintf('Pressures: %.1f %.1f %.1f mmHg\\n', Pnew);\n\n% c) Residuals and sum of squared errors, step by step\nVfit = polyval(c, P);\nres = V - Vfit;\nsq = res.^2;\nSSE = sum(sq);\nfprintf('Residuals: %s\\n', mat2str(round(res, 3)));\nfprintf('SSE = %.4f, largest |residual| = %.3f mV\\n', SSE, max(abs(res)));\n\n% d) Effect of a faulty reading: the 120 mmHg point is recorded as 14.0 mV\nV2 = V; V2(P == 120) = 14.0;\nc2 = polyfit(P, V2, 1);\nres2 = V2 - polyval(c2, P);\nfprintf('With outlier: V = %.4f P + %.4f, SSE = %.4f\\n', c2, sum(res2.^2));\nfprintf('Largest |residual| now %.3f mV at %d mmHg\\n', max(abs(res2)), P(abs(res2) == max(abs(res2))));\nfprintf('7.0 mV now converts to %.1f mmHg (was %.1f)\\n', (7.0 - c2(2))/c2(1), (7.0 - b)/m);\n\n% e) Regression versus interpolation at 90 mmHg\nfprintf('Line: %.2f mV, interp1: %.2f mV\\n', polyval(c, 90), interp1(P, V, 90));\nfprintf('Outlier data at 120 mmHg: line %.2f mV, interp1 %.2f mV\\n', polyval(c2, 120), interp1(P, V2, 120));\n",
+    "solutionExplanation": "The calibration line is V = 0.1637P + 1.9167, so 7.0, 16.5 and 20.0 mV correspond to about 31.1, 89.1 and 110.5 mmHg. The residuals are all below 0.5 mV in size and the SSE is about 0.41, so the data are very close to linear. With the 120 mmHg reading corrupted to 14.0 mV, the fit becomes V = 0.1408P + 2.5583. The slope drops by about 14%, the SSE jumps to about 41.3, and the corrupted point has a residual of about -5.5 mV, far larger than the rest. A reading of 7.0 mV barely changes (31.6 instead of 31.1 mmHg), but 20.0 mV would convert to about 124 mmHg instead of 110.5, so the error grows toward the end of the range where the faulty point sits. At 90 mmHg the line and interp1 agree closely (16.65 and 16.70 mV) because the data are nearly linear. At 120 mmHg in the corrupted data, interp1 returns exactly 14.00 mV because it must pass through every point, faulty or not, while the regression line (19.45 mV) averages the faulty point with the others. Inspecting large residuals is how such readings are found.",
+    "concept": "Linear regression for sensor calibration",
+    "tags": [
+      "polyfit",
+      "polyval",
+      "residuals",
+      "SSE",
+      "outlier",
+      "interp1"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  },
+  {
+    "id": "U8-WB-X01",
+    "unit": 8,
+    "topic": "curve-fitting",
+    "difficulty": "expert",
+    "title": "Curve Fitting as a Linear System",
+    "context": "A polynomial fit is itself a linear-system problem. To fit y = a2*x^2 + a1*x + a0 through the points (x, y), write one equation per point. Each row of the coefficient matrix is [x^2 x 1] and the unknowns are [a2; a1; a0]. Use the sensor data x = [1 2 4 5 7], y = [11 13 15 25 40] to see how polyfit and left division are connected.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use only the first three points. Build the 3×3 matrix V with rows [x^2 x 1], solve V*a = y with left division, and print the coefficients."
+      },
+      {
+        "label": "b",
+        "prompt": "Run polyfit(x, y, 2) on the same three points and compare."
+      },
+      {
+        "label": "c",
+        "prompt": "Now use all five points. V is 5×3, so there are more equations than unknowns. What does V\\y return? Compare with polyfit(x, y, 2)."
+      },
+      {
+        "label": "d",
+        "prompt": "Compute the residuals y - V*a for the five-point fit, their sum of squares, and their plain sum. Why is the plain sum essentially zero?"
+      },
+      {
+        "label": "e",
+        "prompt": "Set up a 5×5 system for a 4th-order interpolating polynomial, solve it, and compare with polyfit(x, y, 4). Mind the ordering of the coefficients."
+      }
+    ],
+    "starterCode": "% Problem: Curve Fitting as a Linear System\nclear; clc;\n\nx = [1 2 4 5 7];\ny = [11 13 15 25 40];\n\n% a) Exact quadratic through the first 3 points (3x3 system)\n\n\n% b) polyfit on the same 3 points\n\n\n% c) All five points: V is 5x3\n\n\n% d) Residuals, SSE, and sum of residuals\n\n\n% e) 4th-order interpolating polynomial from a 5x5 system\n",
+    "hints": [
+      "With row vectors, [x.^2; x; ones(1,3)].' builds V; the final transpose turns the three rows into columns.",
+      "y must be a column vector in V\\y, so transpose it with y(1:3).'.",
+      "For more equations than unknowns, the backslash operator returns the least-squares solution, the same one polyfit computes.",
+      "When the fit includes a constant term, the residuals of a least-squares fit add up to zero.",
+      "vander(x) orders its columns from the highest power down; use fliplr if you want ascending powers a0, a1, ..."
+    ],
+    "solutionCode": "x = [1 2 4 5 7];\ny = [11 13 15 25 40];\n\n% a) Three points -> three equations in a2, a1, a0\nV3 = [x(1:3).^2; x(1:3); ones(1,3)].';\na3 = V3 \\ y(1:3).';\nfprintf('Exact quadratic through 3 points: %.4f %.4f %.4f\\n', a3);\n\n% b) Same result from polyfit\nfprintf('polyfit on the same 3 points:     %.4f %.4f %.4f\\n', polyfit(x(1:3), y(1:3), 2));\n\n% c) All five points: 5 equations, 3 unknowns\nV5 = [x.^2; x; ones(1,5)].';\na5 = V5 \\ y.';\nfprintf('Backslash on 5 points:  %.4f %.4f %.4f\\n', a5);\nfprintf('polyfit on 5 points:    %.4f %.4f %.4f\\n', polyfit(x, y, 2));\n\n% d) Residuals of the 5-point fit\nr = y.' - V5*a5;\nfprintf('SSE = %.4f, sum of residuals = %.1e\\n', sum(r.^2), sum(r));\n\n% e) Square system for a 4th-order interpolating polynomial\nV = fliplr(vander(x));          % columns: 1, x, x^2, x^3, x^4\na = V \\ y.';                    % ascending powers\nfprintf('Ascending coefficients a0..a4: %.4f %.4f %.4f %.4f %.4f\\n', a);\nfprintf('polyfit (descending order):    %.4f %.4f %.4f %.4f %.4f\\n', polyfit(x, y, 4));\n",
+    "solutionExplanation": "With three points the system is square and has a unique solution: y = -0.3333x² + 3x + 8.3333, identical to polyfit on the same three points. With all five points there are five equations and three unknowns, so no quadratic passes through them all. For this over-determined system, left division returns the least-squares solution, which is exactly what polyfit computes: y = 0.9437x² - 2.7662x + 13.381 with SSE = 11.56. The plain sum of residuals is zero (about 1e-14) because the least-squares condition for the constant term forces the residuals to cancel. With five coefficients, the 5×5 system gives the interpolating 4th-order polynomial; its coefficients come out in ascending order if you use fliplr(vander(x)), the reverse of the order polyfit returns.",
+    "concept": "Least squares via the matrix method",
+    "tags": [
+      "polyfit",
+      "left division",
+      "least squares",
+      "vander"
+    ],
+    "references": [
+      "Unit 8 – Lecture 8"
+    ]
+  }
+]
