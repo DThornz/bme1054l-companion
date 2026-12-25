@@ -1,0 +1,298 @@
+[
+  {
+    "id": "U6-WB-B01",
+    "unit": 6,
+    "topic": "selection-statements",
+    "difficulty": "beginner",
+    "title": "Body Temperature Screening Flags",
+    "context": "A screening station records body temperature in degrees Celsius. For this exercise, a reading is categorized as follows: below 36.0 is Low; 36.0 up to and including 37.5 is Normal; above 37.5 and below 39.0 is Elevated; and 39.0 or higher is High. You will classify one reading with if / elseif / else, then use relational and logical operators on a whole vector of readings.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create temp = 38.4. Use an if / elseif / else structure to store the matching category name in a variable called category, and display it with fprintf in the form \"Category: Elevated\"."
+      },
+      {
+        "label": "b",
+        "prompt": "Create the vector temps = [36.2 37.9 38.6 35.4 39.2 37.1]. Without a loop, create a logical vector isHigh that is true where a reading is 39.0 or above, and a logical vector isOutOfRange that is true where a reading is below 36.0 or at least 38.0. Display how many readings are High and how many are out of range."
+      },
+      {
+        "label": "c",
+        "prompt": "Use find to display the positions in temps of the out-of-range readings."
+      }
+    ],
+    "starterCode": "% Problem: Body Temperature Screening Flags\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Classify temp = 38.4 with if / elseif / else\n\n\n% b) temps vector, logical vectors isHigh and isOutOfRange, and their counts\n\n\n% c) Positions of the out-of-range readings with find\n",
+    "hints": [
+      "Test the categories from the lowest range up. Because each elseif runs only if the earlier conditions were false, the Normal test can simply be temp <= 37.5.",
+      "Comparing a vector with a number, such as temps >= 39.0, returns a logical vector the same size as temps.",
+      "Combine two comparisons on a vector with the element-wise | operator, and count the true entries with sum."
+    ],
+    "solutionCode": "% a) Classify a single temperature with if / elseif / else\ntemp = 38.4;\nif temp < 36.0\n    category = 'Low';\nelseif temp <= 37.5\n    category = 'Normal';\nelseif temp < 39.0\n    category = 'Elevated';\nelse\n    category = 'High';\nend\nfprintf('Category: %s\\n', category);\n\n% b) Logical arrays on a vector of readings\ntemps = [36.2 37.9 38.6 35.4 39.2 37.1];\nisHigh = temps >= 39.0;                    % logical vector\nisOutOfRange = temps < 36.0 | temps >= 38.0;\nfprintf('High readings: %d\\n', sum(isHigh));\nfprintf('Out-of-range readings: %d\\n', sum(isOutOfRange));\n\n% c) Positions of the out-of-range readings\nidx = find(isOutOfRange);\ndisp(idx)\n",
+    "solutionExplanation": "For 38.4, temp < 36.0 and temp <= 37.5 are both false, and temp < 39.0 is true, so the category is Elevated. Because the branches are tested in order, each condition only needs the upper bound of its range. In part b, relational operators work element by element, so isHigh and isOutOfRange are logical vectors, and sum counts their true entries (1 High reading, 3 out of range). find returns the positions 3, 4, and 5 for the readings 38.6, 35.4, and 39.2.",
+    "concept": "if / elseif / else and logical vectors",
+    "tags": [
+      "if",
+      "elseif",
+      "relational operators",
+      "logical operators",
+      "find"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-B02",
+    "unit": 6,
+    "topic": "loops",
+    "difficulty": "beginner",
+    "title": "Cell Culture Growth Until a Threshold",
+    "context": "A culture starts with 5,000 cells and the number of cells doubles every hour. You will use a while loop to find when the culture first exceeds 1,000,000 cells, then a for loop to store the cell count for each of the first 12 hours.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a while loop to find how many hours it takes for the cell count to exceed 1,000,000. Display the number of hours and the cell count at that time with fprintf."
+      },
+      {
+        "label": "b",
+        "prompt": "Preallocate a 1-by-12 vector counts with zeros. Use a for loop with h = 1:12 to store the cell count at the end of each hour. Display the count after 12 hours."
+      },
+      {
+        "label": "c",
+        "prompt": "Use a second for loop and fprintf to print a two-column table (hour and count) for the first 5 hours."
+      }
+    ],
+    "starterCode": "% Problem: Cell Culture Growth Until a Threshold\n% Name:\n% Date:\n\nclear; clc;\n\n% a) while loop: hours until the count exceeds 1e6\n\n\n% b) for loop: preallocate counts and fill in 12 hours\n\n\n% c) Table of hours 1 to 5\n",
+    "hints": [
+      "A while loop needs a variable that changes each pass. Keep one variable for the cell count and another that counts hours, and update both inside the loop.",
+      "The stopping condition should keep the loop running while the count is still at or below 1e6.",
+      "In part b, restart the cell count at 5000 before the for loop, and store with counts(h) = N."
+    ],
+    "solutionCode": "% a) while loop: hours until the count exceeds 1,000,000\nN = 5000;\nhours = 0;\nwhile N <= 1e6\n    N = N*2;            % population doubles each hour\n    hours = hours + 1;\nend\nfprintf('Exceeded 1e6 after %d hours (count = %d)\\n', hours, N);\n\n% b) for loop: store the count at the end of each of the first 12 hours\ncounts = zeros(1, 12);  % preallocate\nN = 5000;\nfor h = 1:12\n    N = N*2;\n    counts(h) = N;\nend\nfprintf('Count after 12 hours: %d\\n', counts(12));\n\n% c) Table of the first 5 hours\nfprintf('Hour   Count\\n');\nfor h = 1:5\n    fprintf('%4d %8d\\n', h, counts(h));\nend\n",
+    "solutionExplanation": "Starting at 5000 cells, the count after h hours is 5000 * 2^h. The condition N <= 1e6 stays true through hour 7 (640,000 cells), so the loop runs an eighth time and ends with 1,280,000 cells after 8 hours. The while loop works because the count and the hours variable are both updated inside the body. In part b the for loop knows its pass count in advance, so a preallocated vector is filled by index; after 12 hours the count is 20,480,000.",
+    "concept": "while and for loops",
+    "tags": [
+      "while",
+      "for",
+      "preallocation",
+      "fprintf"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-I01",
+    "unit": 6,
+    "topic": "loop-patterns",
+    "difficulty": "intermediate",
+    "title": "Heart-Rate Training Points",
+    "context": "During an exercise test, a monitor records heart rate (beats per minute) once per interval, giving hr = [72 85 102 118 131 145 152 160 148 135 120 105 98 90 88 110 142 155 130 95]. For this exercise, each interval earns training points: 1 point if the reading is below 100, 2 points if it is 100 to 139, and 3 points if it is 140 or higher. Use loops with if / elseif / else to total the points and summarize the hardest intervals.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a for loop and if / elseif / else to add up the training points for the whole test in a variable called points. Display the total with fprintf."
+      },
+      {
+        "label": "b",
+        "prompt": "Use a second loop to add up the readings of 140 or higher and count them, then compute their mean. Display the count and the mean (one decimal place)."
+      },
+      {
+        "label": "c",
+        "prompt": "Find the interval at which the running total of points first reaches 25. Repeat the loop from part a, and use break to stop as soon as the total is 25 or more. Display the interval number."
+      }
+    ],
+    "starterCode": "% Problem: Heart-Rate Training Points\n% Name:\n% Date:\n\nclear; clc;\nhr = [72 85 102 118 131 145 152 160 148 135 120 105 98 90 88 110 142 155 130 95];\n\n% a) Total training points with a loop\n\n\n% b) Mean of the readings of 140 or higher\n\n\n% c) Interval at which the running total first reaches 25\n",
+    "hints": [
+      "Initialize points to 0 before the loop starts, not inside it.",
+      "Test the lowest range first: if hr(i) < 100, then elseif hr(i) < 140, and let else take the rest. Each branch adds a different number of points.",
+      "For the mean, keep a running sum and a count that change only when hr(i) >= 140, then divide after the loop.",
+      "For part c, put a second if after the points are added: if points >= 25, store i in a variable and use break."
+    ],
+    "solutionCode": "hr = [72 85 102 118 131 145 152 160 148 135 120 105 98 90 88 110 142 155 130 95];\n\n% a) Add 1, 2, or 3 points for each interval\npoints = 0;\nfor i = 1:length(hr)\n    if hr(i) < 100\n        points = points + 1;\n    elseif hr(i) < 140\n        points = points + 2;\n    else\n        points = points + 3;\n    end\nend\nfprintf('Total training points: %d\\n', points);\n\n% b) Mean of the readings of 140 or higher (accumulate a sum and a count)\ntotal = 0;\nn = 0;\nfor i = 1:length(hr)\n    if hr(i) >= 140\n        total = total + hr(i);\n        n = n + 1;\n    end\nend\nfprintf('%d readings of 140 or higher, mean %.1f bpm\\n', n, total/n);\n\n% c) Stop as soon as the running total reaches 25\npoints = 0;\ngoalInterval = 0;\nfor i = 1:length(hr)\n    if hr(i) < 100\n        points = points + 1;\n    elseif hr(i) < 140\n        points = points + 2;\n    else\n        points = points + 3;\n    end\n    if points >= 25\n        goalInterval = i;\n        break\n    end\nend\nfprintf('25 points reached at interval %d\\n', goalInterval);\n",
+    "solutionExplanation": "Because the elseif chain runs only one branch per reading, each interval adds exactly one of the three point values, and the total is 40. The readings of 140 or higher are 145, 152, 160, 148, 142, and 155, which total 902, and 902/6 is about 150.3. In part c the running total is 24 after interval 11 and 26 after interval 12, so the loop stops at interval 12. The total passes 25 without ever equaling it, which is why the test uses >= instead of ==.",
+    "concept": "Accumulating with loops and conditions",
+    "tags": [
+      "accumulation",
+      "if",
+      "elseif",
+      "for",
+      "break"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-I02",
+    "unit": 6,
+    "topic": "loop-patterns",
+    "difficulty": "intermediate",
+    "title": "Step Detection from an Accelerometer Signal",
+    "context": "A wearable accelerometer reports the acceleration magnitude (in g) at regular intervals, stored in the vector a below. A sample counts as \"active\" when it is above the threshold T = 1.0 g. You will use loops and conditions to find how often the signal rises through the threshold, how long it stays above it, and how a running total with a limit behaves.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a for loop (starting at i = 2) to count the upward crossings: places where the previous sample is at or below T and the current sample is above T. Display the count."
+      },
+      {
+        "label": "b",
+        "prompt": "Find the longest run of consecutive samples above T. Keep a running count that increases on active samples and resets to 0 otherwise, and a second variable that remembers the largest value the running count has reached."
+      },
+      {
+        "label": "c",
+        "prompt": "Add the samples one at a time into a running total. Whenever the total exceeds a cap of 5, count one reset and set the total back to 0. Display the number of resets and the leftover total after the last sample."
+      }
+    ],
+    "starterCode": "% Problem: Step Detection from an Accelerometer Signal\n% Name:\n% Date:\n\nclear; clc;\n% Accelerometer magnitude (g) sampled at regular intervals\na = [0.2 0.4 1.3 1.6 0.9 0.3 1.1 1.4 1.5 1.2 0.5 0.1 1.2 0.8 1.7 1.8 1.6 0.4 0.3 1.0];\n\n% a) Count upward crossings of T = 1.0\n\n\n% b) Longest run of consecutive samples above T\n\n\n% c) Running total with a reset when it exceeds 5\n",
+    "hints": [
+      "A crossing needs two samples, so the loop starts at i = 2 and compares a(i-1) with a(i) in one condition joined by &&.",
+      "For part b, a running counter goes up by one on an active sample and returns to 0 on an inactive one. Update the \"longest so far\" variable inside the active branch.",
+      "For part c, add a(i) to the total first, then test the total. Reset to 0 only after counting the reset."
+    ],
+    "solutionCode": "% Accelerometer magnitude (g) sampled at regular intervals\na = [0.2 0.4 1.3 1.6 0.9 0.3 1.1 1.4 1.5 1.2 0.5 0.1 1.2 0.8 1.7 1.8 1.6 0.4 0.3 1.0];\n\n% a) Count upward crossings of the threshold\nT = 1.0;\ncrossings = 0;\nfor i = 2:length(a)\n    if a(i-1) <= T && a(i) > T\n        crossings = crossings + 1;\n    end\nend\nfprintf('Upward crossings: %d\\n', crossings);\n\n% b) Longest run of consecutive samples above the threshold\nrun = 0;\nlongest = 0;\nfor i = 1:length(a)\n    if a(i) > T\n        run = run + 1;\n        if run > longest\n            longest = run;\n        end\n    else\n        run = 0;\n    end\nend\nfprintf('Longest run above threshold: %d samples\\n', longest);\n\n% c) Running total with a conditional reset\ncap = 5;\ntotal = 0;\nresets = 0;\nfor i = 1:length(a)\n    total = total + a(i);\n    if total > cap\n        resets = resets + 1;\n        total = 0;\n    end\nend\nfprintf('Resets: %d, leftover total: %.1f\\n', resets, total);\n",
+    "solutionExplanation": "The signal rises through 1.0 four times (at samples 3, 7, 13, and 15). Its longest stay above the threshold is 4 samples (samples 7 to 10). The final sample, exactly 1.0, is not above T, so it is not active. In part c, the running total reaches the cap three times, at samples 7, 13, and 17, leaving 0.4 + 0.3 + 1.0 = 1.7 after the last sample. The crossing test needs both the previous and the current sample, so it uses two indices; the run length and running total both rely on a variable that is set before the loop and updated or reset inside it.",
+    "concept": "Threshold crossings, run lengths, and conditional resets",
+    "tags": [
+      "for",
+      "if",
+      "counter",
+      "running total",
+      "threshold"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-A01",
+    "unit": 6,
+    "topic": "loops",
+    "difficulty": "advanced",
+    "title": "Drug Concentration with Redosing",
+    "context": "A drug is eliminated from the bloodstream so that 20 percent of the remaining concentration is lost every hour (the concentration is multiplied by 0.8 each hour). A single dose raises the concentration to 100 mg/L. To keep the drug effective, the concentration must not stay below 40 mg/L: whenever the concentration at the end of an hour falls below 40 mg/L, an additional dose of 100 mg/L is added immediately.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Starting from 100 mg/L with no redosing, use a while loop to find how many hours pass before the concentration first falls below 40 mg/L. Display the number of hours and the concentration at that time."
+      },
+      {
+        "label": "b",
+        "prompt": "Simulate 24 hours with redosing using a for loop. Store the concentration at the end of each hour in a preallocated vector, record the hour of each redose, and display the number of redoses and the hours at which they occurred."
+      },
+      {
+        "label": "c",
+        "prompt": "Repeat the simulation, but use break to stop the loop as soon as the third redose has been given. Display the hour at which that happened."
+      }
+    ],
+    "starterCode": "% Problem: Drug Concentration with Redosing\n% Name:\n% Date:\n\nclear; clc;\n\n% a) while loop: hours until C < 40 mg/L (single dose)\n\n\n% b) 24-hour for-loop simulation with redosing\n\n\n% c) Stop after the third redose using break\n",
+    "hints": [
+      "In part a the number of passes is unknown in advance, so use a while loop whose condition is C >= 40, and update both C and the hour counter inside it.",
+      "In part b, apply the elimination first (C = 0.8*C), then test C < 40 and, if true, add 100 and record the hour.",
+      "Grow the redose-hour vector with a counter: nRedose = nRedose + 1; redoseHours(nRedose) = h;",
+      "For part c, put the break inside the redose if-block, guarded by if nRedose == 3. After the loop, h still holds the hour at which the loop stopped."
+    ],
+    "solutionCode": "% a) Hours until the concentration first falls below 40 mg/L (single dose)\nC = 100;\nhour = 0;\nwhile C >= 40\n    C = 0.8*C;          % 20 percent is eliminated each hour\n    hour = hour + 1;\nend\nfprintf('Below 40 mg/L after %d hours (C = %.2f)\\n', hour, C);\n\n% b) 24-hour simulation with redosing\nconc = zeros(1, 25);    % conc(h+1) is the value at the end of hour h\nconc(1) = 100;\nredoseHours = [];\nnRedose = 0;\nfor h = 1:24\n    C = 0.8*conc(h);\n    if C < 40\n        C = C + 100;    % redose\n        nRedose = nRedose + 1;\n        redoseHours(nRedose) = h;\n    end\n    conc(h+1) = C;\nend\nfprintf('Redoses given: %d\\n', nRedose);\ndisp(redoseHours)\n\n% c) Stop as soon as the third redose has been given\nC = 100;\nnRedose = 0;\nfor h = 1:24\n    C = 0.8*C;\n    if C < 40\n        C = C + 100;\n        nRedose = nRedose + 1;\n        if nRedose == 3\n            break\n        end\n    end\nend\nfprintf('Third redose at hour %d\\n', h);\n",
+    "solutionExplanation": "Without redosing, the concentration is 100, 80, 64, 51.2, 40.96, and 32.77 mg/L after hours 0 through 5, so it first falls below 40 after 5 hours. With redosing, the concentration drops below 40 every sixth hour: redoses occur at hours 5, 11, 17, and 23, a total of 4. In part c, break leaves the loop at the third redose (hour 17), and because the loop variable keeps its last value, h can be reported after the loop.",
+    "concept": "while, for, break, and conditions combined",
+    "tags": [
+      "while",
+      "for",
+      "break",
+      "if",
+      "simulation"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-A02",
+    "unit": 6,
+    "topic": "selection-statements",
+    "difficulty": "advanced",
+    "title": "Blood Pressure Category Screening",
+    "context": "A clinic summarizes blood-pressure readings (systolic sys and diastolic dia, in mmHg) with a category code. For this exercise, use these rules: code 3 if sys >= 140 or dia >= 90; otherwise code 2 if sys >= 130 or dia >= 80; otherwise code 1 if sys >= 120; otherwise code 0. The order in which the rules are tested matters.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For a single patient with sys = 134 and dia = 78, use if / elseif / else with the logical operator || to find the category code and display it."
+      },
+      {
+        "label": "b",
+        "prompt": "The readings for eight patients are sysAll = [112 124 133 145 118 128 138 150] and diaAll = [72 76 82 88 79 85 78 95]. Use a for loop to compute the category code for each patient and store them in a preallocated vector codes."
+      },
+      {
+        "label": "c",
+        "prompt": "Use a loop over the codes 0 to 3 to display how many patients fall into each category (hint: sum of a logical comparison)."
+      }
+    ],
+    "starterCode": "% Problem: Blood Pressure Category Screening\n% Name:\n% Date:\n\nclear; clc;\n\n% a) One patient: sys = 134, dia = 78\n\n\n% b) Eight patients: loop and store codes\nsysAll = [112 124 133 145 118 128 138 150];\ndiaAll = [72 76 82 88 79 85 78 95];\n\n\n% c) Count the patients in each category\n",
+    "hints": [
+      "Test the highest category first. A reading such as 150/95 meets the conditions for several categories, but only the first true branch runs.",
+      "Each rule combines two comparisons with ||, for example sys >= 140 || dia >= 90.",
+      "In part b, preallocate with zeros(1, length(sysAll)) and assign codes(i) inside each branch.",
+      "In part c, sum(codes == c) counts how many entries equal c."
+    ],
+    "solutionCode": "% a) One patient\nsys = 134; dia = 78;\nif sys >= 140 || dia >= 90\n    code = 3;\nelseif sys >= 130 || dia >= 80\n    code = 2;\nelseif sys >= 120\n    code = 1;\nelse\n    code = 0;\nend\nfprintf('Category code: %d\\n', code);\n\n% b) Eight patients\nsysAll = [112 124 133 145 118 128 138 150];\ndiaAll = [72 76 82 88 79 85 78 95];\ncodes = zeros(1, length(sysAll));\nfor i = 1:length(sysAll)\n    if sysAll(i) >= 140 || diaAll(i) >= 90\n        codes(i) = 3;\n    elseif sysAll(i) >= 130 || diaAll(i) >= 80\n        codes(i) = 2;\n    elseif sysAll(i) >= 120\n        codes(i) = 1;\n    else\n        codes(i) = 0;\n    end\nend\ndisp(codes)\n\n% c) How many patients in each category\nfor c = 0:3\n    fprintf('Category %d: %d patients\\n', c, sum(codes == c));\nend\n",
+    "solutionExplanation": "For 134/78, the first test fails (134 < 140 and 78 < 90), the second is true because sys >= 130, so the code is 2. Testing the highest category first is what makes the structure correct: each later test can ignore the ranges already handled. For the eight patients, the codes are 0 1 2 3 0 2 2 3, giving 2, 1, 3, and 2 patients in categories 0 to 3.",
+    "concept": "Compound conditions and branch ordering",
+    "tags": [
+      "if",
+      "elseif",
+      "logical operators",
+      "for",
+      "ordering conditions"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  },
+  {
+    "id": "U6-WB-X01",
+    "unit": 6,
+    "topic": "loop-patterns",
+    "difficulty": "expert",
+    "title": "Skin-Temperature Sensor Quality Control",
+    "context": "A skin-temperature sensor logs one reading per interval (in degrees Celsius): T = [36.6 36.7 -999 36.8 36.9 NaN 37.0 37.1 52.3 37.0 36.9 -999 -999 -999 36.8 36.7]. The value -999 is an error code, NaN marks a missing sample, and a physically implausible reading is one below 30 or above 42. You will count the problems, clean the data in two different ways, and detect a sensor disconnect.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a loop to count the readings equal to -999, the readings that are NaN, and the remaining readings that are out of range (below 30 or above 42). Count each reading in only one category. Use isnan to test for NaN."
+      },
+      {
+        "label": "b",
+        "prompt": "Build a vector clean that contains only the valid readings, using continue to skip invalid ones and a growing counter to store the rest. Report how many valid readings there are and their mean."
+      },
+      {
+        "label": "c",
+        "prompt": "Create a copy of T called filled in which every invalid reading is replaced by the reading just before it. Display filled."
+      },
+      {
+        "label": "d",
+        "prompt": "Loop over T keeping a count of consecutive invalid readings. If it reaches 3, use break to stop and report the sample number at which the sensor disconnect is detected."
+      }
+    ],
+    "starterCode": "% Problem: Skin-Temperature Sensor Quality Control\n% Name:\n% Date:\n\nclear; clc;\nT = [36.6 36.7 -999 36.8 36.9 NaN 37.0 37.1 52.3 37.0 36.9 -999 -999 -999 36.8 36.7];\n\n% a) Count error codes, NaN values, and other out-of-range readings\n\n\n% b) Build clean using continue and a growing counter\n\n\n% c) filled: replace each invalid reading with the previous one\n\n\n% d) Detect 3 consecutive invalid readings with break\n",
+    "hints": [
+      "Test for the error code and for NaN before the range test. The comparison NaN == -999 is false, and NaN < 30 is also false, so NaN has to be caught with isnan.",
+      "Use an if / elseif / elseif chain in part a so that each reading is counted at most once.",
+      "A single condition for “invalid” can be written as T(i) == -999 || isnan(T(i)) || T(i) < 30 || T(i) > 42.",
+      "For part c, start the loop at i = 2 and assign filled(i) = filled(i-1). Because filled is updated as you go, several invalid readings in a row are handled correctly.",
+      "For part d, reset the run counter to 0 on every valid reading and increase it on every invalid one."
+    ],
+    "solutionCode": "T = [36.6 36.7 -999 36.8 36.9 NaN 37.0 37.1 52.3 37.0 36.9 -999 -999 -999 36.8 36.7];\n\n% a) Count each kind of invalid reading\nnSentinel = 0; nNaN = 0; nRange = 0;\nfor i = 1:length(T)\n    if T(i) == -999\n        nSentinel = nSentinel + 1;\n    elseif isnan(T(i))\n        nNaN = nNaN + 1;\n    elseif T(i) < 30 || T(i) > 42\n        nRange = nRange + 1;\n    end\nend\nfprintf('Sentinel: %d, NaN: %d, out of range: %d\\n', nSentinel, nNaN, nRange);\n\n% b) Build a vector containing only the valid readings\nclean = [];\ncount = 0;\nfor i = 1:length(T)\n    if T(i) == -999 || isnan(T(i)) || T(i) < 30 || T(i) > 42\n        continue                       % skip invalid readings\n    end\n    count = count + 1;\n    clean(count) = T(i);\nend\nfprintf('%d valid readings, mean %.2f\\n', count, mean(clean));\n\n% c) Hold-last: replace each invalid reading with the previous reading\nfilled = T;\nfor i = 2:length(T)\n    if filled(i) == -999 || isnan(filled(i)) || filled(i) < 30 || filled(i) > 42\n        filled(i) = filled(i-1);\n    end\nend\ndisp(filled)\n\n% d) Stop at the first run of 3 consecutive invalid readings\nrun = 0;\nstopAt = 0;\nfor i = 1:length(T)\n    if T(i) == -999 || isnan(T(i)) || T(i) < 30 || T(i) > 42\n        run = run + 1;\n    else\n        run = 0;\n    end\n    if run == 3\n        stopAt = i;\n        break\n    end\nend\nfprintf('Sensor disconnect detected at sample %d\\n', stopAt);\n",
+    "solutionExplanation": "There are 4 error codes, 1 NaN, and 1 out-of-range value (52.3), so 6 invalid readings and 10 valid ones, with a mean of 36.85. Part c fills each invalid reading from its predecessor as the loop advances, so the three consecutive error codes all take the value 36.9. Part d resets its run counter on any valid reading and breaks at sample 14, where the third consecutive invalid reading occurs. The key points are catching NaN with isnan rather than a comparison, ordering the tests so each reading is counted once, and keeping the run counter correct across valid and invalid readings.",
+    "concept": "Data cleaning with loops, continue, and break",
+    "tags": [
+      "continue",
+      "break",
+      "isnan",
+      "filtering",
+      "counter",
+      "quality control"
+    ],
+    "references": [
+      "Unit 6 – Lecture 6"
+    ]
+  }
+]

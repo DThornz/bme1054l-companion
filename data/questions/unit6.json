@@ -1,0 +1,2149 @@
+{
+  "selection-statements": {
+    "beginner": [
+      {
+        "id": "U6-SEL-B01",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which operator tests whether two values are equal in MATLAB?",
+        "options": [
+          "=",
+          "==",
+          "~=",
+          "=>"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A single = assigns a value to a variable. The double equals sign == compares two values and returns 1 (true) or 0 (false).",
+        "optionExplanations": [
+          "Incorrect — a single = is assignment, not a comparison.",
+          "Correct — == is the relational operator for “equal to”.",
+          "Incorrect — ~= tests for “not equal to”.",
+          "Incorrect — => is not a MATLAB operator; “greater than or equal to” is written >=."
+        ],
+        "concept": "Relational operators",
+        "commonMistakes": [
+          "Writing = inside an if condition when == is needed."
+        ],
+        "tags": [
+          "relational operators",
+          "=="
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B02",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In MATLAB, the expression 5 > 3 returns 1 (true) and the expression 5 < 3 returns 0 (false).",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Relational expressions return a logical result: 1 for true and 0 for false.",
+        "optionExplanations": [
+          "Correct — comparisons evaluate to 1 when the relationship holds and 0 when it does not.",
+          "Incorrect — MATLAB does return 1 and 0 for true and false comparisons."
+        ],
+        "concept": "True/false as 1 and 0",
+        "tags": [
+          "logical",
+          "relational operators"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B03",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which symbol is MATLAB’s logical NOT operator?",
+        "options": [
+          "!",
+          "not=",
+          "~",
+          "^"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The tilde ~ negates a logical value: ~true is false. The same character appears in the “not equal” operator ~=.",
+        "optionExplanations": [
+          "Incorrect — ! is the NOT symbol in some other languages but not in MATLAB.",
+          "Incorrect — not= is not an operator.",
+          "Correct — ~ is the logical NOT operator.",
+          "Incorrect — ^ is the exponent operator."
+        ],
+        "concept": "Logical operators",
+        "tags": [
+          "logical operators",
+          "not"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B04",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "remember",
+        "question": "With a = 3, b = 5, and c = 7 defined, what does the last line return?",
+        "code": "a = 3;\nb = 5;\nc = 7;\na > b | a < c",
+        "language": "matlab",
+        "options": [
+          "0 (false)",
+          "1 (true)",
+          "3",
+          "An error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "a > b is false (0) but a < c is true (1). The | (or) operator needs only one side to be true, so the result is 1.",
+        "optionExplanations": [
+          "Incorrect — At least one comparison is true, and | needs only one.",
+          "Correct — a < c is true, so the or-expression is true.",
+          "Incorrect — The expression returns a logical 0 or 1, never one of the variable values.",
+          "Incorrect — The expression is valid; relational and logical operators work on scalars."
+        ],
+        "concept": "Combining comparisons with |",
+        "tags": [
+          "or",
+          "logical operators"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B05",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "In an if / elseif / else structure, which statements execute in a single pass?",
+        "options": [
+          "Every branch whose condition is true",
+          "Only the statements after the first true condition, or the else statements if none is true",
+          "Exactly two branches",
+          "All branches, in order"
+        ],
+        "correctAnswer": 1,
+        "explanation": "MATLAB tests the conditions from top to bottom and runs only the first branch whose condition is true. If none is true, the else branch runs (when present).",
+        "optionExplanations": [
+          "Incorrect — later true conditions are skipped once an earlier one has run.",
+          "Correct — only one branch runs per pass through the structure.",
+          "Incorrect — there is no rule that runs two branches.",
+          "Incorrect — the remaining branches are skipped after one runs."
+        ],
+        "concept": "if / elseif / else flow",
+        "commonMistakes": [
+          "Expecting two elseif branches to both run when both conditions are true."
+        ],
+        "tags": [
+          "if",
+          "elseif",
+          "else"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B06",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each MATLAB operator to its meaning.",
+        "options": [
+          "<",
+          ">=",
+          "~=",
+          "&"
+        ],
+        "matchOptions": [
+          "Not equal to",
+          "Greater than or equal to",
+          "Logical and",
+          "Less than"
+        ],
+        "correctAnswer": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "explanation": "The operators are < (less than), >= (greater than or equal to), ~= (not equal to), and & (logical and).",
+        "concept": "Operator meanings",
+        "tags": [
+          "relational operators",
+          "logical operators",
+          "matching"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-B07",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The else branch of an if structure needs its own comparison.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "else has no condition. It runs only when every earlier if and elseif condition was false.",
+        "optionExplanations": [
+          "Incorrect — else never takes a condition; only if and elseif do.",
+          "Correct — else is the catch-all branch and takes no comparison."
+        ],
+        "concept": "The else branch",
+        "commonMistakes": [
+          "Writing else x < 5 instead of elseif x < 5."
+        ],
+        "tags": [
+          "else",
+          "if"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U6-SEL-I01",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does the last line display?",
+        "code": "x = [1 2 3 4 5];\ny = [-2 0 2 4 6];\nx < y",
+        "language": "matlab",
+        "options": [
+          "1 1 1 1 0",
+          "0 0 0 0 0",
+          "0 0 0 0 1",
+          "1"
+        ],
+        "correctAnswer": 2,
+        "explanation": "MATLAB compares corresponding elements: 1<-2, 2<0, 3<2, and 4<4 are all false, and only 5<6 is true. The answer is the logical array 0 0 0 0 1.",
+        "optionExplanations": [
+          "Incorrect — This is the opposite pattern; only the last pair satisfies x < y.",
+          "Incorrect — The last pair, 5 < 6, is true, so not every entry is 0.",
+          "Correct — Only the fifth pair satisfies x < y.",
+          "Incorrect — A comparison between two vectors of the same size returns a vector of the same size, not a single value."
+        ],
+        "concept": "Array comparisons",
+        "tags": [
+          "array comparison",
+          "relational operators"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I02",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What value does x have at the end of this script?",
+        "code": "g = 11;\nif g < 10\n    x = 1;\nelseif g < 15\n    x = 2;\nelseif g < 25\n    x = 3;\nelse\n    x = 4;\nend\nx",
+        "language": "matlab",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ],
+        "correctAnswer": 2,
+        "explanation": "g < 10 is false, so MATLAB moves on. g < 15 is true, so x = 2 runs and the rest of the structure is skipped, even though g < 25 is also true.",
+        "optionExplanations": [
+          "Incorrect — g = 11 is not less than 10, so this branch is skipped.",
+          "Incorrect — g < 25 is true, but the first true condition (g < 15) already ran.",
+          "Correct — The first true condition is g < 15, which sets x = 2.",
+          "Incorrect — else runs only when no earlier condition is true."
+        ],
+        "concept": "elseif chains",
+        "tags": [
+          "elseif",
+          "branching"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I03",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which condition completes the code so that “Fever” is displayed for any temperature of 38 or above?",
+        "code": "temp = 38.6;\nif _____\n    disp('Fever')\nend",
+        "language": "matlab",
+        "options": [
+          "temp > 38",
+          "temp >= 38",
+          "temp => 38",
+          "temp == 38"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The threshold includes 38 itself, so the correct operator is >= (greater than or equal to).",
+        "optionExplanations": [
+          "Incorrect — this would miss a temperature of exactly 38.",
+          "Correct — >= includes the boundary value.",
+          "Incorrect — => is not a valid MATLAB operator.",
+          "Incorrect — this is true only for exactly 38, not for higher temperatures."
+        ],
+        "concept": "Choosing relational operators",
+        "hint": "Does the rule include the boundary value 38 itself?",
+        "commonMistakes": [
+          "Using > when the boundary value should be included."
+        ],
+        "tags": [
+          "relational operators",
+          "if"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I04",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The vector hr = [72 95 110 64 130 88] holds heart-rate readings. What does sum(hr > 90) return?",
+        "correctAnswer": {
+          "value": 3,
+          "tolerance": 0
+        },
+        "explanation": "hr > 90 is the logical array 0 1 1 0 1 0. Summing logical values counts the true entries: 3.",
+        "concept": "Counting with logical arrays",
+        "tags": [
+          "logical array",
+          "sum"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I05",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "Suppose x = 4. Which of these expressions evaluate to true (1)? Select all that apply.",
+        "options": [
+          "x > 3 & x < 5",
+          "x > 4 | x < 3",
+          "~(x == 5)",
+          "x ~= 4",
+          "x >= 4 & x <= 4"
+        ],
+        "correctAnswer": [
+          0,
+          2,
+          4
+        ],
+        "explanation": "x > 3 & x < 5 is true (both parts true). x > 4 | x < 3 is false (neither part true). ~(x == 5) is true because x == 5 is false. x ~= 4 is false. x >= 4 & x <= 4 is true because both parts hold for x = 4.",
+        "concept": "Evaluating compound conditions",
+        "tags": [
+          "logical operators",
+          "relational operators",
+          "select-all"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I06",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write a single MATLAB logical expression that is true when the variable hr is not equal to 60.",
+        "acceptableAnswers": [
+          "hr ~= 60",
+          "hr~=60",
+          "~(hr == 60)",
+          "~(hr==60)",
+          "60 ~= hr",
+          "60~=hr",
+          "~(60 == hr)",
+          "~(60==hr)",
+          "hr ~= 60.0",
+          "hr~=60.0",
+          "hr ~= 60;",
+          "~(hr == 60);",
+          "60 ~= hr;",
+          "~(60 == hr);",
+          "hr ~= 60.0;",
+          "(hr ~= 60)",
+          "not(hr == 60)"
+        ],
+        "correctAnswer": "hr ~= 60",
+        "explanation": "The not-equal operator is ~=, so hr ~= 60 is true for every value except 60.",
+        "concept": "Not-equal operator",
+        "hint": "MATLAB writes “not equal” with a tilde.",
+        "tags": [
+          "~=",
+          "code-entry"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-I07",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this script display when age is 17?",
+        "code": "age = 17;\nif age < 16\n    disp('Too young')\nelseif age < 18\n    disp('Youth license')\nelseif age < 70\n    disp('Standard license')\nelse\n    disp('Special license')\nend",
+        "language": "matlab",
+        "options": [
+          "Too young",
+          "Standard license",
+          "Youth license",
+          "Special license"
+        ],
+        "correctAnswer": 2,
+        "explanation": "age < 16 is false; age < 18 is true, so “Youth license” is displayed and the remaining branches are skipped (age < 70 is also true but never tested).",
+        "optionExplanations": [
+          "Incorrect — 17 is not less than 16.",
+          "Incorrect — Standard license is tested only if the youth branch was false.",
+          "Correct — 17 < 18 is the first true condition.",
+          "Incorrect — else runs only if every condition above it is false."
+        ],
+        "concept": "Multi-branch decisions",
+        "tags": [
+          "elseif",
+          "branching"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U6-SEL-A01",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code produces an error. What is the cause?",
+        "code": "x = 5;\nif x = 5\n    disp('five')\nend",
+        "language": "matlab",
+        "options": [
+          "The condition uses = (assignment) where == (comparison) is needed",
+          "disp cannot be used inside an if block",
+          "An if statement requires parentheses around the condition",
+          "The block must end with endif"
+        ],
+        "correctAnswer": 0,
+        "explanation": "A single = assigns a value and is not allowed as an if condition. Use x == 5 to compare.",
+        "optionExplanations": [
+          "Correct — if x = 5 attempts an assignment; the comparison is x == 5.",
+          "Incorrect — disp can be used anywhere in a script.",
+          "Incorrect — Parentheses are optional in MATLAB.",
+          "Incorrect — MATLAB closes an if block with end."
+        ],
+        "concept": "Assignment vs. comparison",
+        "commonMistakes": [
+          "Using = for comparison in an if condition."
+        ],
+        "tags": [
+          "debugging",
+          "==",
+          "if"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-A02",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "v = [1 1 0];\nif v\n    disp('yes')\nelse\n    disp('no')\nend",
+        "language": "matlab",
+        "options": [
+          "yes",
+          "no",
+          "yes then no",
+          "An error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "When an if condition is an array, the body runs only if every element is nonzero (true). v contains a 0, so the condition is false and the else branch displays “no”.",
+        "optionExplanations": [
+          "Incorrect — that would require all elements of v to be nonzero.",
+          "Correct — one zero element is enough to make the whole array condition false.",
+          "Incorrect — only one branch of an if/else runs.",
+          "Incorrect — Using an array as a condition is allowed; MATLAB treats it as true only if every element is true."
+        ],
+        "concept": "Array conditions in if",
+        "commonMistakes": [
+          "Assuming an if on an array runs when any element is true."
+        ],
+        "tags": [
+          "if",
+          "array condition"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-A03",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "score = 85;\nif score > 60\n    g = 'D';\nelseif score > 70\n    g = 'C';\nelseif score > 80\n    g = 'B';\nelse\n    g = 'F';\nend\ndisp(g)",
+        "language": "matlab",
+        "options": [
+          "B",
+          "D",
+          "C",
+          "F"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Conditions are tested from the top, and 85 > 60 is already true, so g = 'D' runs and the other branches are never reached. Conditions that overlap must be ordered from most restrictive to least.",
+        "optionExplanations": [
+          "Incorrect — the score > 80 branch is never reached.",
+          "Correct — The first true condition is score > 60.",
+          "Incorrect — score > 70 is below the first true condition and is skipped.",
+          "Incorrect — else runs only when no condition is true."
+        ],
+        "concept": "Ordering overlapping conditions",
+        "commonMistakes": [
+          "Putting the broadest condition first so later branches never run."
+        ],
+        "tags": [
+          "elseif",
+          "debugging"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-A04",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "In MATLAB, 0.1 + 0.2 == 0.3 returns 0 (false). What is the best explanation and fix?",
+        "options": [
+          "MATLAB’s == operator is unreliable and should never be used",
+          "The values are stored as binary floating-point numbers, so the sum differs from 0.3 by a tiny amount; compare with a tolerance such as abs(a - b) < 1e-10",
+          "The + operator rounds to the nearest integer",
+          "The statement must be written with = instead of =="
+        ],
+        "correctAnswer": 1,
+        "explanation": "Decimal fractions such as 0.1 are not stored exactly. The sum 0.1 + 0.2 is off from 0.3 by about 5.6e-17, so an exact equality test fails. Compare computed values with a tolerance instead.",
+        "optionExplanations": [
+          "Incorrect — == works exactly as defined; the issue is how the numbers are stored.",
+          "Correct — Binary floating-point storage gives a tiny difference; a tolerance test handles it.",
+          "Incorrect — MATLAB does not round sums to integers.",
+          "Incorrect — = is assignment and cannot compare."
+        ],
+        "concept": "Floating-point comparison",
+        "tags": [
+          "floating point",
+          "==",
+          "tolerance"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-A05",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What value does r hold after this line runs?",
+        "code": "r = true | false & false",
+        "language": "matlab",
+        "options": [
+          "0",
+          "1",
+          "An error",
+          "false false"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The & operator has higher precedence than |, so false & false is evaluated first (0), and true | 0 is 1.",
+        "optionExplanations": [
+          "Incorrect — That would result if the | were evaluated first: (true | false) & false.",
+          "Correct — & is evaluated first, giving true | 0, which is true.",
+          "Incorrect — The expression is valid MATLAB.",
+          "Incorrect — The result is a single logical value."
+        ],
+        "concept": "Precedence of & and |",
+        "tags": [
+          "operator precedence",
+          "logical operators"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U6-SEL-X01",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A student writes if 10 <= x <= 20 to test whether x lies between 10 and 20, but the body runs when x = 25. What is happening, and what is the correct test?",
+        "options": [
+          "MATLAB evaluates left to right: (10 <= 25) gives 1, and 1 <= 20 is true. The correct test is x >= 10 & x <= 20",
+          "MATLAB does not allow two relational operators in one expression",
+          "25 is rounded to 20 before the comparison",
+          "The condition is correct; the body should not run"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Relational operators are evaluated left to right and return 1 or 0. So 10 <= x yields 1, and then 1 <= 20 is true no matter what x is. Write each comparison separately and join them: x >= 10 & x <= 20.",
+        "optionExplanations": [
+          "Correct — the chain becomes (10 <= x) <= 20, and that is always true.",
+          "Incorrect — MATLAB allows it; the result just isn’t what the student wants.",
+          "Incorrect — MATLAB does not round values in comparisons.",
+          "Incorrect — The body does run, which is exactly the bug."
+        ],
+        "concept": "Range checks",
+        "tags": [
+          "range check",
+          "logical operators",
+          "debugging"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-X02",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "Which expression is equivalent to ~(a > 3 & b < 2)?",
+        "options": [
+          "a <= 3 | b >= 2",
+          "a <= 3 & b >= 2",
+          "a < 3 | b > 2",
+          "a > 3 | b < 2"
+        ],
+        "correctAnswer": 0,
+        "explanation": "By De Morgan’s law, negating an “and” flips each comparison and turns & into |: ~(A & B) equals ~A | ~B. The negation of a > 3 is a <= 3, and the negation of b < 2 is b >= 2.",
+        "optionExplanations": [
+          "Correct — negating each comparison and switching & to | gives this form.",
+          "Incorrect — negating an and must switch & to |, not keep it.",
+          "Incorrect — a < 3 and b > 2 miss the boundary values a = 3 and b = 2.",
+          "Incorrect — This is the original condition with & changed to |, not its negation."
+        ],
+        "concept": "Negating compound conditions",
+        "tags": [
+          "De Morgan",
+          "logical operators"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-SEL-X03",
+        "unit": 6,
+        "topic": "selection-statements",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A monitor script must label a reading r as 'Low' if r < 90, 'OK' if 90 <= r < 140, and 'High' otherwise. Which structure labels every reading correctly?",
+        "options": [
+          "if r < 140, s = 'OK'; elseif r < 90, s = 'Low'; else, s = 'High'; end",
+          "if r >= 90, s = 'OK'; elseif r < 140, s = 'Low'; else, s = 'High'; end",
+          "if r < 90, s = 'Low'; end; if r < 140, s = 'OK'; else, s = 'High'; end",
+          "if r < 90, s = 'Low'; elseif r < 140, s = 'OK'; else, s = 'High'; end"
+        ],
+        "correctAnswer": 3,
+        "explanation": "In an elseif chain, each branch is reached only if all earlier conditions were false. Testing r < 90 first and r < 140 second means a branch only runs for its own range. The other structures label some readings incorrectly: testing r < 140 first means Low is never reached, testing r >= 90 first labels 150 as OK, and using two separate if statements lets a low reading be overwritten with OK.",
+        "optionExplanations": [
+          "Incorrect — readings below 90 satisfy r < 140 first, so Low is never assigned.",
+          "Incorrect — any reading of 90 or more, including 150, is labeled OK.",
+          "Incorrect — a reading of 80 gets Low, then the second if overwrites it with OK.",
+          "Correct — r < 90 is tested first, then r < 140, so each reading gets exactly one correct label."
+        ],
+        "concept": "Designing a classification",
+        "commonMistakes": [
+          "Testing a wide condition before a narrower one so the narrower branch never runs."
+        ],
+        "tags": [
+          "elseif",
+          "design",
+          "ordering conditions"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ]
+  },
+  "loops": {
+    "beginner": [
+      {
+        "id": "U6-LOOP-B01",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "How many times does the body of for k = 1:3 execute?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "Until a condition becomes false"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The loop index k takes each value of the vector 1:3 in turn: 1, 2, and 3. The body runs once for each value, so 3 times.",
+        "optionExplanations": [
+          "Incorrect — k takes three values, not two.",
+          "Correct — One pass for each of k = 1, 2, 3.",
+          "Incorrect — The count is the number of elements in 1:3, which is 3.",
+          "Incorrect — That describes a while loop, not a for loop."
+        ],
+        "concept": "for loop iteration count",
+        "tags": [
+          "for",
+          "loop index"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-B02",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "In for k = 1:5, the increment is 1 because it is omitted.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "When only start and stop are given, MATLAB uses an increment of 1. The full form is start:increment:stop.",
+        "optionExplanations": [
+          "Correct — omitting the increment gives a step of 1.",
+          "Incorrect — The default step is 1 when the increment is omitted."
+        ],
+        "concept": "Default loop increment",
+        "tags": [
+          "for",
+          "colon operator"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-B03",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "A while loop keeps repeating its body until…",
+        "options": [
+          "a fixed number of passes has run",
+          "its condition evaluates to false",
+          "the loop variable reaches 10",
+          "the script reaches the end"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A while loop tests its condition before every pass and stops as soon as the condition is false. The number of passes is not fixed in advance.",
+        "optionExplanations": [
+          "Incorrect — a fixed pass count is how a for loop behaves.",
+          "Correct — The condition is checked before each pass and false ends the loop.",
+          "Incorrect — There is no loop variable at all in a basic while loop.",
+          "Incorrect — The script end is not the loop’s stopping rule."
+        ],
+        "concept": "while loop stopping rule",
+        "tags": [
+          "while"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-B04",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "understand",
+        "question": "What value does x have after this loop finishes?",
+        "code": "x = 1;\nfor k = 1:1:3\n    x = 3*k + x;\nend\nx",
+        "language": "matlab",
+        "options": [
+          "9",
+          "13",
+          "19",
+          "12"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Pass 1: x = 3*1 + 1 = 4. Pass 2: x = 3*2 + 4 = 10. Pass 3: x = 3*3 + 10 = 19.",
+        "optionExplanations": [
+          "Incorrect — x is not just 3*3; each pass adds to the old x.",
+          "Incorrect — That stops one step short of the third pass total.",
+          "Correct — Each pass builds on the previous x: 4, then 10, then 19.",
+          "Incorrect — It is not just the sum 3+6+... starting from 0; x starts at 1."
+        ],
+        "concept": "Tracing a for loop",
+        "tags": [
+          "for",
+          "tracing",
+          "accumulation"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-B05",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "A loop is described as having five basic parts. Which of these is NOT one of them?",
+        "options": [
+          "A parameter used to decide when to end the loop",
+          "Initialization of that parameter",
+          "A way to change the parameter each pass",
+          "A plot of the final result",
+          "A comparison against a stopping criterion"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The five parts are the parameter, its initialization, a way to change it each pass, a comparison with a stopping criterion, and the calculations inside the loop. Plotting is not part of the loop structure.",
+        "optionExplanations": [
+          "Incorrect — the loop needs a parameter to decide when to stop.",
+          "Incorrect — the parameter must start at a known value.",
+          "Incorrect — without a change, the loop would never end.",
+          "Correct — Plotting is optional and not a defining part of a loop.",
+          "Incorrect — the comparison is how the loop decides to stop."
+        ],
+        "concept": "Parts of a loop",
+        "tags": [
+          "loop anatomy"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-B06",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each MATLAB loop keyword to its role.",
+        "options": [
+          "for",
+          "while",
+          "end",
+          "break"
+        ],
+        "matchOptions": [
+          "Closes a loop or if block",
+          "Exits the loop immediately",
+          "Repeats a set number of times over an index",
+          "Repeats as long as a condition is true"
+        ],
+        "correctAnswer": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "explanation": "for repeats over the values of an index; while repeats while a condition holds; end closes a block; break leaves the loop immediately.",
+        "concept": "Loop keywords",
+        "tags": [
+          "for",
+          "while",
+          "break",
+          "matching"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U6-LOOP-I01",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What is the final value of a after this loop?",
+        "code": "a = 0;\nwhile a < 100\n    a = a + 3;\nend\na",
+        "language": "matlab",
+        "options": [
+          "99",
+          "100",
+          "102",
+          "103"
+        ],
+        "correctAnswer": 2,
+        "explanation": "a increases by 3 each pass: 0, 3, 6, … 99. At a = 99 the condition 99 < 100 is still true, so one more pass makes a = 102. Then 102 < 100 is false and the loop stops.",
+        "optionExplanations": [
+          "Incorrect — 99 is still less than 100, so the loop runs once more.",
+          "Incorrect — a only takes multiples of 3, and 100 is not one.",
+          "Correct — The last pass takes a from 99 to 102.",
+          "Incorrect — 103 is not a multiple of 3."
+        ],
+        "concept": "while loop overshoot",
+        "tags": [
+          "while",
+          "tracing"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I02",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "This loop computes 10! (the factorial of 10). What value does factor hold at the end?\n\nx = 10;\nfactor = 1;\nfor k = 1:x\n    factor = factor*k;\nend",
+        "correctAnswer": {
+          "value": 3628800,
+          "tolerance": 0
+        },
+        "explanation": "factor multiplies in k = 1, 2, …, 10 in turn, giving 10! = 3,628,800.",
+        "concept": "Factorial with a for loop",
+        "tags": [
+          "for",
+          "factorial",
+          "accumulation"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I03",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What value does s hold at the end?",
+        "code": "s = 0;\nfor k = 1:2:9\n    s = s + k;\nend\ns",
+        "language": "matlab",
+        "options": [
+          "45",
+          "15",
+          "25",
+          "9"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The index takes the values 1, 3, 5, 7, 9, which sum to 25.",
+        "optionExplanations": [
+          "Incorrect — 45 is the sum of 1 through 9, but the step of 2 skips the even values.",
+          "Incorrect — 15 is the sum of 1+2+3+4+5.",
+          "Correct — The index takes only the odd values 1, 3, 5, 7, 9.",
+          "Incorrect — 9 is only the last value of k."
+        ],
+        "concept": "Loop with an increment",
+        "tags": [
+          "for",
+          "colon operator"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I04",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which line completes this while loop so it computes 5! and terminates?",
+        "code": "x = 5;\nfactor = 1;\nk = 1;\nwhile k <= x\n    factor = factor * k;\n    _____\nend\nfactor",
+        "language": "matlab",
+        "options": [
+          "k = k * 1;",
+          "x = x + 1;",
+          "factor = k;",
+          "k = k + 1;"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The loop condition depends on k, so k must change each pass. Without k = k + 1, the loop would run forever.",
+        "optionExplanations": [
+          "Incorrect — multiplying by 1 leaves k unchanged, so the loop never ends.",
+          "Incorrect — Changing x keeps k <= x true, so the loop never ends.",
+          "Incorrect — This overwrites the product instead of changing the loop parameter.",
+          "Correct — Adding 1 to k moves k toward the stopping condition and also supplies the next multiplier."
+        ],
+        "concept": "Updating the loop parameter",
+        "commonMistakes": [
+          "Forgetting to change the variable that the while condition tests."
+        ],
+        "tags": [
+          "while",
+          "factorial"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I05",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "How many times does the body of for k = 10:-2:1 execute?",
+        "correctAnswer": {
+          "value": 5,
+          "tolerance": 0
+        },
+        "explanation": "The index takes the values 10, 8, 6, 4, 2. The next value, 0, falls below the stop value of 1, so the loop ends after 5 passes.",
+        "concept": "Counting loop passes",
+        "tags": [
+          "for",
+          "negative increment"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I06",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "Which of these loop headers make the body run exactly 4 times? Select all that apply.",
+        "options": [
+          "for k = 1:4",
+          "for k = 0:3",
+          "for k = 2:2:8",
+          "for k = 1:0.5:3",
+          "for k = 4:-1:2"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "1:4, 0:3, and 2:2:8 each have 4 values (2, 4, 6, 8 for the last one). 1:0.5:3 has 5 values (1, 1.5, 2, 2.5, 3), and 4:-1:2 has 3 values (4, 3, 2).",
+        "concept": "Counting loop passes",
+        "tags": [
+          "for",
+          "colon operator",
+          "select-all"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-I07",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "intermediate",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This loop never stops. Why?",
+        "code": "a = 0;\nwhile a < 10\n    disp(a)\nend",
+        "language": "matlab",
+        "options": [
+          "disp cannot be used in a while loop",
+          "a is never changed, so a < 10 stays true",
+          "The condition should use == instead of <",
+          "while loops must be written inside a for loop"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The value of a stays 0, so a < 10 is always true. A while loop must change the variable its condition tests, for example with a = a + 1 inside the body.",
+        "optionExplanations": [
+          "Incorrect — disp is allowed in any loop.",
+          "Correct — Nothing in the body changes a, so the loop condition never becomes false.",
+          "Incorrect — The relational operator is not the problem; the missing update is.",
+          "Incorrect — while loops stand on their own."
+        ],
+        "concept": "Infinite loops",
+        "commonMistakes": [
+          "Forgetting the update statement in a while loop."
+        ],
+        "tags": [
+          "while",
+          "debugging",
+          "infinite loop"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U6-LOOP-A01",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does the last line display?",
+        "code": "for k = 1:3\n    y = k^2;\nend\ndisp(k)",
+        "language": "matlab",
+        "options": [
+          "1",
+          "3",
+          "9",
+          "An error: k is undefined"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The loop index is an ordinary variable. After the loop it keeps the last value it took, which is 3.",
+        "optionExplanations": [
+          "Incorrect — 1 is the first value, not the last.",
+          "Correct — k keeps its final value, 3, after the loop ends.",
+          "Incorrect — 9 is y, the last value of k^2, not k.",
+          "Incorrect — k remains in the workspace after the loop."
+        ],
+        "concept": "Loop index after the loop",
+        "tags": [
+          "for",
+          "loop index"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-A02",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "for k = 1:3\n    k = k*10;\n    disp(k)\nend",
+        "language": "matlab",
+        "options": [
+          "10, 20, 30 on separate lines",
+          "10, then 100, then 1000",
+          "10 only",
+          "An error, because k cannot be changed"
+        ],
+        "correctAnswer": 0,
+        "explanation": "MATLAB sets k from the vector 1:3 at the start of every pass, so changing k inside the body does not affect the next pass. The loop displays 10, 20, 30.",
+        "optionExplanations": [
+          "Correct — Each pass takes a fresh k from 1, 2, 3 and then multiplies by 10.",
+          "Incorrect — k is reset from the range each pass, so the 10 does not carry over.",
+          "Incorrect — The loop still runs all three passes.",
+          "Incorrect — MATLAB allows assigning to the loop variable; the assignment just does not alter the sequence."
+        ],
+        "concept": "Modifying the loop index",
+        "commonMistakes": [
+          "Trying to skip iterations by changing the loop variable."
+        ],
+        "tags": [
+          "for",
+          "loop index"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-A03",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What value does n have when the loop ends?",
+        "code": "n = 0;\nwhile true\n    n = n + 1;\n    if n^2 > 50\n        break\n    end\nend\nn",
+        "language": "matlab",
+        "options": [
+          "7",
+          "8",
+          "50",
+          "The loop never ends"
+        ],
+        "correctAnswer": 1,
+        "explanation": "n = 7 gives 49, which is not greater than 50. n = 8 gives 64, so break runs and the loop ends with n = 8.",
+        "optionExplanations": [
+          "Incorrect — 7^2 = 49 is not greater than 50, so the loop continues.",
+          "Correct — 8^2 = 64 is the first square above 50.",
+          "Incorrect — 50 is the threshold, not a value n reaches.",
+          "Incorrect — break exits the loop once the condition is true."
+        ],
+        "concept": "break",
+        "tags": [
+          "while",
+          "break"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-A04",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What value does s have at the end?",
+        "code": "s = 0;\nfor k = 1:6\n    if mod(k, 2) == 0\n        continue\n    end\n    s = s + k;\nend\ns",
+        "language": "matlab",
+        "options": [
+          "21",
+          "12",
+          "9",
+          "6"
+        ],
+        "correctAnswer": 2,
+        "explanation": "continue skips the rest of the pass, so even values of k are never added. Only 1 + 3 + 5 = 9 is accumulated.",
+        "optionExplanations": [
+          "Incorrect — 21 would include every k from 1 to 6.",
+          "Incorrect — 12 is the sum of the even values, 2 + 4 + 6.",
+          "Correct — Only the odd values 1, 3, 5 are added.",
+          "Incorrect — 6 is only the final value of k."
+        ],
+        "concept": "continue",
+        "tags": [
+          "for",
+          "continue",
+          "mod"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-A05",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "How many passes does this loop make?\n\nx = 100;\nn = 0;\nwhile x > 1\n    x = x/2;\n    n = n + 1;\nend",
+        "correctAnswer": {
+          "value": 7,
+          "tolerance": 0
+        },
+        "explanation": "x takes the values 50, 25, 12.5, 6.25, 3.125, 1.5625, and 0.78125. The condition x > 1 first fails after the 7th halving, so n = 7.",
+        "concept": "Tracing a while loop",
+        "tags": [
+          "while",
+          "tracing"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-A06",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "A = [1 2; 3 4];\nfor col = A\n    disp(col')\nend",
+        "language": "matlab",
+        "options": [
+          "1 2, then 3 4",
+          "1 3, then 2 4",
+          "1 2 3 4",
+          "An error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "When a for loop runs over a matrix, the loop variable takes one column per pass. The columns are [1;3] and [2;4]; transposing each with the apostrophe displays them as rows: 1 3 and 2 4.",
+        "optionExplanations": [
+          "Incorrect — Those are the rows, but the loop variable takes columns.",
+          "Correct — The columns are [1;3] and [2;4].",
+          "Incorrect — The loop does not flatten the matrix into one pass.",
+          "Incorrect — Looping over a matrix is valid MATLAB."
+        ],
+        "concept": "Looping over a matrix",
+        "tags": [
+          "for",
+          "matrix",
+          "columns"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U6-LOOP-X01",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You need to (1) average 100 recorded blood-pressure samples already stored in a vector, and (2) keep halving a drug concentration each hour until it drops below a safe level. Which loops fit best?",
+        "options": [
+          "while for (1) and for for (2)",
+          "for for (1) and while for (2)",
+          "for for both",
+          "while for both"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The first task has a known number of passes (100 samples), which suits a for loop. The second has no known count: it stops when a condition becomes true, which suits a while loop.",
+        "optionExplanations": [
+          "Incorrect — This reverses the two jobs.",
+          "Correct — A known count suits for; an unknown count that depends on a condition suits while.",
+          "Incorrect — The number of halvings is not known in advance.",
+          "Incorrect — The sample count is known, so for is the natural choice for the first task."
+        ],
+        "concept": "Choosing for vs. while",
+        "tags": [
+          "for",
+          "while",
+          "design"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-X02",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "This loop is meant to run 10 times, adding 0.1 to x each pass until x reaches 1, but it never ends. What is the best fix?\n\nx = 0;\nwhile x ~= 1\n    x = x + 0.1;\nend",
+        "options": [
+          "Replace ~= with == in the condition",
+          "Count the passes with an integer, for example for k = 1:10, instead of testing a floating-point value for equality",
+          "Change 0.1 to 0.10",
+          "Add semicolons to the condition"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Repeated addition of 0.1 is subject to rounding, so x never equals exactly 1 and x ~= 1 stays true forever. Drive the loop with an integer count, or use an inequality such as x < 1 - 1e-9.",
+        "optionExplanations": [
+          "Incorrect — == would stop the loop before it begins, because x = 0 does not equal 1.",
+          "Correct — An integer loop count avoids exact comparison of floating-point values.",
+          "Incorrect — 0.10 and 0.1 are the same number.",
+          "Incorrect — Semicolons do not affect conditions."
+        ],
+        "concept": "Loop termination with floating-point values",
+        "tags": [
+          "while",
+          "floating point",
+          "design"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-X03",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put these lines in the correct order to count how many times 100 can be halved before the value is 1 or less. Inside the loop, halve x before updating the counter.",
+        "options": [
+          "n = 0; x = 100;",
+          "while x > 1",
+          "x = x/2;",
+          "n = n + 1;",
+          "end",
+          "disp(n)"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "explanation": "Initialize the variables, open the loop with its condition, update x and the counter in the body, close the loop with end, then display the result.",
+        "concept": "Loop structure",
+        "tags": [
+          "while",
+          "ordering"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-LOOP-X04",
+        "unit": 6,
+        "topic": "loops",
+        "difficulty": "expert",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write a single MATLAB expression, using one built-in function and no loop, that gives the same result as: total = 0; for k = 1:100, total = total + k; end",
+        "acceptableAnswers": [
+          "sum(1:100)",
+          "sum(1:1:100)",
+          "sum([1:100])",
+          "sum((1:100))",
+          "sum(1:100);",
+          "sum(1:1:100);",
+          "sum([1:100]);",
+          "sum((1:100));",
+          "total = sum(1:100)",
+          "total = sum(1:100);"
+        ],
+        "correctAnswer": "sum(1:100)",
+        "explanation": "sum(1:100) adds all the values of the vector 1:100, replacing the accumulation loop with one vectorized call.",
+        "concept": "Replacing a loop with sum",
+        "hint": "Use a built-in function that adds the elements of a vector.",
+        "tags": [
+          "sum",
+          "vectorization",
+          "code-entry"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ]
+  },
+  "loop-patterns": {
+    "beginner": [
+      {
+        "id": "U6-PAT-B01",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "Why is a counter such as negcounter set to 0 before the loop starts?",
+        "options": [
+          "So the loop knows how many times to run",
+          "So each pass has a known starting value to add 1 to",
+          "Because MATLAB requires every variable to equal 0 first",
+          "So the counter is displayed automatically"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A counter works by repeatedly doing count = count + 1. That statement needs the variable to exist and to start at a known value, normally 0, before the first pass.",
+        "optionExplanations": [
+          "Incorrect — The loop range, not the counter, decides how many passes run.",
+          "Correct — count = count + 1 needs a starting value.",
+          "Incorrect — MATLAB does not require zero initialization in general; this is for the counting pattern.",
+          "Incorrect — Initializing does not display anything."
+        ],
+        "concept": "Initializing counters",
+        "tags": [
+          "counter",
+          "initialization"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-B02",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What does rem(7, 3) return?",
+        "options": [
+          "2",
+          "2.3333",
+          "1",
+          "0"
+        ],
+        "correctAnswer": 2,
+        "explanation": "rem(a, b) returns the remainder after dividing a by b. 7 divided by 3 is 2 with remainder 1.",
+        "optionExplanations": [
+          "Incorrect — 2 is the quotient, not the remainder.",
+          "Incorrect — That is the ordinary division result 7/3.",
+          "Correct — The remainder of 7 divided by 3 is 1.",
+          "Incorrect — A remainder of 0 would mean 7 is divisible by 3."
+        ],
+        "concept": "Remainder with rem",
+        "tags": [
+          "rem",
+          "remainder"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-B03",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Running a loop as for i = 1:length(x) visits every element of the vector x once, in order, through x(i).",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "length(x) is the number of elements, so i runs from 1 to the last index and x(i) is the i-th element.",
+        "optionExplanations": [
+          "Correct — the index covers all positions from the first to the last.",
+          "Incorrect — The loop covers all elements; length(x) gives the count."
+        ],
+        "concept": "Looping over a vector",
+        "tags": [
+          "for",
+          "indexing",
+          "length"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-B04",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Inside for i = 1:length(x), what does x(i) refer to?",
+        "options": [
+          "The whole vector x",
+          "The element of x at position i on the current pass",
+          "The number of elements in x",
+          "The value of i squared"
+        ],
+        "correctAnswer": 1,
+        "explanation": "x(i) indexes into x. On pass 1 it is the first element, on pass 2 the second, and so on.",
+        "optionExplanations": [
+          "Incorrect — x alone is the whole vector.",
+          "Correct — x(i) picks one element, chosen by the current index.",
+          "Incorrect — length(x) is the count.",
+          "Incorrect — i^2 would give the square."
+        ],
+        "concept": "Indexing within a loop",
+        "tags": [
+          "indexing",
+          "for"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-B05",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "output-prediction",
+        "cognitiveLevel": "understand",
+        "question": "Using the loop from the lecture, what does the final line display?",
+        "code": "x = [-4 0 5 -3 0 3 7 -1 6];\nnegcounter = 0;\nzerocounter = 0;\nposcounter = 0;\nfor i = 1:length(x)\n    if x(i) < 0\n        negcounter = negcounter + 1;\n    elseif x(i) == 0\n        zerocounter = zerocounter + 1;\n    else\n        poscounter = poscounter + 1;\n    end\nend\ndisp([negcounter zerocounter poscounter])",
+        "language": "matlab",
+        "options": [
+          "3 2 4",
+          "4 2 3",
+          "2 3 4",
+          "3 4 2"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The negative values are -4, -3, -1 (3 of them); the zeros are the two 0 entries; the positive values are 5, 3, 7, 6 (4 of them).",
+        "optionExplanations": [
+          "Correct — Three negatives, two zeros, four positives.",
+          "Incorrect — The negative and positive counts are swapped.",
+          "Incorrect — Zeros and negatives are swapped.",
+          "Incorrect — The zero and positive counts are swapped."
+        ],
+        "concept": "Counting by category",
+        "tags": [
+          "counter",
+          "if",
+          "for"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-B06",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does the statement count = count + 1 do inside an if block within a loop?",
+        "options": [
+          "Resets count to 1 on every pass",
+          "Adds 1 to count each time the condition is true",
+          "Doubles count",
+          "Creates a new variable on every pass"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The statement reads the current value of count, adds 1, and stores it back. Because it sits inside an if, it runs only on passes where the condition holds.",
+        "optionExplanations": [
+          "Incorrect — It adds to the current value; it does not set it to 1.",
+          "Correct — The increment runs once per true condition.",
+          "Incorrect — It adds 1; it does not double.",
+          "Incorrect — It updates the same variable each time."
+        ],
+        "concept": "Incrementing a counter",
+        "tags": [
+          "counter",
+          "if"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U6-PAT-I01",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The vector x = [-4 0 5 -3 0 3 7 -1 6] is processed with a loop that adds only the positive elements to a running total. What is the final total?",
+        "correctAnswer": {
+          "value": 21,
+          "tolerance": 0
+        },
+        "explanation": "The positive elements are 5, 3, 7, and 6, and their sum is 21. Zeros and negatives are skipped.",
+        "concept": "Conditional accumulation",
+        "tags": [
+          "accumulation",
+          "if",
+          "for"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I02",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does y hold after this loop?",
+        "code": "y = [7 9 12 5 15 8];\nfor i = 1:length(y)\n    if rem(y(i), 3) ~= 0\n        y(i) = 0;\n    end\nend\ny",
+        "language": "matlab",
+        "options": [
+          "7 9 12 5 15 8",
+          "0 9 12 0 15 0",
+          "0 0 0 0 0 0",
+          "9 12 15"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Elements divisible by 3 (9, 12, 15) have a remainder of 0 and are kept. The others (7, 5, 8) have a nonzero remainder and are replaced with 0. The vector keeps its length.",
+        "optionExplanations": [
+          "Incorrect — Some elements are not divisible by 3 and are replaced.",
+          "Correct — Non-multiples of 3 become 0; multiples of 3 stay.",
+          "Incorrect — The multiples of 3 are untouched.",
+          "Incorrect — The loop assigns 0 to elements; it does not delete them, so the vector keeps six entries."
+        ],
+        "concept": "Replacing elements that fail a test",
+        "tags": [
+          "rem",
+          "if",
+          "for",
+          "filtering"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I03",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which condition completes the loop so that it counts how many elements of x are greater than 10?",
+        "code": "x = [4 12 15 9 20];\ncount = 0;\nfor i = 1:length(x)\n    if _____\n        count = count + 1;\n    end\nend",
+        "language": "matlab",
+        "options": [
+          "x > 10",
+          "x(i) > 10",
+          "i > 10",
+          "x(10)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Inside the loop you test one element at a time, and x(i) is the element for the current pass. Using x alone compares the whole vector, and using i compares the index, not the data.",
+        "optionExplanations": [
+          "Incorrect — x alone is the entire vector, not the current element.",
+          "Correct — x(i) is the current element, which is what must be compared with 10.",
+          "Incorrect — i is the position, not the data value.",
+          "Incorrect — x(10) is not a comparison and does not exist for a 5-element vector."
+        ],
+        "concept": "Testing each element",
+        "tags": [
+          "indexing",
+          "counter",
+          "if"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I04",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script is meant to count how many elements of x exceed 10 (the answer should be 3), but it displays 1. What is the cause?",
+        "code": "x = [4 12 15 9 20];\nfor i = 1:length(x)\n    count = 0;\n    if x(i) > 10\n        count = count + 1;\n    end\nend\ndisp(count)",
+        "language": "matlab",
+        "options": [
+          "count is reset to 0 on every pass because it is initialized inside the loop",
+          "length(x) is the wrong loop limit",
+          "disp cannot show a counter",
+          "The if must use ==, not >"
+        ],
+        "correctAnswer": 0,
+        "explanation": "count = 0 sits inside the loop, so every pass starts from 0. Only the last element (20) leaves count = 1. Move the initialization above the for line.",
+        "optionExplanations": [
+          "Correct — Initialization belongs before the loop; inside, it wipes the earlier counts.",
+          "Incorrect — length(x) correctly gives 5.",
+          "Incorrect — disp displays counters fine.",
+          "Incorrect — > is the right operator for “greater than 10”."
+        ],
+        "concept": "Where to initialize counters",
+        "commonMistakes": [
+          "Initializing the counter inside the loop."
+        ],
+        "tags": [
+          "counter",
+          "debugging"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I05",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "Nerve-conduction velocities from repeated tests are compared with a limit of 45. What does the last line display?",
+        "code": "v = [38 45 60 72 44 50 61];\nrises = 0;\nfor i = 2:length(v)\n    if v(i-1) < 45 && v(i) >= 45\n        rises = rises + 1;\n    end\nend\ndisp(rises)",
+        "language": "matlab",
+        "options": [
+          "5",
+          "1",
+          "2",
+          "6"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The condition is true when the previous reading is below 45 and the current one is 45 or above. That happens from 38 to 45 (the boundary value 45 counts) and from 44 to 50, so rises is 2.",
+        "optionExplanations": [
+          "Incorrect — 5 is the number of readings at or above 45, but the condition also needs the previous reading to be below 45.",
+          "Incorrect — This misses the step from 38 to 45; the test v(i) >= 45 includes 45 itself.",
+          "Correct — The steps 38 to 45 and 44 to 50 both satisfy the condition.",
+          "Incorrect — 6 is the number of passes the loop makes, not the number of times the condition is true."
+        ],
+        "concept": "Comparing neighboring elements",
+        "tags": [
+          "counter",
+          "neighboring elements",
+          "if",
+          "for"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I06",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "The matrix readings has 80 rows and 3 columns. What does length(readings) return?",
+        "correctAnswer": {
+          "value": 80,
+          "tolerance": 0
+        },
+        "explanation": "length returns the size of the largest dimension. For an 80-by-3 matrix that is 80, the number of rows, which is why it can serve as a loop limit over the rows.",
+        "concept": "length of a matrix",
+        "tags": [
+          "length",
+          "matrix"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I07",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "analyze",
+        "question": "Nerve-conduction readings are Slow if the velocity is below 45 and Typical if it is 45 to 60 inclusive. A reading of exactly 45 is counted as Slow.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The Slow test is v < 45, which is false for 45. The Typical test, v >= 45, is true, so 45 is Typical.",
+        "optionExplanations": [
+          "Incorrect — 45 fails the strict inequality v < 45, so it is not Slow.",
+          "Correct — Since 45 is not less than 45, it falls into Typical."
+        ],
+        "concept": "Boundary values",
+        "tags": [
+          "boundary",
+          "classification"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-I08",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the condition, using rem, that is true when y(i) is divisible by 3.",
+        "acceptableAnswers": [
+          "rem(y(i), 3) == 0",
+          "rem(y(i),3)==0",
+          "mod(y(i), 3) == 0",
+          "mod(y(i),3)==0",
+          "0 == rem(y(i), 3)",
+          "0==rem(y(i),3)",
+          "~rem(y(i), 3)",
+          "~rem(y(i),3)",
+          "~(rem(y(i), 3))",
+          "~(rem(y(i),3))",
+          "rem(y(i), 3) == 0;",
+          "mod(y(i), 3) == 0;",
+          "0 == rem(y(i), 3);",
+          "~rem(y(i), 3);",
+          "~(rem(y(i), 3));"
+        ],
+        "correctAnswer": "rem(y(i), 3) == 0",
+        "explanation": "A number is divisible by 3 when the remainder after dividing by 3 is 0, so rem(y(i), 3) == 0.",
+        "concept": "Divisibility test",
+        "hint": "A number divisible by 3 leaves no remainder.",
+        "tags": [
+          "rem",
+          "code-entry"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U6-PAT-A01",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "The loop compares each reading with a limit of 100. What does the last line display?",
+        "code": "x = [40 120 55 98 130 48];\nfound = 0;\nfor i = 1:length(x)\n    if x(i) > 100\n        found = i;\n    end\nend\ndisp(found)",
+        "language": "matlab",
+        "options": [
+          "5",
+          "2",
+          "130",
+          "2 5"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Readings 2 (120) and 5 (130) exceed 100. The statement found = i runs for both, and the second assignment replaces the first, so found ends as 5. Adding break after the assignment would keep the first position, 2.",
+        "optionExplanations": [
+          "Correct — found is overwritten at i = 5, the last reading above 100.",
+          "Incorrect — found is 2 for a while, but nothing stops the loop, so the value is replaced at i = 5.",
+          "Incorrect — 130 is the reading; the code stores its position.",
+          "Incorrect — found is a single variable, so each assignment replaces the previous value."
+        ],
+        "concept": "First match versus last match",
+        "tags": [
+          "overwriting",
+          "loop index",
+          "if",
+          "for"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-A02",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A student writes elseif 45 <= v(i) <= 60 to test whether a reading is in the Typical range. The branch then runs for every reading that reaches it, even 90. Why?",
+        "options": [
+          "MATLAB evaluates (45 <= v(i)) first, giving 0 or 1, and then compares that 0 or 1 with 60, which is always true",
+          "The elseif keyword cannot hold a comparison",
+          "<= works only on integers",
+          "MATLAB rejects chained comparisons with an error"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Chained comparisons are evaluated left to right. 45 <= 90 is 1, and 1 <= 60 is true. Test each bound separately and join with &&: v(i) >= 45 && v(i) <= 60.",
+        "optionExplanations": [
+          "Correct — The left comparison returns 0 or 1, and either value is less than 60.",
+          "Incorrect — elseif holds any logical condition.",
+          "Incorrect — <= works on all real numbers.",
+          "Incorrect — MATLAB accepts the syntax; the result is just not what you want."
+        ],
+        "concept": "Range conditions",
+        "tags": [
+          "range check",
+          "logical operators",
+          "debugging"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-A03",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This loop stops with an error on the first flagged value. What is wrong?",
+        "code": "x = [3 -5 0 7 25];\ncount = 0;\nfor i = 1:length(x)\n    if x(i) > 5\n        big(count) = x(i);\n        count = count + 1;\n    end\nend",
+        "language": "matlab",
+        "options": [
+          "count starts at 0, but MATLAB indices start at 1",
+          "big must be declared with the global keyword",
+          "x(i) cannot be assigned to another variable",
+          "The if condition must end with a colon"
+        ],
+        "correctAnswer": 0,
+        "explanation": "MATLAB indexing starts at 1, so big(0) is invalid. Start count at 1, or increment first and then store.",
+        "optionExplanations": [
+          "Correct — big(0) is not a valid index.",
+          "Incorrect — No declaration is required.",
+          "Incorrect — Assigning x(i) to an element of another vector is fine.",
+          "Incorrect — MATLAB does not use colons to end an if condition."
+        ],
+        "concept": "Index starts at 1",
+        "commonMistakes": [
+          "Starting an index counter at 0."
+        ],
+        "tags": [
+          "indexing",
+          "debugging",
+          "growing array"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-A04",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code display?",
+        "code": "x = [3 8 -2 5 0];\ntotal = 0;\nfor i = 1:length(x)\n    if x(i) > 0\n        total = total + x(i);\n    elseif x(i) < 0\n        total = total - 1;\n    end\nend\ndisp(total)",
+        "language": "matlab",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "12"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Positives add their value: 3 + 8 + 5 = 16. The negative -2 subtracts 1, giving 15. The 0 matches neither branch, so nothing changes.",
+        "optionExplanations": [
+          "Incorrect — This would result if the 0 or the negative were treated differently.",
+          "Correct — 16 from the positives, minus 1 for the negative, equals 15.",
+          "Incorrect — 16 ignores the negative element, which subtracts 1.",
+          "Incorrect — This subtracts too much or skips a positive element."
+        ],
+        "concept": "Accumulating with branches",
+        "tags": [
+          "accumulation",
+          "if",
+          "elseif"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U6-PAT-X01",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "A script counts quiet readings (below 10) from 50 samples. The value -1 marks a missing sample. The loop tests x(i) < 10 for quiet and x(i) == -1 for missing, in that order, inside an if / elseif chain, and reports 30 quiet samples. Eight of the 50 samples are actually -1. If the missing-sample test is moved to the top of the chain, how many samples are quiet?",
+        "correctAnswer": {
+          "value": 22,
+          "tolerance": 0
+        },
+        "explanation": "With the quiet test first, every -1 satisfies x(i) < 10 and is counted as quiet, so the elseif for missing samples is never reached. Moving the missing test to the top removes the eight missing samples from the quiet count: 30 − 8 = 22.",
+        "concept": "Screening before classifying",
+        "tags": [
+          "filtering",
+          "classification",
+          "data quality"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-X02",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "A loop records the positions of readings above 100 in a growing vector. Which statements are correct? Select all that apply.",
+        "options": [
+          "Starting count = 1 and increasing it after each stored value builds the position vector without preallocating it",
+          "find(v > 100) returns the same positions as the loop with the matching if condition",
+          "The test v(i) > 100 is equivalent to ~(v(i) <= 100)",
+          "If an earlier branch elseif v(i) > 50 sits above the v(i) > 100 test, readings above 100 are still caught by the later test",
+          "Using | instead of || inside this if always produces an error"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "The growing-vector pattern, find with the same condition, and the negated form are all valid. A reading above 100 is also above 50, so an earlier v(i) > 50 branch catches it first and the later test never runs. And | works fine for scalar comparisons.",
+        "concept": "Screening and classification design",
+        "tags": [
+          "filtering",
+          "find",
+          "design",
+          "select-all"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      },
+      {
+        "id": "U6-PAT-X03",
+        "unit": 6,
+        "topic": "loop-patterns",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You must report how many readings are quiet (below 10) and how many are loud (10 or above), and also how many samples are missing (coded -1). Which design avoids contaminating the quiet count?",
+        "options": [
+          "Count quiet and loud first, then count the -1 samples in a separate step",
+          "Test for -1 first in the if / elseif chain, then classify only the remaining readings",
+          "Put the missing-sample test as the last elseif",
+          "Remove all values below 10 before starting"
+        ],
+        "correctAnswer": 1,
+        "explanation": "An if / elseif chain runs only the first true branch, so the missing-sample test must come first. Otherwise a -1 already satisfies the quiet test and is counted there.",
+        "optionExplanations": [
+          "Incorrect — The -1 samples would already be counted as quiet.",
+          "Correct — The first branch to test is the missing code; real readings fall through to the classification.",
+          "Incorrect — A -1 would already be counted as quiet by then.",
+          "Incorrect — Values below 10 include genuine quiet readings that must be counted."
+        ],
+        "concept": "Order of tests in a classification chain",
+        "tags": [
+          "elseif",
+          "design",
+          "filtering"
+        ],
+        "references": [
+          "Unit 6 – Lecture 6"
+        ]
+      }
+    ]
+  }
+}

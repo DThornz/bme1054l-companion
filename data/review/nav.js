@@ -44,6 +44,11 @@ export const REVIEW_CHAPTERS = [
   { unit: 5, id: 'function-files', topic: 'function-files', title: 'Function M-Files', keywords: ['function', 'function line', 'm-file', 'file name', 'current folder', 'help', 'multiple inputs', 'multiple outputs', 'isvarname', 'not enough input arguments'] },
   { unit: 5, id: 'variable-scope', topic: 'variable-scope', title: 'Local & Global Variables', keywords: ['local variable', 'global', 'scope', 'workspace', 'input argument', 'side effect'] },
   { unit: 5, id: 'anonymous-functions', topic: 'anonymous-functions', title: 'Anonymous Functions & Handles', keywords: ['anonymous function', '@', 'function_handle', 'function handle', 'integral', 'cell array', 'captured variable'] },
+
+  // ─ Unit 6 ─
+  { unit: 6, id: 'selection-statements', topic: 'selection-statements', title: 'Logical Conditions & if Statements', keywords: ['relational operators', 'logical operators', 'if', 'elseif', 'else', 'and', 'or', 'not', '==', '~=', 'array comparison', 'condition', 'any', 'all'] },
+  { unit: 6, id: 'loops', topic: 'loops', title: 'for and while Loops', keywords: ['for', 'while', 'loop index', 'accumulate', 'preallocate', 'break', 'continue', 'infinite loop', 'factorial', 'repetition'] },
+  { unit: 6, id: 'loop-patterns', topic: 'loop-patterns', title: 'Loops with Conditions: Counting & Filtering', keywords: ['counter', 'count', 'classify', 'filter', 'rem', 'if inside loop', 'screening', 'invalid data', 'bacteria', 'accumulation'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters
