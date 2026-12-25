@@ -1,0 +1,292 @@
+[
+  {
+    "id": "U1-WB-B01",
+    "unit": 1,
+    "topic": "environment-basics",
+    "difficulty": "beginner",
+    "title": "Session Housekeeping for a Heart-Rate Log",
+    "context": "You are keeping a short log of resting and exercise heart rates for a lab demonstration. Along the way you need to practice the session commands from lecture: creating variables, checking the Workspace, saving your work, clearing it, and bringing it back.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create the variables hr_rest = 72 and hr_exercise = 145 (beats per minute), ending each line with a semicolon. Then compute hr_rise = hr_exercise - hr_rest WITHOUT a semicolon so MATLAB prints the result."
+      },
+      {
+        "label": "b",
+        "prompt": "Use a command that lists every variable in the workspace together with its size and type, and write a comment saying which two things whos shows that who does not."
+      },
+      {
+        "label": "c",
+        "prompt": "Save the workspace variables to a file named hr_session, then clear the workspace, then use who to confirm nothing is left (it prints nothing when the workspace is empty)."
+      },
+      {
+        "label": "d",
+        "prompt": "Load hr_session.mat, display hr_rise with disp, and then delete the saved file. Finish by clearing the workspace and the Command Window."
+      }
+    ],
+    "starterCode": "% Problem: Session Housekeeping for a Heart-Rate Log\n% Name:\n% Date:\n\n% a) Create hr_rest and hr_exercise (suppress output), then compute hr_rise (show output)\n\n\n% b) List all variables with their sizes and types\n\n\n% c) Save to hr_session, clear, and confirm the workspace is empty\n\n\n% d) Load the file, display hr_rise, delete the file, then clear everything\n",
+    "hints": [
+      "A semicolon at the end of a statement hides its result; leaving it off makes MATLAB print the result.",
+      "who lists variable names only. The longer version of the command also reports each variable’s size and type.",
+      "The save command takes a file name: save hr_session writes hr_session.mat in the current folder.",
+      "Load and delete both work with the file name hr_session.mat. Use clear and clc together at the end to reset the workspace and the Command Window."
+    ],
+    "solutionCode": "% Problem: Session Housekeeping for a Heart-Rate Log\nclear; clc;\n\n% a) Create the variables, then compute the rise (no semicolon => prints)\nhr_rest = 72;\nhr_exercise = 145;\nhr_rise = hr_exercise - hr_rest\n\n% b) whos lists names, sizes, and types (classes)\n% (who lists the names only)\nwhos\n\n% c) Save, clear, and confirm the workspace is empty\nsave hr_session\nclear\nwho          % prints nothing: no variables remain\n\n% d) Load, display, delete the file, and reset\nload hr_session.mat\ndisp(hr_rise)\ndelete hr_session.mat\nclear; clc;\n",
+    "solutionExplanation": "The semicolon controls printing only; the variable is assigned either way. whos adds size and type to the name list that who gives. save hr_session stores all workspace variables in hr_session.mat, clear empties the workspace, and load restores the values (hr_rise = 73). Because delete removes the file at the end, nothing is left behind in the current folder.",
+    "concept": "Session-management commands",
+    "tags": [
+      "workspace",
+      "save",
+      "load",
+      "clear",
+      "whos"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  },
+  {
+    "id": "U1-WB-B02",
+    "unit": 1,
+    "topic": "variables-scripts",
+    "difficulty": "beginner",
+    "title": "Equipment Loan Interest",
+    "context": "A teaching lab borrows money to buy two pieces of equipment. Simple interest is I = P*r*t, where P is the principal in dollars, r is the yearly rate as a decimal, and t is the time in years. The total amount to repay is A = P + I.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Loan 1 is $20000 at 6% per year for 2.5 years. Store P1, r1, and t1, then compute the interest I1."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute the total repaid on Loan 1 and store it in A1."
+      },
+      {
+        "label": "c",
+        "prompt": "Loan 2 is $8500 at 4.5% per year for 3 years. Compute its interest I2 and total A2 the same way."
+      },
+      {
+        "label": "d",
+        "prompt": "Compute the combined interest on both loans in I_total and display it with disp. Use % comments to label each section and semicolons to hide the intermediate results."
+      }
+    ],
+    "starterCode": "% Problem: Equipment Loan Interest\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Loan 1: define P1, r1, t1 and compute I1\n\n\n% b) Total repaid on Loan 1\n\n\n% c) Loan 2: P2, r2, t2, I2, A2\n\n\n% d) Combined interest, displayed with disp\n",
+    "hints": [
+      "Enter the rate as a decimal: 6% is 0.06, not 6.",
+      "MATLAB has no implied multiplication. Write P1*r1*t1, not P1 r1 t1.",
+      "A total is the principal plus the interest: A1 = P1 + I1.",
+      "disp(I_total) prints the value without the variable name."
+    ],
+    "solutionCode": "% Problem: Equipment Loan Interest\nclear; clc;\n\n% a) Loan 1: simple interest I = P*r*t\nP1 = 20000;      % principal ($)\nr1 = 0.06;       % yearly rate as a decimal\nt1 = 2.5;        % time (years)\nI1 = P1*r1*t1;   % interest = 3000\n\n% b) Total repaid on Loan 1\nA1 = P1 + I1;    % 23000\n\n% c) Loan 2\nP2 = 8500;\nr2 = 0.045;\nt2 = 3;\nI2 = P2*r2*t2;   % 1147.5\nA2 = P2 + I2;    % 9647.5\n\n% d) Combined interest\nI_total = I1 + I2;\ndisp(I_total)    % 4147.5\n",
+    "solutionExplanation": "Each loan uses I = P*r*t with the rate converted to a decimal. Loan 1 gives I1 = 20000*0.06*2.5 = 3000 and A1 = 23000. Loan 2 gives I2 = 8500*0.045*3 = 1147.5 and A2 = 9647.5. The combined interest is 4147.5 dollars. Semicolons keep the intermediate values off the screen so only the final disp output appears.",
+    "concept": "Variables, arithmetic, and the semicolon",
+    "tags": [
+      "variables",
+      "calculator",
+      "semicolon",
+      "comments"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  },
+  {
+    "id": "U1-WB-I01",
+    "unit": 1,
+    "topic": "variables-scripts",
+    "difficulty": "intermediate",
+    "title": "Medical Air Storage Tank (Ideal Gas Law)",
+    "context": "A hospital stores medical air in a large tank. Assume the ideal gas law PV = nRT holds. Given V = 1000 m^3, T = 300 K, P = 100 kPa, a molar mass MW = 29 kg/kmol, and R = 8.314 kPa m^3/(kmol K), find the amount of gas and its mass, then see how the mass changes as the volume changes.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create a script that defines V, T, P, MW, and R. Add a comment line for each one stating its units."
+      },
+      {
+        "label": "b",
+        "prompt": "Solve the ideal gas law for n (kmol) and store it in n. Be careful with parentheses."
+      },
+      {
+        "label": "c",
+        "prompt": "Convert moles to mass with m = n*MW and display m."
+      },
+      {
+        "label": "d",
+        "prompt": "Set V to 1200, 1300, and 1400 m^3 in turn, recomputing n each time, and store the masses in m1, m2, and m3."
+      },
+      {
+        "label": "e",
+        "prompt": "Display the increase in mass between V = 1000 and V = 1400 (that is, m3 - m)."
+      }
+    ],
+    "starterCode": "% Problem: Medical Air Storage Tank (Ideal Gas Law)\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Define V, T, P, MW, R (comment each with units)\n\n\n% b) n = P*V/(R*T)\n\n\n% c) m = n*MW\n\n\n% d) Vary V: 1200, 1300, 1400 -> m1, m2, m3\n\n\n% e) Increase in mass from V = 1000 to V = 1400\n",
+    "hints": [
+      "Solving PV = nRT for n gives n = P*V/(R*T).",
+      "Division and multiplication have equal precedence and run left to right, so the denominator R*T needs its own parentheses.",
+      "After changing V you must recompute n before computing the new mass, because n was calculated from the old V.",
+      "Store the first mass in m (before you change V), so part e has both values to subtract."
+    ],
+    "solutionCode": "% Problem: Medical Air Storage Tank (Ideal Gas Law)\nclear; clc;\n\n% a) Inputs\nV  = 1000;    % volume (m^3)\nT  = 300;     % temperature (K)\nP  = 100;     % pressure (kPa)\nMW = 29;      % molar mass (kg/kmol)\nR  = 8.314;   % gas constant (kPa m^3/(kmol K))\n\n% b) Solve PV = nRT for n\nn = P*V/(R*T)         % kmol, about 40.0930\n\n% c) Convert moles to mass\nm = n*MW              % kg, about 1162.70\n\n% d) Vary the volume and recompute\nV = 1200;\nn = P*V/(R*T);\nm1 = n*MW;            % about 1395.24 kg\n\nV = 1300;\nn = P*V/(R*T);\nm2 = n*MW;            % about 1511.51 kg\n\nV = 1400;\nn = P*V/(R*T);\nm3 = n*MW;            % about 1627.78 kg\n\n% e) Increase in mass from 1000 to 1400 m^3\ndelta_m = m3 - m;\ndisp(delta_m)\n",
+    "solutionExplanation": "With the given values, n = 100*1000/(8.314*300) = 40.0930 kmol and m = 40.0930*29 = 1162.70 kg. The mass is proportional to V, so each 100 m^3 adds about 116.27 kg: m1 = 1395.24, m2 = 1511.51, and m3 = 1627.78 kg. The increase from 1000 to 1400 m^3 is about 465.08 kg. The key detail is the parentheses in P*V/(R*T); without them T would multiply instead of divide.",
+    "concept": "Operator precedence, reusing variables in a script",
+    "tags": [
+      "ideal gas law",
+      "script",
+      "precedence",
+      "variables"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  },
+  {
+    "id": "U1-WB-I02",
+    "unit": 1,
+    "topic": "variables-scripts",
+    "difficulty": "intermediate",
+    "title": "Run Times for Four IV Bags",
+    "context": "An infusion pump delivers fluid at a constant rate, so the run time of an IV bag is its volume divided by the pump rate. A nursing-skills lab sets up four practice bags with volumes of 250, 500, 1000, and 100 mL and pump rates of 50, 125, 80, and 200 mL/h, in that order. A vector stores several numbers under one name, such as v = [3 5 8], so you can compute all four results at once.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the four volumes in a vector vol and the four pump rates in a vector rate, in the order given. Start your script with clear; clc; close all and organize it with %% sections."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute the run time of all four bags at once, in hours, and store it in t_hours. (Hint: each volume must be divided by its own rate.)"
+      },
+      {
+        "label": "c",
+        "prompt": "Convert the run times to minutes, store them in t_min, and display them with disp."
+      },
+      {
+        "label": "d",
+        "prompt": "The tubing delivers 15 drops per mL. Compute the drip rate of each bag in drops per minute and store it in drops."
+      },
+      {
+        "label": "e",
+        "prompt": "The 1000 mL bag must instead finish in 10 hours. Compute the pump rate it needs in new_rate, and the percent increase over its original rate in pct_increase."
+      }
+    ],
+    "starterCode": "% Problem: Run Times for Four IV Bags\n% Name:\n% Date:\n\nclear; clc; close all\n\n%% Setup parameters\n% a) vol (mL) and rate (mL/h)\n\n\n%% Run times\n% b) t_hours, one value per bag\n\n\n% c) t_min, displayed with disp\n\n\n%% Drip rates\n% d) drops per minute, using 15 drops per mL\n\n\n%% New rate for the 1000 mL bag\n% e) new_rate and pct_increase\n",
+    "hints": [
+      "Type each vector inside square brackets, with the values separated by spaces or commas.",
+      "To divide each element of one vector by the matching element of another, use ./ with the dot. Without the dot, / is matrix division.",
+      "Multiplying a vector by a single number, such as 60, multiplies every element. No dot is needed for that.",
+      "A rate in mL/h times 15 drops/mL gives drops per hour. Divide by 60 to get drops per minute.",
+      "Percent increase is (new - old)/old*100. The parentheses matter."
+    ],
+    "solutionCode": "% Problem: Run Times for Four IV Bags\nclear; clc; close all\n\n%% Setup parameters\n% a) One value per bag, in the same order in both vectors\nvol  = [250 500 1000 100];     % volume (mL)\nrate = [50 125 80 200];        % pump rate (mL/h)\n\n%% Run times\n% b) Divide each volume by its own rate\nt_hours = vol./rate            % 5, 4, 12.5, and 0.5 h\n\n% c) Convert to minutes\nt_min = t_hours*60;\ndisp(t_min)                    % 300, 240, 750, and 30 min\n\n%% Drip rates\n% d) mL/h * drops/mL = drops/h, then divide by 60\ndrops = rate*15/60             % 12.5, 31.25, 20, and 50 drops/min\n\n%% New rate for the 1000 mL bag\n% e) Rate needed to finish in 10 h, compared with the original 80 mL/h\nnew_rate = 1000/10                       % 100 mL/h\npct_increase = (new_rate - 80)/80*100    % 25 percent\n",
+    "solutionExplanation": "vol./rate divides each volume by the matching rate and gives 5, 4, 12.5, and 0.5 hours. Multiplying by the scalar 60 converts every element to minutes: 300, 240, 750, and 30. The drip rates are rate*15/60 = 12.5, 31.25, 20, and 50 drops per minute. Finishing 1000 mL in 10 hours needs 100 mL/h, which is 25 percent more than the original 80 mL/h.",
+    "concept": "Vectors in calculations, element-by-element division, unit conversion",
+    "tags": [
+      "vectors",
+      "element-wise",
+      "unit conversion",
+      "script"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  },
+  {
+    "id": "U1-WB-A01",
+    "unit": 1,
+    "topic": "environment-basics",
+    "difficulty": "advanced",
+    "title": "Debugging a Stock Solution Script",
+    "context": "A lab student wants to prepare 250 mL of a 0.2 mol/L buffer from a 5 mol/L stock using C1*V1 = C2*V2, so V1 = C2*V2/C1. Their script produces errors and, when it does run, depends on variables left over from earlier work in the Command Window. Fix it so it runs from a clean start.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Run the starter script. MATLAB will not run a script that contains a syntax error, so first find and fix the line with the missing multiplication operator."
+      },
+      {
+        "label": "b",
+        "prompt": "Run it again from an empty workspace. Identify the error caused by MATLAB being case sensitive and fix it."
+      },
+      {
+        "label": "c",
+        "prompt": "Fix the line that places C1 in the wrong part of the formula (precedence), so that V1 = C2*V2/C1."
+      },
+      {
+        "label": "d",
+        "prompt": "Make the script independent of leftover variables by adding the standard first line, then use whos at the end to confirm exactly which variables the script created."
+      },
+      {
+        "label": "e",
+        "prompt": "State in a comment what V1 should be, in mL, and what the other (solvent) volume is."
+      }
+    ],
+    "starterCode": "% Problem: Debugging a Stock Solution Script (deliberately buggy)\n% Goal: V1 = C2*V2/C1, the volume of stock needed (mL)\n\nC1 = 5;      % stock concentration (mol/L)\nC2 = 0.2;    % target concentration (mol/L)\nv2 = 250;    % final volume (mL)\n\nV1 = C1/C2*V2;        % intended: C2*V2/C1\nsolvent = V2 - V1;\ntotal = C2 V2;\ndisp(V1)\n",
+    "hints": [
+      "MATLAB never infers multiplication from two names written side by side. Put the * operator in.",
+      "Read the error message carefully. Is the variable that MATLAB cannot find spelled with the same capitalization where it was defined?",
+      "C1/C2*V2 evaluates left to right, giving (C1/C2)*V2. To divide by C1 the formula should read C2*V2/C1.",
+      "Put clear; clc; at the top so no stale variables are used, and call whos at the end to list what the script created."
+    ],
+    "solutionCode": "% Problem: Debugging a Stock Solution Script\nclear; clc;                 % d) clean start every run\n\nC1 = 5;      % stock concentration (mol/L)\nC2 = 0.2;    % target concentration (mol/L)\nV2 = 250;    % final volume (mL)   <- b) was v2, but V2 is used below\n\nV1 = C2*V2/C1;              % c) correct: 0.2*250/5 = 10 mL\nsolvent = V2 - V1;          % 240 mL\ntotal = C2*V2;              % a) explicit * (mol/L * mL = mmol of solute)\ndisp(V1)\n\n% e) V1 should be 10 mL of stock, mixed with 240 mL of solvent.\nwhos                        % d) lists C1, C2, V2, V1, solvent, total\n",
+    "solutionExplanation": "The original script has three problems. (1) C2 V2 needs an explicit multiplication: C2*V2. This is a syntax error, so MATLAB reports it before running any line. (2) v2 was defined in lowercase but V2 is used, and MATLAB is case sensitive. (3) C1/C2*V2 equals 5/0.2*250 = 6250, not the intended 10; the stock concentration belongs in the denominator, so use C2*V2/C1. Starting the script with clear; clc; guarantees it cannot silently use variables left in the workspace. The result is V1 = 10 mL of stock and 240 mL of solvent.",
+    "concept": "Case sensitivity, explicit multiplication, precedence, clean starts",
+    "tags": [
+      "debugging",
+      "case sensitive",
+      "precedence",
+      "whos",
+      "clear"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  },
+  {
+    "id": "U1-WB-X01",
+    "unit": 1,
+    "topic": "variables-scripts",
+    "difficulty": "expert",
+    "title": "Culture Growth and pH Report Script",
+    "context": "You are writing a short script that reports three numbers for a cell-culture experiment, using the functions from the lecture table. The culture grows as N = N0*exp(k*t) with N0 = 1000 cells, k = 0.35 per hour, and t = 6 hours. The doubling time is td = log(2)/k. The medium has a hydrogen ion concentration of 4.0e-8 mol/L, and pH = -log10([H+]). The starter script has several mistakes.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Find and fix the mistake that stops the script from running (hint: e is not a MATLAB constant for 2.718...)."
+      },
+      {
+        "label": "b",
+        "prompt": "Fix the logarithm that returns the wrong value for pH."
+      },
+      {
+        "label": "c",
+        "prompt": "Fix the doubling-time line so it is the natural log of 2 divided by k, not the natural log of (2 divided by k)."
+      },
+      {
+        "label": "d",
+        "prompt": "Add a clear; clc start, define the parameters in one commented block, calculate in a second block, and print the three results using disp and %% sections."
+      },
+      {
+        "label": "e",
+        "prompt": "Explain in a comment why the pH line is not log(H) even though both are logarithms, and what base each function uses."
+      }
+    ],
+    "starterCode": "% Problem: Culture Growth and pH Report Script (deliberately buggy)\n\nN0 = 1000;  k = 0.35;  t = 6;  H = 4.0e-8;\n\nN  = N0*e^(k*t);\npH = -log(H);\ntd = log(2/k);\n\ndisp(N); disp(pH); disp(td)\n",
+    "hints": [
+      "MATLAB has no constant e. The exponential function is exp(x), and exp(1) gives the number e.",
+      "log(x) is the natural logarithm (ln). The base-10 logarithm used in the pH formula is log10(x).",
+      "Parentheses change what log applies to. You want log(2)/k, not log(2/k).",
+      "Use %% to start a section and put all numbers that you might change in the first section."
+    ],
+    "solutionCode": "% Problem: Culture Growth and pH Report Script\nclear; clc;\n\n%% Parameters\nN0 = 1000;     % initial cells\nk  = 0.35;     % growth rate (1/h)\nt  = 6;        % time (h)\nH  = 4.0e-8;   % hydrogen ion concentration (mol/L)\n\n%% Calculations\nN  = N0*exp(k*t);     % a) exp(), not e^   -> about 8166\npH = -log10(H);       % b) base-10 log     -> about 7.40\ntd = log(2)/k;        % c) ln(2) / k       -> about 1.98 h\n\n%% Results\ndisp(N)\ndisp(pH)\ndisp(td)\n\n% e) pH is defined with the base-10 logarithm. In MATLAB, log is the\n%    natural logarithm (base e) and log10 is base 10, so pH = -log(H)\n%    would give a different number (about 17.0 instead of 7.40).\n",
+    "solutionExplanation": "The three fixes are N = N0*exp(k*t) (about 8166 cells), pH = -log10(H) (about 7.40), and td = log(2)/k (about 1.98 h). The starter used e^(k*t), which fails because e is not defined; -log(H), which is the negative natural log and gives about 17.0; and log(2/k), which is ln(5.71), not ln(2)/k. Collecting the parameters in one block makes it easy to rerun the report with other values.",
+    "concept": "exp, log, log10, parentheses, script organization",
+    "tags": [
+      "exp",
+      "log",
+      "log10",
+      "debugging",
+      "script"
+    ],
+    "references": [
+      "Unit 1 – Lecture 1"
+    ]
+  }
+]

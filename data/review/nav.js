@@ -19,6 +19,10 @@
 // ─────────────────────────────────────────────────────────────
 
 export const REVIEW_CHAPTERS = [
+
+  // ─ Unit 1 ─
+  { unit: 1, id: 'environment-basics', topic: 'environment-basics', title: 'The MATLAB Desktop & Basic Commands', keywords: ['command window', 'command history', 'workspace', 'current folder', 'help', 'pwd', 'dir', 'path', 'clc', 'clear', 'who', 'whos', 'save', 'load', 'delete', 'quit', 'exit', 'case sensitive'] },
+  { unit: 1, id: 'variables-scripts', topic: 'variables-scripts', title: 'Variables, Calculations & Script Files', keywords: ['variables', 'ans', 'semicolon', 'assignment', 'comments', 'script', 'm-file', 'calculator', 'order of operations', 'abs', 'sqrt', 'exp', 'log', 'log10', 'gamma', 'ideal gas law', 'pi'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

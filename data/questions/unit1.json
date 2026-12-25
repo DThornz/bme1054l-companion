@@ -1,0 +1,1409 @@
+{
+  "environment-basics": {
+    "beginner": [
+      {
+        "id": "U1-ENV-B01",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which part of the MATLAB desktop keeps track of the variables you have defined and lets you view, change, and plot their values?",
+        "options": [
+          "Command History",
+          "Workspace window",
+          "Current Folder",
+          "Command Window"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The Workspace window keeps track of the variables you have defined and lets you view, change, and plot their values.",
+        "optionExplanations": [
+          "Incorrect — the Command History lists commands you ran, not the variables they created.",
+          "Correct — the Workspace window lists every variable currently defined and lets you view and change its value.",
+          "Incorrect — the Current Folder is where your files are stored and accessed.",
+          "Incorrect — the Command Window is where you type commands at the >> prompt."
+        ],
+        "concept": "Workspace window",
+        "tags": [
+          "workspace",
+          "desktop"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B02",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "In the Command Window, what does the >> symbol indicate?",
+        "options": [
+          "The command prompt, where you type commands for MATLAB to run",
+          "The name of the current folder",
+          "The result of the previous calculation",
+          "A comment that MATLAB ignores"
+        ],
+        "correctAnswer": 0,
+        "explanation": "When you start MATLAB the command prompt >> appears in the Command Window. This is where you type in commands to tell MATLAB what to do.",
+        "optionExplanations": [
+          "Correct — MATLAB shows >> when it is ready for a command.",
+          "Incorrect — the Current Folder is shown in its own window and toolbar, not by the prompt.",
+          "Incorrect — results are printed below the prompt, such as ans = 8; the prompt itself is not a result.",
+          "Incorrect — comments begin with %, not >>."
+        ],
+        "concept": "Command prompt",
+        "tags": [
+          "command window",
+          "prompt"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B03",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The Command History shows only the commands from your current MATLAB session.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. The Command History displays commands you ran in the current and previous MATLAB sessions, and you can recall one by clicking it.",
+        "optionExplanations": [
+          "Incorrect — previous sessions are listed as well, so the history is not limited to the current one.",
+          "Correct — it also keeps commands from previous sessions."
+        ],
+        "concept": "Command History",
+        "tags": [
+          "command history"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B04",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What does the command pwd display?",
+        "options": [
+          "The list of variables in the workspace",
+          "The MATLAB search path",
+          "The password for your MATLAB account",
+          "The current working directory (print working directory)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "pwd stands for \"print working directory.\" It displays the folder where MATLAB is currently saving and looking for files.",
+        "optionExplanations": [
+          "Incorrect — that is who or whos.",
+          "Incorrect — that is path.",
+          "Incorrect — pwd has nothing to do with passwords.",
+          "Correct — pwd stands for print working directory and shows the current folder."
+        ],
+        "concept": "pwd",
+        "tags": [
+          "pwd",
+          "current folder"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B05",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each command to what it does.",
+        "options": [
+          "clc",
+          "clear",
+          "who",
+          "whos"
+        ],
+        "matchOptions": [
+          "Lists the variables in the workspace, including their sizes and types",
+          "Clears all variables from the workspace",
+          "Clears the Command Window",
+          "Lists the variables in the workspace by name"
+        ],
+        "correctAnswer": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "explanation": "clc clears the Command Window display, clear removes all variables from the workspace, who lists variable names alphabetically, and whos adds their sizes and types.",
+        "concept": "Session-management commands",
+        "tags": [
+          "clc",
+          "clear",
+          "who",
+          "whos"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B06",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "code-entry",
+        "cognitiveLevel": "remember",
+        "question": "Write the command that displays help on how to save your file, as shown in the lecture.",
+        "acceptableAnswers": [
+          "help save",
+          "help('save')",
+          "help  save",
+          "help save;",
+          "help('save');"
+        ],
+        "correctAnswer": "help save",
+        "explanation": "help followed by a topic name shows help on that topic, so help save shows how the save command works.",
+        "concept": "help command",
+        "tags": [
+          "help"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-B07",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The commands quit and exit do the same thing: they close the MATLAB program.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. exit has the same function as the quit command, and both quit MATLAB.",
+        "optionExplanations": [
+          "Correct — exit has the same function as quit.",
+          "Incorrect — the lecture lists exit as having the same function as quit."
+        ],
+        "concept": "quit and exit",
+        "tags": [
+          "quit",
+          "exit"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U1-ENV-I01",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "You have finished one calculation and want to start the next from a clean slate: all variables removed from memory. The text in the Command Window can stay. Which command do you use?",
+        "options": [
+          "clc",
+          "who",
+          "clear",
+          "pwd"
+        ],
+        "correctAnswer": 2,
+        "explanation": "clear removes every variable from the workspace. clc only clears the Command Window display.",
+        "optionExplanations": [
+          "Incorrect — clc clears the Command Window text but leaves every variable in the workspace.",
+          "Incorrect — who only lists variables; it does not remove any.",
+          "Correct — clear removes all variables from the workspace and leaves the Command Window text alone.",
+          "Incorrect — pwd prints the current folder and does not touch variables."
+        ],
+        "concept": "clear vs. clc",
+        "commonMistakes": [
+          "Using clc and expecting the variables to disappear from the Workspace window."
+        ],
+        "tags": [
+          "clear",
+          "clc"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I02",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put these steps in order to save your variables, wipe the workspace, and then restore the variables.",
+        "options": [
+          "Save the workspace variables with save myzvar",
+          "Remove all variables from the workspace with clear",
+          "With the workspace now empty, use dir to confirm the file myzvar.mat is in the current folder",
+          "Bring the variables back with load myzvar.mat"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "This follows the lecture example: save the variables to a file, clear the workspace, check the file is listed by dir, then load it to restore the variable values.",
+        "concept": "save, clear, dir, load workflow",
+        "tags": [
+          "save",
+          "load",
+          "dir",
+          "clear"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I03",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "Assume the current folder is writable. What does the last line display?",
+        "code": "x = 3;\nsave myzvar\nclear\nload myzvar.mat\ndisp(x)",
+        "language": "matlab",
+        "options": [
+          "x = 3",
+          "3",
+          "Nothing is displayed",
+          "An error: Undefined variable x"
+        ],
+        "correctAnswer": 1,
+        "explanation": "save writes x to myzvar.mat, clear empties the workspace, and load restores x. disp(x) then prints 3 without the name.",
+        "optionExplanations": [
+          "Incorrect — disp prints only the value, not the variable name.",
+          "Correct — load puts x back in the workspace with its saved value, and disp prints it.",
+          "Incorrect — disp always prints its argument.",
+          "Incorrect — clear removed x, but load restored it from myzvar.mat."
+        ],
+        "concept": "save and load",
+        "tags": [
+          "save",
+          "load",
+          "disp",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I04",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these commands change which variables are in the workspace? Select all that apply.",
+        "options": [
+          "clear",
+          "load myzvar.mat",
+          "who",
+          "clc",
+          "x = 5"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          4
+        ],
+        "explanation": "clear removes variables, load adds the saved ones, and x = 5 creates (or updates) a variable. who only lists variables, and clc only clears the Command Window text.",
+        "concept": "Commands that change the workspace",
+        "tags": [
+          "workspace",
+          "clear",
+          "load"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I05",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "You need to confirm both the size and the type of a variable you just created. Which command gives you that information?",
+        "options": [
+          "whos",
+          "who",
+          "dir",
+          "path"
+        ],
+        "correctAnswer": 0,
+        "explanation": "who gives only names; whos also reports each variable’s size and type (class).",
+        "optionExplanations": [
+          "Correct — whos lists variables alphabetically along with their sizes and types.",
+          "Incorrect — who lists only the names of the variables.",
+          "Incorrect — dir lists files and folders in the current folder.",
+          "Incorrect — path displays the MATLAB search path."
+        ],
+        "concept": "who vs. whos",
+        "tags": [
+          "who",
+          "whos"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I06",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "You type the name of a script you saved, and MATLAB cannot find it. Which command would you use to see the list of folders MATLAB searches?",
+        "options": [
+          "whos",
+          "clc",
+          "clear",
+          "path"
+        ],
+        "correctAnswer": 3,
+        "explanation": "path displays the MATLAB search path. pwd shows the current folder, and dir lists what is in it.",
+        "optionExplanations": [
+          "Incorrect — whos lists variables, not folders.",
+          "Incorrect — clc clears the Command Window.",
+          "Incorrect — clear removes variables from the workspace.",
+          "Correct — path displays the MATLAB search path (stored in pathdef.m)."
+        ],
+        "concept": "MATLAB path",
+        "tags": [
+          "path",
+          "pwd",
+          "dir"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-I07",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "You are finished with the saved file and want to remove it from the current folder. Which line completes the code?",
+        "code": "save myzvar\nclear\nload myzvar.mat\n% remove the saved file\n_____",
+        "language": "matlab",
+        "options": [
+          "dir myzvar.mat",
+          "clear myzvar.mat",
+          "delete myzvar.mat",
+          "quit myzvar.mat"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The lecture uses delete myzvar.mat to remove the saved file after loading it.",
+        "optionExplanations": [
+          "Incorrect — dir lists files; it does not delete them.",
+          "Incorrect — clear removes variables from the workspace, not files from disk.",
+          "Correct — delete removes the saved file from the current folder.",
+          "Incorrect — quit closes MATLAB; it does not take a filename."
+        ],
+        "concept": "delete",
+        "tags": [
+          "delete",
+          "files"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U1-ENV-A01",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script was meant to display 10, but MATLAB reports an error. What is the cause?",
+        "code": "X = 10;\ndisp(x)",
+        "language": "matlab",
+        "options": [
+          "disp cannot print a number",
+          "MATLAB is case sensitive: X and x are different names, and x was never defined",
+          "The first line needs a % at the start",
+          "The semicolon after 10 is not allowed"
+        ],
+        "correctAnswer": 1,
+        "explanation": "MATLAB commands and variable names are case sensitive, so X and x are two different variables.",
+        "optionExplanations": [
+          "Incorrect — disp prints numbers without trouble.",
+          "Correct — X was defined, but the script asks for lowercase x, which does not exist.",
+          "Incorrect — % starts a comment and would stop X from being assigned.",
+          "Incorrect — a semicolon is allowed and only suppresses printing."
+        ],
+        "concept": "Case sensitivity",
+        "commonMistakes": [
+          "Retyping a variable name with different capitalization and getting an \"undefined\" error."
+        ],
+        "tags": [
+          "case sensitive",
+          "debugging"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-A02",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does the last line display?",
+        "code": "x = 3;\ny = x + 4;\nz = 2*y + 2*x;\nclear y\nz = z + 1;\ndisp(z)",
+        "language": "matlab",
+        "options": [
+          "21",
+          "7",
+          "20",
+          "An error because y was cleared"
+        ],
+        "correctAnswer": 0,
+        "explanation": "z = 2*7 + 2*3 = 20. Clearing y removes only y; z keeps 20, and z = z + 1 makes it 21.",
+        "optionExplanations": [
+          "Correct — z = 2*7 + 2*3 = 20, y is cleared (z is unaffected), and z + 1 = 21.",
+          "Incorrect — y would be 7, but y was cleared and is not what is printed.",
+          "Incorrect — z was 20 before the last assignment, then z + 1 makes it 21.",
+          "Incorrect — z already stored its value; clearing y afterward does not change z or recompute it."
+        ],
+        "concept": "Variables persist independently",
+        "tags": [
+          "clear",
+          "variables",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-A03",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "advanced",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "load myzvar.mat fails with an error saying the file cannot be found. Which of these could explain it? Select all that apply.",
+        "options": [
+          "The Current Folder is not the folder where myzvar.mat was saved",
+          "The Command History was cleared earlier",
+          "The file was removed earlier with delete myzvar.mat",
+          "The workspace already contains a variable named x"
+        ],
+        "correctAnswer": [
+          0,
+          2
+        ],
+        "explanation": "load can only read a file it can find. A different Current Folder or a deleted file both cause the error. Clearing the history and having existing variables do not stop a file from being found.",
+        "concept": "Why load fails",
+        "tags": [
+          "load",
+          "current folder",
+          "delete",
+          "debugging"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-A04",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A student typed clc and was surprised that the Workspace window still lists x, y, and z. They then typed clear and the Workspace window emptied, but the Command History still shows their earlier commands. What do these observations show?",
+        "options": [
+          "The Workspace window only updates when you type who",
+          "clc and clear are two names for the same command",
+          "The Command History is cleared by clear but not by clc",
+          "clc clears the Command Window text only; clear removes variables; the Command History is a separate record of commands"
+        ],
+        "correctAnswer": 3,
+        "explanation": "clc clears the Command Window display, clear clears the workspace variables, and the Command History is a separate record that neither command wipes.",
+        "optionExplanations": [
+          "Incorrect — the Workspace window updates automatically.",
+          "Incorrect — they behave differently, as the Workspace window showed.",
+          "Incorrect — neither command removes the entries in the Command History.",
+          "Correct — each of the three windows is separate, so each command affects only its own area."
+        ],
+        "concept": "Windows are separate",
+        "tags": [
+          "clc",
+          "clear",
+          "command history",
+          "workspace"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U1-ENV-X01",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "Yesterday you computed results in a MATLAB session and saved the variables to a file. Today you load the file, run new commands, and get odd answers. Which explanation fits best, and what is the best fix?",
+        "options": [
+          "MATLAB reuses the variable ans for everything; rename the file",
+          "The file was corrupted; delete it and start over",
+          "load restored old variables that your new commands were using; run clear (and clc) before loading only what you need",
+          "The Command Window is too full; run clc only"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Workspace variables persist until cleared. Starting a session with clear and clc and loading only what you need removes the chance that stale values leak into a new calculation.",
+        "optionExplanations": [
+          "Incorrect — ans is only set by unassigned expressions and has nothing to do with the file name.",
+          "Incorrect — nothing here suggests corruption; load simply restores whatever variables were saved.",
+          "Correct — old variables silently sit in the workspace and feed into later calculations, so starting clean and loading deliberately avoids stale values.",
+          "Incorrect — clc does not touch the variables, so stale values would stay."
+        ],
+        "concept": "Stale variables",
+        "tags": [
+          "clear",
+          "load",
+          "workspace",
+          "best practice"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-X02",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "You run these commands: x = 5; save myzvar; clear; delete myzvar.mat; load myzvar.mat. What happens on the last command?",
+        "options": [
+          "x is restored with the value 5",
+          "MATLAB reports an error because myzvar.mat no longer exists",
+          "MATLAB restores x from the Command History",
+          "MATLAB silently does nothing"
+        ],
+        "correctAnswer": 1,
+        "explanation": "delete removes the file from disk. After clear removes x from memory too, nothing is left to load, so load reports that the file cannot be found.",
+        "optionExplanations": [
+          "Incorrect — the file that stored x was deleted before load ran.",
+          "Correct — load cannot read a file that has been deleted, so MATLAB reports that it cannot find the file.",
+          "Incorrect — the Command History records commands, not variable values.",
+          "Incorrect — load of a missing file raises an error rather than failing silently."
+        ],
+        "concept": "Order of save, clear, delete, load",
+        "tags": [
+          "save",
+          "delete",
+          "load",
+          "debugging"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-ENV-X03",
+        "unit": 1,
+        "topic": "environment-basics",
+        "difficulty": "expert",
+        "type": "code-entry",
+        "cognitiveLevel": "create",
+        "question": "Write one line of MATLAB that clears all workspace variables and then clears the Command Window (use clear first, then clc, separated on one line).",
+        "acceptableAnswers": [
+          "clear; clc",
+          "clear;clc",
+          "clear, clc",
+          "clear,clc",
+          "clear; clc;",
+          "clear;clc;",
+          "clear, clc;",
+          "clear all; clc",
+          "clear all; clc;",
+          "clear all, clc",
+          "clear all, clc;",
+          "clearvars; clc",
+          "clearvars; clc;",
+          "clearvars, clc",
+          "clearvars, clc;",
+          "clear variables; clc",
+          "clear variables; clc;",
+          "clear variables, clc",
+          "clear variables, clc;"
+        ],
+        "correctAnswer": "clear; clc",
+        "explanation": "clear removes all variables and clc clears the Command Window text. Many scripts begin with this line so each run starts clean.",
+        "concept": "Clean-start line",
+        "hint": "Separate two commands on the same line with a semicolon or a comma.",
+        "tags": [
+          "clear",
+          "clc",
+          "script setup"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ]
+  },
+  "variables-scripts": {
+    "beginner": [
+      {
+        "id": "U1-VAR-B01",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What does the name MATLAB stand for?",
+        "options": [
+          "MATrix LABoratory",
+          "MATHematics LABoratory",
+          "MAThematical LANguage Basics",
+          "MAchine TLAB"
+        ],
+        "correctAnswer": 0,
+        "explanation": "MATLAB is short for MATrix LABoratory.",
+        "optionExplanations": [
+          "Correct — the lecture defines MATLAB as short for MATrix LABoratory.",
+          "Incorrect — the second word is Laboratory, but the first part refers to matrices.",
+          "Incorrect — this is not what the name stands for.",
+          "Incorrect — this is not what the name stands for."
+        ],
+        "concept": "What MATLAB is",
+        "tags": [
+          "matlab",
+          "introduction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B02",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "You type 3+5 at the command prompt without assigning it to a variable. Where does MATLAB store the result?",
+        "options": [
+          "Nowhere; it is only displayed",
+          "In a file on disk",
+          "In a variable called result",
+          "In the variable ans"
+        ],
+        "correctAnswer": 3,
+        "explanation": "When a calculation is not assigned to a variable, MATLAB stores the result in the default variable ans.",
+        "optionExplanations": [
+          "Incorrect — the value is saved in ans, so you can use it again.",
+          "Incorrect — nothing is written to disk.",
+          "Incorrect — MATLAB does not create a variable named result.",
+          "Correct — MATLAB stores an unassigned result in ans, and shows ans = 8."
+        ],
+        "concept": "The ans variable",
+        "tags": [
+          "ans",
+          "calculator"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B03",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Ending an assignment with a semicolon makes MATLAB hide the result instead of printing it.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. MATLAB prints the result of every assignment unless the statement ends with a semicolon.",
+        "optionExplanations": [
+          "Correct — a semicolon suppresses the printed output; the assignment still happens.",
+          "Incorrect — the semicolon suppresses printing, though the variable is still assigned."
+        ],
+        "concept": "The semicolon",
+        "tags": [
+          "semicolon"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B04",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which symbol starts a non-executable comment in a MATLAB script?",
+        "options": [
+          "//",
+          "#",
+          "%",
+          ";"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Everything after a % on a line is a comment: it documents your code and is not executed.",
+        "optionExplanations": [
+          "Incorrect — that starts a comment in some other languages, not MATLAB.",
+          "Incorrect — that starts a comment in some other languages, not MATLAB.",
+          "Correct — text after a percent sign on a line is a comment that MATLAB does not execute.",
+          "Incorrect — the semicolon suppresses printed output; it does not start a comment."
+        ],
+        "concept": "Comments",
+        "tags": [
+          "comments",
+          "script"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B05",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What file extension does a script M-file always have?",
+        "options": [
+          ".exe",
+          ".m",
+          ".mat",
+          ".txt"
+        ],
+        "correctAnswer": 1,
+        "explanation": "M-files, which hold script and function code, always have a .m extension. (.mat files hold saved variables.)",
+        "optionExplanations": [
+          "Incorrect — scripts are not executable programs.",
+          "Correct — script and function M-files always use the .m extension.",
+          "Incorrect — .mat files store saved workspace variables.",
+          "Incorrect — a script contains plain text, but MATLAB only runs it as a script when the file ends in .m."
+        ],
+        "concept": "Script file extension",
+        "tags": [
+          "script",
+          "m-file"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B06",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Run these commands, in order, at the command prompt:\n\nx=3\ny=x+4\nz=2*y+2*x\nz=z+1\n\nWhat is the final value of z?",
+        "correctAnswer": {
+          "value": 21,
+          "tolerance": 0.001
+        },
+        "explanation": "x = 3, y = 7, z = 2*7 + 2*3 = 20, and the last line makes z = 21.",
+        "concept": "Variables and updating",
+        "tags": [
+          "variables",
+          "assignment"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B07",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each mathematical operation to its MATLAB command.",
+        "options": [
+          "Absolute value of x",
+          "Square root of x",
+          "Natural logarithm of x (ln x)",
+          "e raised to the x"
+        ],
+        "matchOptions": [
+          "exp(x)",
+          "abs(x)",
+          "log(x)",
+          "sqrt(x)"
+        ],
+        "correctAnswer": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "explanation": "abs(x) is the absolute value, sqrt(x) the square root, log(x) the natural logarithm, and exp(x) is e^x.",
+        "concept": "Common functions",
+        "tags": [
+          "abs",
+          "sqrt",
+          "log",
+          "exp"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-B08",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In MATLAB, log(x) computes the base-10 logarithm of x.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. log(x) is the natural logarithm (ln x). The base-10 logarithm is log10(x).",
+        "optionExplanations": [
+          "Incorrect — in MATLAB, log is the natural logarithm; log10 is base 10.",
+          "Correct — log is the natural logarithm and log10 is the base-10 logarithm."
+        ],
+        "concept": "log vs. log10",
+        "tags": [
+          "log",
+          "log10"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U1-VAR-I01",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "If an individual borrows $1000 at 5% per year for 1.5 years, the simple interest is I = P*r*t. Using P = 1000, r = 0.05, and t = 1.5 in MATLAB, what is I?",
+        "correctAnswer": {
+          "value": 75,
+          "tolerance": 0.001
+        },
+        "explanation": "I = 1000*0.05*1.5 = 75 dollars. Note the rate is entered as the decimal 0.05, not 5.",
+        "concept": "Calculator example: simple interest",
+        "commonMistakes": [
+          "Entering the rate as 5 instead of 0.05."
+        ],
+        "tags": [
+          "interest",
+          "variables"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I02",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "An organization invests $13000 at 4% per year for 3 years. The amount after t years is A = P + P*r*t. What is A (in dollars)?",
+        "correctAnswer": {
+          "value": 14560,
+          "tolerance": 0.01
+        },
+        "explanation": "A = 13000 + 13000*0.04*3 = 13000 + 1560 = 14560.",
+        "concept": "Calculator example: investment",
+        "tags": [
+          "interest",
+          "variables"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I03",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "Which statement describes what MATLAB prints?",
+        "code": "x = 3\ny = x + 4;\nz = 2*y",
+        "language": "matlab",
+        "options": [
+          "It prints x = 3 and z = 14; y is assigned but not printed",
+          "It prints only z = 14",
+          "It prints nothing because the lines are separate",
+          "It prints x = 3, y = 7, and z = 14"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Only statements without a trailing semicolon print their result. y = 7 is stored silently, and z = 2*y = 14.",
+        "optionExplanations": [
+          "Correct — x and z have no semicolon so they print; y ends with a semicolon.",
+          "Incorrect — x = 3 has no semicolon, so it prints too.",
+          "Incorrect — each statement without a semicolon prints its result.",
+          "Incorrect — the semicolon after y = x + 4 hides that line."
+        ],
+        "concept": "Semicolon and output",
+        "tags": [
+          "semicolon",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I04",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "The ideal gas law solved for the number of moles is n = P*V/(R*T). Which line computes n correctly?",
+        "code": "V = 1000;  T = 300;  P = 100;  R = 8.314;\n_____",
+        "language": "matlab",
+        "options": [
+          "n = P*(V/R*T);",
+          "n = PV/(RT);",
+          "n = P*V/R*T;",
+          "n = P*V/(R*T);"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Division and multiplication have equal precedence and run left to right, so R*T must be wrapped in parentheses to land in the denominator. With these values n = 40.0930.",
+        "optionExplanations": [
+          "Incorrect — this still multiplies by T instead of dividing by it.",
+          "Incorrect — MATLAB needs * for multiplication; PV would be read as one unknown name.",
+          "Incorrect — this divides by R and then multiplies by T, so T ends up in the numerator.",
+          "Correct — the parentheses make both R and T part of the denominator."
+        ],
+        "concept": "Operator precedence and parentheses",
+        "commonMistakes": [
+          "Writing P*V/R*T, which multiplies by T."
+        ],
+        "tags": [
+          "precedence",
+          "ideal gas law"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I05",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these will run the commands stored in a saved script file? Select all that apply.",
+        "options": [
+          "Press the Run (play) button in the Editor window",
+          "Type the name of the saved M-file at the command prompt and press Enter",
+          "Type save followed by the file name",
+          "Type clc"
+        ],
+        "correctAnswer": [
+          0,
+          1
+        ],
+        "explanation": "The lecture gives two ways to execute a saved M-file: press the play button in the Editor, or type the file name at the command prompt. save stores variables and clc clears the Command Window.",
+        "concept": "Running a script",
+        "tags": [
+          "script",
+          "run"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I06",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "A line in your script begins with %. What does MATLAB do with that line when the script runs?",
+        "options": [
+          "It stops the script",
+          "It runs it as a command",
+          "It treats it as a comment and skips it",
+          "It prints it to the Command Window"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Comments are non-executable text. Use them to label inputs and calculations so you and others can follow the script.",
+        "optionExplanations": [
+          "Incorrect — a comment does not stop the script.",
+          "Incorrect — text after % is a comment, not a command.",
+          "Correct — comments are for human readers and are ignored when the script runs.",
+          "Incorrect — comments are not printed."
+        ],
+        "concept": "Comments are ignored",
+        "tags": [
+          "comments"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-I07",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "The lecture table computes n! with the gamma function. Write the MATLAB command for 5! using gamma.",
+        "acceptableAnswers": [
+          "gamma(6)",
+          "gamma(5+1)",
+          "gamma(6);",
+          "gamma(5+1);"
+        ],
+        "correctAnswer": "gamma(6)",
+        "explanation": "n! = gamma(n+1), so 5! = gamma(6) = 120.",
+        "concept": "Factorial with gamma",
+        "hint": "n! equals gamma(n+1).",
+        "tags": [
+          "gamma",
+          "factorial"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U1-VAR-A01",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this script display?",
+        "code": "a = 2;\nb = 3;\nc = a + b^2 * 2;\ndisp(c)",
+        "language": "matlab",
+        "options": [
+          "50",
+          "20",
+          "22",
+          "8"
+        ],
+        "correctAnswer": 1,
+        "explanation": "MATLAB evaluates the exponent first, then the multiplication, then the addition: 2 + 9*2 = 20.",
+        "optionExplanations": [
+          "Incorrect — that would be (a + b)^2 * 2; exponents are not applied to the sum.",
+          "Correct — b^2 = 9 first, then 9*2 = 18, then a + 18 = 20.",
+          "Incorrect — that is (a + b^2)*2; the multiplication happens before the addition, not after.",
+          "Incorrect — that ignores the exponent (2 + 3*2)."
+        ],
+        "concept": "Order of operations",
+        "tags": [
+          "precedence",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-A02",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does disp(y) show?",
+        "code": "x = 3;\nx = x + 1;\ny = x*2;\nx = 10;\ndisp(y)",
+        "language": "matlab",
+        "options": [
+          "8",
+          "4",
+          "6",
+          "20"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Assignment stores a value. y = 4*2 = 8 at the time of the statement, and the later x = 10 does not change y.",
+        "optionExplanations": [
+          "Correct — y = 4*2 = 8 was computed before x was reassigned to 10; y keeps that value.",
+          "Incorrect — that is x after the update, not y.",
+          "Incorrect — x was updated to 4 before y was computed.",
+          "Incorrect — y was computed when x was 4; changing x later does not recompute y."
+        ],
+        "concept": "Assignment is not a formula",
+        "commonMistakes": [
+          "Expecting y to update automatically when x changes."
+        ],
+        "tags": [
+          "assignment",
+          "variables",
+          "output prediction"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-A03",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script is meant to compute simple interest but MATLAB reports an error. What is wrong?",
+        "code": "P = 1000;  r = 0.05;  t = 1.5;\nI = P r t;",
+        "language": "matlab",
+        "options": [
+          "t cannot be 1.5",
+          "There should be no semicolon after t = 1.5",
+          "The variable names must be uppercase",
+          "Multiplication needs an explicit * operator: I = P*r*t"
+        ],
+        "correctAnswer": 3,
+        "explanation": "MATLAB has no implied multiplication. Writing P r t is a syntax error; write P*r*t.",
+        "optionExplanations": [
+          "Incorrect — MATLAB variables can hold decimal values.",
+          "Incorrect — semicolons are allowed and only suppress output.",
+          "Incorrect — MATLAB variable names may be upper or lower case.",
+          "Correct — MATLAB does not treat adjacent names as a product."
+        ],
+        "concept": "Explicit multiplication",
+        "tags": [
+          "syntax",
+          "debugging"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-A04",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "advanced",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "Which of these are valid MATLAB variable names? Select all that apply.",
+        "options": [
+          "pressure_drop",
+          "2ndValue",
+          "x-1",
+          "MW"
+        ],
+        "correctAnswer": [
+          0,
+          3
+        ],
+        "explanation": "A valid name starts with a letter and contains only letters, digits, and underscores. 2ndValue starts with a digit, and x-1 contains a minus sign, which MATLAB reads as subtraction.",
+        "concept": "Variable naming rules",
+        "tags": [
+          "variables",
+          "naming"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-A05",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A circular culture dish has a diameter of d = 60 mm. Its surface area is A = pi*d^2/4 (mm^2). Using the built-in constant pi, what value does MATLAB give for A?",
+        "correctAnswer": {
+          "value": 2827.43,
+          "tolerance": 0.01
+        },
+        "explanation": "A = pi*60^2/4 = pi*900 = 2827.43 mm^2. MATLAB’s built-in constant pi is used directly, and the exponent is evaluated before the multiplication and division.",
+        "concept": "Area formula with pi",
+        "tags": [
+          "pi",
+          "precedence",
+          "variables"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U1-VAR-X01",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "Using the ideal gas law example with P = 100 kPa, T = 300 K, R = 8.314 kPa m^3/(kmol K), and MW = 29 kg/kmol, what mass m (in kg) of gas fills V = 1200 m^3? Use n = P*V/(R*T) and m = n*MW.",
+        "correctAnswer": {
+          "value": 1395.24,
+          "tolerance": 0.05
+        },
+        "explanation": "n = 100*1200/(8.314*300) = 48.1116 kmol, and m = 48.1116*29 = 1395.24 kg. (For V = 1000 m^3 the lecture gets 1162.70 kg.)",
+        "concept": "Multi-step calculation with a script",
+        "tags": [
+          "ideal gas law",
+          "variables"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-X02",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "In the ideal gas example, the volume is varied through 1200, 1300, and 1400 m^3, and the mass is needed each time. The inputs change with each run. Which approach is best?",
+        "options": [
+          "Use clc between each calculation",
+          "Retype every command in the Command Window for each volume",
+          "Put the commands in a script M-file, define all variables at the top, and change V and rerun",
+          "Use ans for every result"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Scripts are for repeating a set of commands, possibly with changed input parameters. Defining variables at the top makes the inputs easy to change, and assigning results to m1, m2, m3 keeps each answer.",
+        "optionExplanations": [
+          "Incorrect — clc clears the display, but does not help repeat the calculation.",
+          "Incorrect — repeated typing is slow and easy to get wrong, and nothing is saved.",
+          "Correct — a script holds the commands in one place, so changing an input and rerunning repeats the whole calculation.",
+          "Incorrect — ans is overwritten by each unassigned calculation, so earlier results would be lost."
+        ],
+        "concept": "When to use a script",
+        "tags": [
+          "script",
+          "best practice"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-X03",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "expert",
+        "type": "code-completion",
+        "cognitiveLevel": "create",
+        "question": "A script stores the volumes (mL) of five IV bags in a vector vol and their pump rates (mL/h) in a vector rate. It needs the run time of every bag, volume divided by rate, at once. Which line does that?",
+        "code": "vol  = [250 500 1000 100 150];\nrate = [50 125 80 200 75];\n_____",
+        "language": "matlab",
+        "options": [
+          "t = vol/rate;",
+          "t = vol rate;",
+          "t = vol./rate;",
+          "t = vol*rate;"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The dot in ./ makes the division element by element, so t = [5 4 12.5 0.5 2] hours, one run time per bag. Without the dot, / is matrix division, which does not pair up the elements.",
+        "optionExplanations": [
+          "Incorrect — without the dot, / is matrix division. For two row vectors it runs but returns a single number, not one time per bag.",
+          "Incorrect — two names side by side are not a calculation; MATLAB needs an operator between them.",
+          "Correct — the ./ operator divides each volume by the matching rate, so t has one run time per bag.",
+          "Incorrect — this asks for a matrix product, not a division, and it is an error for two row vectors of this size."
+        ],
+        "concept": "Element-by-element division",
+        "tags": [
+          "element-wise",
+          "vectors",
+          "division"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      },
+      {
+        "id": "U1-VAR-X04",
+        "unit": 1,
+        "topic": "variables-scripts",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "create",
+        "question": "Order the parts of a well-organized script that calculates the areas of a group of culture dishes.",
+        "options": [
+          "clear; clc; close all to start from a clean state",
+          "% Setup parameters: define the input variables",
+          "% Calculate dish areas from the inputs",
+          "Display or report the results"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Start clean, define inputs, run the calculations, then present the results, with sections marked by comments.",
+        "concept": "Script organization",
+        "tags": [
+          "script",
+          "organization",
+          "comments"
+        ],
+        "references": [
+          "Unit 1 – Lecture 1"
+        ]
+      }
+    ]
+  }
+}
