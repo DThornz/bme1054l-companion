@@ -36,6 +36,7 @@ import { UNITS, DIFFICULTIES, getUnit, getTopic } from '../data/units.js';
 
 const PROBLEM_FILES = {
   // e.g. 0: 'unit0.json',
+  7: 'unit7.json',
   6: 'unit6.json',
   5: 'unit5.json',
   4: 'unit4.json',

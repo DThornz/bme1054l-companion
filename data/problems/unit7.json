@@ -1,0 +1,346 @@
+[
+  {
+    "id": "U7-WB-B01",
+    "unit": 7,
+    "topic": "signal-fundamentals",
+    "difficulty": "beginner",
+    "title": "A Simplified Heartbeat Signal",
+    "context": "The heart produces a repeating electrical pattern that an ECG records. In this problem you will model a simplified rhythm as a 1.2 Hz sine wave (not a real ECG waveform) and use it to practice the basic time-domain vocabulary: period, frequency, sampling rate, and the Shannon-Nyquist limit.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the frequency f0 = 1.2 Hz and compute the period T0 = 1/f0. Print it with fprintf to 3 decimal places."
+      },
+      {
+        "label": "b",
+        "prompt": "Define Fs = 200 Hz, the sampling period T = 1/Fs, and L = 1000 samples. Create the sample vector samples = 0:L-1 and the time vector t in seconds."
+      },
+      {
+        "label": "c",
+        "prompt": "Create the signal y = sin(2*pi*f0*t) and plot it with labeled axes and a title."
+      },
+      {
+        "label": "d",
+        "prompt": "Compute the duration of the recording and the number of complete cycles it contains (cycles = frequency × duration). Print both."
+      },
+      {
+        "label": "e",
+        "prompt": "Using the Shannon-Nyquist theorem, compute the minimum sampling rate needed for this signal and print how many times larger the chosen Fs is."
+      }
+    ],
+    "starterCode": "% Problem: A Simplified Heartbeat Signal\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Frequency, period\n\n\n% b) Fs, T, L, samples, t\n\n\n% c) Create y and plot\n\n\n% d) Duration and number of cycles\n\n\n% e) Minimum sampling rate (Shannon-Nyquist)\n",
+    "hints": [
+      "The period is the reciprocal of the frequency: T0 = 1/f0.",
+      "The time vector converts sample numbers to seconds: t = samples*T, where T = 1/Fs.",
+      "Duration is L*T (or L/Fs). The number of cycles is frequency multiplied by duration.",
+      "Shannon-Nyquist: f_sampling ≥ 2·f_max, and here f_max is just f0."
+    ],
+    "solutionCode": "% a) Period of a 1.2 Hz rhythm\nf0 = 1.2;                 % Hz\nT0 = 1/f0;                % period in seconds\nfprintf('Period = %.3f s\\n', T0);\n\n% b) Sampling parameters and time vector\nFs = 200;                 % sampling frequency, Hz\nT = 1/Fs;                 % sampling period, s\nL = 1000;                 % number of samples\nsamples = 0:L-1;\nt = samples*T;            % time in seconds (0 to 4.995 s)\n\n% c) Build and plot the signal\ny = sin(2*pi*f0*t);\nfigure\nplot(t, y)\nxlabel('Time (s)')\nylabel('Amplitude')\ntitle('Simplified 1.2 Hz Rhythm')\n\n% d) Number of complete cycles recorded\nduration = L*T;                      % 5 s\ncycles = f0*duration;                % cycles = frequency * time\nfprintf('Duration = %.1f s, cycles = %.1f\\n', duration, cycles);\n\n% e) Minimum sampling rate from Shannon-Nyquist\nFs_min = 2*f0;\nfprintf('Minimum Fs = %.1f Hz; Fs = %d Hz is %.0f times that\\n', Fs_min, Fs, Fs/Fs_min);\n",
+    "solutionExplanation": "The period is 1/1.2 ≈ 0.833 s. With Fs = 200 Hz and L = 1000 samples the recording lasts L/Fs = 5 s, which contains 1.2 × 5 = 6 cycles. The theorem requires at least 2 × 1.2 = 2.4 Hz, so 200 Hz is far more than enough.",
+    "concept": "Time-domain characteristics and the Nyquist criterion",
+    "tags": [
+      "period",
+      "frequency",
+      "sampling",
+      "time vector"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-I01",
+    "unit": 7,
+    "topic": "signal-fundamentals",
+    "difficulty": "intermediate",
+    "title": "Sampling a 40 Hz Oscillation Too Slowly",
+    "context": "A sensor produces a 40 Hz oscillation. You will sample the same signal at an adequate rate and at a rate below the Nyquist frequency, compare them on one plot, and use the Fourier transform to see what frequency each sampled version appears to contain.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Compute the minimum sampling rate for a 40 Hz oscillation and print it."
+      },
+      {
+        "label": "b",
+        "prompt": "Create a dense time vector t_fine from 0 to 0.2 s in steps of 1/5000 s and the corresponding sine y_fine to stand in for the continuous signal."
+      },
+      {
+        "label": "c",
+        "prompt": "Sample the oscillation for 2 seconds at Fs = 300 Hz and again at Fs = 50 Hz. Build a time vector and signal for each."
+      },
+      {
+        "label": "d",
+        "prompt": "Plot the continuous reference and both sampled versions (first 0.2 s only) on one set of axes with labels and a legend."
+      },
+      {
+        "label": "e",
+        "prompt": "For each sampling rate, compute the FFT, keep the first half, build the frequency axis, and print the frequency of the largest peak."
+      }
+    ],
+    "starterCode": "% Problem: Sampling a 40 Hz Oscillation Too Slowly\n% Name:\n% Date:\n\nclear; clc; close all;\nf0 = 40;\n\n% a) Minimum sampling rate\n\n\n% b) Dense time vector standing in for the continuous signal\n\n\n% c) Sample at 300 Hz and at 50 Hz for 2 s\n\n\n% d) Overlay plot of the first 0.2 s\n\n\n% e) FFT peak frequency for each sampling rate\n",
+    "hints": [
+      "For 2 seconds of data, L = 2*Fs at each sampling rate, and t = (0:L-1)/Fs.",
+      "To plot only the first 0.2 s of a sampled version, index with a logical condition such as t_good <= 0.2.",
+      "For part (e), loop over the two sampling rates. Inside, use abs(fft(y)), f = Fs*(0:L-1)/L, keep the first half of each, then use [peak, i] = max(Y).",
+      "The sampled signal can only represent frequencies up to Fs/2. A 40 Hz tone sampled at 50 Hz lands at |40 − 50| Hz."
+    ],
+    "solutionCode": "f0 = 40;                          % oscillation frequency, Hz\n\n% a) Minimum sampling rate\nFs_min = 2*f0;\nfprintf('Nyquist rate for %d Hz: %d Hz\\n', f0, Fs_min);\n\n% b) Dense time axis standing in for the continuous signal\nt_fine = 0:1/5000:0.2;\ny_fine = sin(2*pi*f0*t_fine);\n\n% c) Sample for 2 s at 300 Hz (adequate) and at 50 Hz (too low)\nFs_good = 300;  L_good = 2*Fs_good;\nFs_bad  = 50;   L_bad  = 2*Fs_bad;\nt_good = (0:L_good-1)/Fs_good;   y_good = sin(2*pi*f0*t_good);\nt_bad  = (0:L_bad-1)/Fs_bad;     y_bad  = sin(2*pi*f0*t_bad);\n\n% d) Overlay the first 0.2 s\nfigure\nplot(t_fine, y_fine, 'k-'); hold on\nplot(t_good(t_good<=0.2), y_good(t_good<=0.2), 'b.-')\nplot(t_bad(t_bad<=0.2), y_bad(t_bad<=0.2), 'ro-')\nhold off\nxlabel('Time (s)'); ylabel('Amplitude')\ntitle('40 Hz oscillation sampled at 300 Hz and 50 Hz')\nlegend('Continuous', 'Fs = 300 Hz', 'Fs = 50 Hz')\n\n% e) Apparent frequency from the FFT peak\nFs_list = [Fs_good Fs_bad];\nfor q = 1:2\n    Fs = Fs_list(q);\n    L = 2*Fs;\n    t = (0:L-1)/Fs;\n    y = sin(2*pi*f0*t);\n    Y = abs(fft(y));\n    f = Fs*(0:L-1)/L;\n    Y = Y(1:L/2);\n    f = f(1:L/2);\n    [peak, i] = max(Y);\n    fprintf('Fs = %3d Hz -> peak at %.1f Hz\\n', Fs, f(i));\nend\n",
+    "solutionExplanation": "Sampling at 300 Hz exceeds the 80 Hz Nyquist rate, so the FFT peak sits at the true 40 Hz. Sampling at 50 Hz is below the Nyquist rate, so the 40 Hz oscillation is aliased and appears at 10 Hz. The overlay plot shows the 50 Hz samples tracing a much slower wave than the real signal.",
+    "concept": "Aliasing and the Nyquist rate",
+    "tags": [
+      "aliasing",
+      "sampling",
+      "fft"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-I02",
+    "unit": 7,
+    "topic": "fourier-analysis",
+    "difficulty": "intermediate",
+    "title": "Finding the Frequencies in a Two-Tone Signal",
+    "context": "Following the lecture’s example, you will build a signal that oscillates at 50 Hz and 120 Hz, compute its Fourier transform, and read the frequencies and amplitudes off the spectrum.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create the signal with Fs = 1000 Hz and L = 1500 samples: S = sin(2*pi*50*t) + sin(2*pi*120*t)."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute Y = fft(S), keep the first half, take its magnitude, and build the matching frequency vector f."
+      },
+      {
+        "label": "c",
+        "prompt": "Plot the magnitude against frequency, limiting the x-axis to 0–200 Hz, with labels."
+      },
+      {
+        "label": "d",
+        "prompt": "Use find to locate every bin whose magnitude exceeds 100, and print the frequency and magnitude of each."
+      },
+      {
+        "label": "e",
+        "prompt": "Divide the magnitudes by L/2 so that a unit-amplitude sine reads 1, and print the normalized amplitude at each peak."
+      }
+    ],
+    "starterCode": "% Problem: Finding the Frequencies in a Two-Tone Signal\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Signal\n\n\n% b) Transform, first half, magnitude, f\n\n\n% c) Plot the spectrum\n\n\n% d) Locate the peaks with find\n\n\n% e) Normalize by L/2\n",
+    "hints": [
+      "Frequency vector: f = Fs*samples/L, then keep f(1:L/2) so it matches Y.",
+      "idx = find(Y_abs > 100) returns the bin numbers; f(idx) gives their frequencies.",
+      "Loop over idx and use fprintf with %.1f for the frequency and magnitude.",
+      "A sine of amplitude 1 produces a magnitude of L/2 at its frequency bin."
+    ],
+    "solutionCode": "% a) Two-tone test signal\nFs = 1000;  T = 1/Fs;  L = 1500;\nsamples = 0:L-1;\nt = samples*T;\nS = sin(2*pi*50*t) + sin(2*pi*120*t);\n\n% b) Fourier transform, magnitude, and frequency axis\nY = fft(S);\nY = Y(1:L/2);              % keep the first half (symmetry)\nY_abs = abs(Y);\nf = Fs*samples/L;\nf = f(1:L/2);\n\n% c) Plot the spectrum\nfigure\nplot(f, Y_abs)\nxlabel('Frequency (Hz)'); ylabel('Amplitude')\ntitle('Amplitude Spectrum'); xlim([0 200])\n\n% d) Report every bin above the threshold\nidx = find(Y_abs > 100);\nfor m = 1:length(idx)\n    fprintf('Peak at %.1f Hz, |Y| = %.1f\\n', f(idx(m)), Y_abs(idx(m)));\nend\n\n% e) Normalize so a unit-amplitude sine reads 1\nY_norm = Y_abs/(L/2);\nfor m = 1:length(idx)\n    fprintf('%.1f Hz -> normalized amplitude %.2f\\n', f(idx(m)), Y_norm(idx(m)));\nend\n",
+    "solutionExplanation": "The magnitude spectrum shows two peaks, at 50 Hz and 120 Hz, which match the two sinusoids that were added. Each peak has magnitude L/2 = 750, so dividing by L/2 returns the amplitude of 1 used when building the signal.",
+    "concept": "Reading a frequency spectrum",
+    "tags": [
+      "fft",
+      "spectrum",
+      "find"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-A01",
+    "unit": 7,
+    "topic": "fourier-analysis",
+    "difficulty": "advanced",
+    "title": "Removing 60 Hz Powerline Interference",
+    "context": "ECG signals are often contaminated by powerline interference. In the USA the mains oscillates at 60 Hz. Here a slow rhythm made of sinusoids stands in for a physiological signal and a 60 Hz sinusoid represents the interference. You will find the interference in the spectrum, remove it with a low-pass filter in the frequency domain as in the lecture, and measure how much closer the filtered signal is to the clean one.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Build the signal with Fs = 500 Hz and L = 5000: clean = sin(2π·1.2t) + 0.5·sin(2π·2.4t) + 0.25·sin(2π·3.6t), and noisy = clean + 0.4·sin(2π·60t). Plot the first 3 seconds of noisy."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute the spectrum of noisy (first half, magnitude, frequency vector). Find and print the frequency of the strongest component above 10 Hz, and plot the spectrum from 0 to 100 Hz."
+      },
+      {
+        "label": "c",
+        "prompt": "Use a for loop with an if statement to zero every frequency above 59 Hz in the transform."
+      },
+      {
+        "label": "d",
+        "prompt": "Use ifft(Y, L) to return to the time domain. Because only half of the spectrum was kept, take the real part and multiply by 2."
+      },
+      {
+        "label": "e",
+        "prompt": "Compute the RMS error between noisy and clean, and between the filtered result and clean. Print both and plot noisy and filtered in two subplots."
+      }
+    ],
+    "starterCode": "% Problem: Removing 60 Hz Powerline Interference\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Build clean and noisy signals\n\n\n% b) Spectrum and the interference peak\n\n\n% c) Low-pass filter: zero f > 59 Hz\n\n\n% d) Inverse transform (real part, times 2)\n\n\n% e) RMS error and comparison plot\n",
+    "hints": [
+      "Because Y was cut to L/2 values, f must be cut the same way before plotting or comparing.",
+      "To find the strongest component above 10 Hz, search within the part of Y_abs where f > 10 and map the index back to f.",
+      "The loop: for ii = 1:length(f), if f(ii) > 59, Y(ii) = 0; end, end.",
+      "RMS error = sqrt(mean((a - b).^2))."
+    ],
+    "solutionCode": "% a) Build the stand-in rhythm and the 60 Hz interference\nFs = 500;  T = 1/Fs;  L = 5000;\nsamples = 0:L-1;\nt = samples*T;\nclean = sin(2*pi*1.2*t) + 0.5*sin(2*pi*2.4*t) + 0.25*sin(2*pi*3.6*t);\nnoisy = clean + 0.4*sin(2*pi*60*t);\nfigure\nplot(t, noisy); xlim([0 3])\nxlabel('Time (s)'); ylabel('Amplitude'); title('Signal with 60 Hz Interference')\n\n% b) Spectrum and the interference peak\nY = fft(noisy);\nY = Y(1:L/2);\nf = Fs*samples/L;\nf = f(1:L/2);\nY_abs = abs(Y);\n[~, i60] = max(Y_abs(f > 10));          % strongest component above 10 Hz\nf_high = f(f > 10);\nfprintf('Strongest component above 10 Hz: %.1f Hz\\n', f_high(i60));\nfigure\nplot(f, Y_abs); xlim([0 100])\nxlabel('Frequency (Hz)'); ylabel('Amplitude'); title('Spectrum')\n\n% c) Low-pass: zero everything above 59 Hz\nfor ii = 1:length(f)\n    if f(ii) > 59\n        Y(ii) = 0;\n    end\nend\n\n% d) Inverse transform. Only half the spectrum was kept, so the real\n%    part of ifft(Y,L) has half the true amplitude; multiply by 2.\nfiltered = 2*real(ifft(Y, L));\n\n% e) Compare against the known clean signal\nrms_before = sqrt(mean((noisy - clean).^2));\nrms_after  = sqrt(mean((filtered - clean).^2));\nfprintf('RMS error before: %.4f\\n', rms_before);\nfprintf('RMS error after:  %.4f\\n', rms_after);\nfigure\nsubplot(2,1,1); plot(t, noisy);    xlim([0 3]); title('Noisy')\nsubplot(2,1,2); plot(t, filtered); xlim([0 3]); title('Filtered')\nxlabel('Time (s)')\n",
+    "solutionExplanation": "The interference shows up as a single peak at 60 Hz, far from the sub-4 Hz rhythm. Zeroing everything above 59 Hz removes it. Because Y(1:L/2) discards the mirror half, the real part of ifft(Y, L) has half the true amplitude, so multiplying by 2 restores it. The RMS error drops from about 0.28 (the amplitude of the interference divided by √2) to essentially zero.",
+    "concept": "Low-pass filtering to remove powerline noise",
+    "tags": [
+      "fft",
+      "ifft",
+      "low pass",
+      "ECG",
+      "filtering"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-A02",
+    "unit": 7,
+    "topic": "fourier-analysis",
+    "difficulty": "advanced",
+    "title": "Removing Baseline Drift from a Recording",
+    "context": "A slow baseline drift is a common artifact in physiological recordings: a gradual wandering of the signal that has nothing to do with the quantity of interest. Here a 100 Hz recording contains a 1.5 Hz component and a weaker 12 Hz component, contaminated by a 0.1 Hz drift. You will identify the drift in the frequency domain and remove it with a high-pass filter.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Build the recording with Fs = 100 Hz and L = 3000: wanted = sin(2π·1.5t) + 0.3·sin(2π·12t), drift = 3·sin(2π·0.1t), and y = wanted + drift. Plot the first 30 seconds."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute the transform of y, build the full frequency vector, and plot the magnitude of the first half from 0 to 20 Hz. Print the frequencies of all bins larger than 5% of the largest one."
+      },
+      {
+        "label": "c",
+        "prompt": "Apply an ideal high-pass filter with cutoff 0.5 Hz using a for loop over the FULL spectrum. Remember that the mirror half sits at frequencies above Fs − 0.5 Hz, so zero both ends."
+      },
+      {
+        "label": "d",
+        "prompt": "Return to the time domain with real(ifft(...)). Explain in a comment why no factor of 2 is needed here."
+      },
+      {
+        "label": "e",
+        "prompt": "Compute the RMS error against wanted before and after filtering, print both, and plot the original and filtered signals in two subplots."
+      }
+    ],
+    "starterCode": "% Problem: Removing Baseline Drift from a Recording\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Build wanted, drift, y and plot 30 s\n\n\n% b) Spectrum, plot 0-20 Hz, list large bins\n\n\n% c) High-pass at 0.5 Hz on the full spectrum\n\n\n% d) Inverse transform\n\n\n% e) RMS error and comparison plot\n",
+    "hints": [
+      "The drift has a much larger amplitude than the other components, so use a relative threshold such as 0.05*max(Y_abs).",
+      "With the full-length frequency vector f, the mirror image of a low frequency fc sits near Fs − fc.",
+      "The condition is: if f(ii) < fc || f(ii) > Fs - fc.",
+      "When both halves of the spectrum are kept, ifft returns the true amplitude, so no doubling is needed."
+    ],
+    "solutionCode": "% a) Build the recording: two physiological-style components plus slow drift\nFs = 100;  T = 1/Fs;  L = 3000;\nsamples = 0:L-1;\nt = samples*T;\nwanted = sin(2*pi*1.5*t) + 0.3*sin(2*pi*12*t);\ndrift  = 3*sin(2*pi*0.1*t);\ny = wanted + drift;\nfigure\nplot(t, y); xlim([0 30])\nxlabel('Time (s)'); ylabel('Amplitude'); title('Recording with Baseline Drift')\n\n% b) Spectrum (first half) and the strongest bins\nY = fft(y);\nf = Fs*samples/L;\nY_abs = abs(Y(1:L/2));\nf_half = f(1:L/2);\nfigure\nplot(f_half, Y_abs); xlim([0 20])\nxlabel('Frequency (Hz)'); ylabel('Amplitude'); title('Spectrum')\nidx = find(Y_abs > 0.05*max(Y_abs));\nfprintf('Components found (Hz): %s\\n', mat2str(f_half(idx)));\n\n% c) High-pass at 0.5 Hz on the FULL spectrum (keeps the mirror half too)\nfc = 0.5;\nY_hp = Y;\nfor ii = 1:L\n    if f(ii) < fc || f(ii) > Fs - fc\n        Y_hp(ii) = 0;\n    end\nend\n\n% d) Back to the time domain; the full spectrum keeps the true amplitude\ny_hp = real(ifft(Y_hp));\n\n% e) Compare with the drift-free signal\nrms_before = sqrt(mean((y - wanted).^2));\nrms_after  = sqrt(mean((y_hp - wanted).^2));\nfprintf('RMS error before: %.4f\\n', rms_before);\nfprintf('RMS error after:  %.2e\\n', rms_after);\nfigure\nsubplot(2,1,1); plot(t, y);    xlim([0 30]); title('With drift')\nsubplot(2,1,2); plot(t, y_hp); xlim([0 30]); title('High-pass filtered')\nxlabel('Time (s)')\n",
+    "solutionExplanation": "The spectrum shows three components at 0.1, 1.5, and 12 Hz, with the drift dominating. Zeroing every bin below 0.5 Hz (and its mirror image above Fs − 0.5 Hz) removes the drift and nothing else, because all the wanted frequencies are well above the cutoff. Since both halves of the spectrum were handled, real(ifft(Y_hp)) returns the wanted signal at its true amplitude, and the RMS error falls from about 2.12 (the drift amplitude of 3 divided by √2) to round-off level.",
+    "concept": "High-pass filtering in the frequency domain",
+    "tags": [
+      "fft",
+      "ifft",
+      "high pass",
+      "filtering",
+      "spectrum"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-X01",
+    "unit": 7,
+    "topic": "fourier-analysis",
+    "difficulty": "expert",
+    "title": "Properties of the Discrete Fourier Transform",
+    "context": "The transform pair has several properties that make it trustworthy as an analysis tool. In this problem you will check them numerically on a synthetic recording: what individual transform bins represent, the round trip through ifft, linearity, and conservation of energy.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create a test signal: Fs = 200 Hz, L = 400, x = 2·sin(2π·5t) + cos(2π·20t) + 0.3·randn(1, L). Use rng(5) first."
+      },
+      {
+        "label": "b",
+        "prompt": "Compute X = fft(x). In the definition X_k = Σ x_n·e^(−j2πnk/N), every exponential equals 1 when k = 0, so confirm that the first element of X equals sum(x). Then find the bin number k that holds 5 Hz, and print its frequency and the amplitude 2·|X|/L at that bin."
+      },
+      {
+        "label": "c",
+        "prompt": "Show that ifft(fft(x)) recovers x. Print the largest difference and check that the imaginary part is negligible."
+      },
+      {
+        "label": "d",
+        "prompt": "Show linearity: for z = cos(2π·50t), a = 2, and b = −3, compare fft(a*x + b*z) with a*fft(x) + b*fft(z)."
+      },
+      {
+        "label": "e",
+        "prompt": "Show conservation of energy: compare sum(x.^2) with sum(abs(X).^2)/L and print the relative difference."
+      }
+    ],
+    "starterCode": "% Problem: Properties of the Discrete Fourier Transform\n% Name:\n% Date:\n\nclear; clc; close all;\nrng(5)\n\n% a) Test signal\n\n\n% b) The k = 0 bin and the 5 Hz bin\n\n\n% c) Round trip with ifft\n\n\n% d) Linearity\n\n\n% e) Energy conservation\n",
+    "hints": [
+      "Bin k of the transform is element k+1 of the MATLAB vector, because MATLAB indexing starts at 1.",
+      "Bin k represents the frequency Fs*k/L, so the bin that holds a frequency f0 is k = f0*L/Fs.",
+      "Never test floating-point results with ==; look at the largest absolute difference instead.",
+      "Energy in the time domain is sum(x.^2); in the frequency domain it is sum(abs(X).^2) divided by the number of samples."
+    ],
+    "solutionCode": "% a) Test signal\nrng(5)\nFs = 200;  L = 400;\nt = (0:L-1)/Fs;\nx = 2*sin(2*pi*5*t) + cos(2*pi*20*t) + 0.3*randn(1, L);\n\n% b) The k = 0 bin is the sum of the samples; bin k represents Fs*k/L\nX = fft(x);\nfprintf('X(1) = %.4f, sum(x) = %.4f\\n', real(X(1)), sum(x));\nk = 5*L/Fs;                                   % bin that holds 5 Hz\nfprintf('Bin %d is %.1f Hz; amplitude 2|X|/L = %.2f\\n', k, Fs*k/L, 2*abs(X(k+1))/L);\n\n% c) Round trip: ifft(fft(x)) returns x up to round-off\nx_back = ifft(X);\nfprintf('Round-trip max error: %.2e, imaginary part negligible: %d\\n', ...\n    max(abs(x_back - x)), max(abs(imag(x_back))) < 1e-12);\n\n% d) Linearity: fft(a*x + b*z) = a*fft(x) + b*fft(z)\nz = cos(2*pi*50*t);\na = 2; b = -3;\nlin_err = max(abs(fft(a*x + b*z) - (a*fft(x) + b*fft(z))));\nfprintf('Linearity error: %.2e\\n', lin_err);\n\n% e) Parseval: energy in time equals energy in frequency / L\nE_time = sum(x.^2);\nE_freq = sum(abs(X).^2)/L;\nfprintf('Energy time %.4f, frequency %.4f, relative difference %.2e\\n', ...\n    E_time, E_freq, abs(E_time - E_freq)/E_time);\n",
+    "solutionExplanation": "The first element of X equals the sum of the samples because every exponential is 1 when k = 0. Bin 10 corresponds to 10·200/400 = 5 Hz, and its amplitude is close to the 2 used to build the signal; the added noise accounts for the small difference. The round trip returns x with an error near 1e-15 and a negligible imaginary part. The transform is linear, and the energy computed in the two domains agrees to about 1e-16 relative error, so differences of this size are floating-point round-off rather than real discrepancies.",
+    "concept": "Properties of the Fourier transform",
+    "tags": [
+      "fft",
+      "ifft",
+      "DFT",
+      "linearity",
+      "energy"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-X02",
+    "unit": 7,
+    "topic": "signal-fundamentals",
+    "difficulty": "expert",
+    "title": "Choosing a Sampling Rate",
+    "context": "A recording contains oscillations at 8 Hz, 45 Hz, and 130 Hz. You are choosing between sampling rates of 200 Hz, 300 Hz, and 500 Hz. By simulating each choice and inspecting the spectrum you will see which choices report the true frequencies.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the component frequencies comps = [8 45 130] and the candidate rates Fs_list = [200 300 500]."
+      },
+      {
+        "label": "b",
+        "prompt": "For each rate, simulate 2 seconds of the three-component signal (unit amplitudes)."
+      },
+      {
+        "label": "c",
+        "prompt": "For each rate, compute the magnitude spectrum of the first half and find the bins whose magnitude exceeds L/4."
+      },
+      {
+        "label": "d",
+        "prompt": "Print the apparent peak frequencies for each rate along with its Nyquist limit Fs/2."
+      },
+      {
+        "label": "e",
+        "prompt": "Use a logical comparison to display which of the candidate rates satisfy Fs ≥ 2·max(comps)."
+      }
+    ],
+    "starterCode": "% Problem: Choosing a Sampling Rate\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Components and candidate rates\n\n\n% b) Simulate each rate for 2 s\n\n\n% c) Spectrum and peaks\n\n\n% d) Report\n\n\n% e) Which rates satisfy Nyquist?\n",
+    "hints": [
+      "Use a loop over q = 1:length(Fs_list); inside, L = 2*Fs gives two seconds.",
+      "Accumulate the signal with y = y + sin(2*pi*comps(c)*t) inside an inner loop.",
+      "f = Fs*(0:L-1)/L, then keep the first L/2 of both f and the magnitude.",
+      "mat2str(pk) is a convenient way to print a vector inside fprintf."
+    ],
+    "solutionCode": "% a) Signal components and candidate sampling rates\ncomps = [8 45 130];                 % Hz\nFs_list = [200 300 500];\n\n% b) Simulate 2 seconds at each rate\nfor q = 1:length(Fs_list)\n    Fs = Fs_list(q);\n    L = 2*Fs;                       % 2 seconds of data\n    t = (0:L-1)/Fs;\n    y = zeros(1, L);\n    for c = 1:length(comps)\n        y = y + sin(2*pi*comps(c)*t);\n    end\n\n    % c) Spectrum and peaks (a unit sine reads L/2; threshold at L/4)\n    Y = abs(fft(y));\n    f = Fs*(0:L-1)/L;\n    Y = Y(1:L/2);\n    f = f(1:L/2);\n    pk = f(Y > L/4);\n\n    % d) Report\n    fprintf('Fs = %d Hz (Nyquist limit %d Hz): peaks at %s Hz\\n', Fs, Fs/2, mat2str(pk));\nend\n\n% e) Which rates obey Fs >= 2*max(comps)?\nok = Fs_list >= 2*max(comps);\ndisp(Fs_list(ok))",
+    "solutionExplanation": "At 200 Hz the limit is 100 Hz, so the 130 Hz component is aliased and appears at 200 − 130 = 70 Hz; the 8 and 45 Hz components are reported correctly. At 300 Hz and 500 Hz the limit exceeds 130 Hz, so all three true frequencies appear. Only 300 and 500 satisfy Fs ≥ 2·130 = 260.",
+    "concept": "Choosing a sampling rate and recognizing aliasing",
+    "tags": [
+      "aliasing",
+      "nyquist",
+      "fft",
+      "design"
+    ],
+    "references": [
+      "Unit 7 – Lecture 7"
+    ]
+  }
+]

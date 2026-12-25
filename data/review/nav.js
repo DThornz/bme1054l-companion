@@ -49,6 +49,10 @@ export const REVIEW_CHAPTERS = [
   { unit: 6, id: 'selection-statements', topic: 'selection-statements', title: 'Logical Conditions & if Statements', keywords: ['relational operators', 'logical operators', 'if', 'elseif', 'else', 'and', 'or', 'not', '==', '~=', 'array comparison', 'condition', 'any', 'all'] },
   { unit: 6, id: 'loops', topic: 'loops', title: 'for and while Loops', keywords: ['for', 'while', 'loop index', 'accumulate', 'preallocate', 'break', 'continue', 'infinite loop', 'factorial', 'repetition'] },
   { unit: 6, id: 'loop-patterns', topic: 'loop-patterns', title: 'Loops with Conditions: Counting & Filtering', keywords: ['counter', 'count', 'classify', 'filter', 'rem', 'if inside loop', 'screening', 'invalid data', 'bacteria', 'accumulation'] },
+
+  // ─ Unit 7 ─
+  { unit: 7, id: 'signal-fundamentals', topic: 'signal-fundamentals', title: 'Biosignals, Sampling & Aliasing', keywords: ['biosignal', 'ecg', 'emg', 'fmri', 'amplitude', 'period', 'frequency', 'hertz', 'continuous', 'discrete', 'sampling rate', 'sampling period', 'shannon-nyquist', 'nyquist', 'aliasing', 'time domain', 'time vector'] },
+  { unit: 7, id: 'fourier-analysis', topic: 'fourier-analysis', title: 'Frequency Domain & the Fourier Transform', keywords: ['fourier transform', 'inverse fourier transform', 'dft', 'fft', 'fft', 'ifft', 'frequency domain', 'spectrum', 'magnitude', 'abs', 'symmetry', 'frequency vector', 'filter', 'low pass', 'high pass', 'bandpass', 'bandstop', 'powerline interference', 'noise'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

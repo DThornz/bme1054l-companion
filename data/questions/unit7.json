@@ -1,0 +1,1410 @@
+{
+  "signal-fundamentals": {
+    "beginner": [
+      {
+        "id": "U7-SF-B01",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which description best fits a biosignal?",
+        "options": [
+          "Any biological quantity that varies with time or space and carries information about a biological system",
+          "A signal that can only be recorded from the heart",
+          "Any signal measured in Hertz",
+          "A MATLAB variable that holds a vector of numbers"
+        ],
+        "correctAnswer": 0,
+        "explanation": "A biosignal is a biological quantity or magnitude that varies with time or space and provides information about a biological system.",
+        "optionExplanations": [
+          "Correct — this is the lecture’s definition: a measurable biological quantity that changes and tells you something about the system.",
+          "Incorrect — the heart (ECG) is one source, but brain activity and muscle are also named as biosignal sources.",
+          "Incorrect — Hertz is a unit of frequency; many non-biological signals are also described in Hertz.",
+          "Incorrect — a vector can store a recorded biosignal, but that describes the data container, not what a biosignal is."
+        ],
+        "concept": "Definition of a biosignal",
+        "tags": [
+          "biosignal",
+          "definition"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-B02",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "A signal whose period is 0.5 s has a frequency of 0.5 Hz.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. Frequency is the reciprocal of period, f = 1/T, so a 0.5 s period gives f = 1/0.5 = 2 Hz.",
+        "optionExplanations": [
+          "Incorrect — the statement is false; f = 1/T, so a period of 0.5 s is 2 Hz, not 0.5 Hz.",
+          "Correct — f = 1/T, so a period of 0.5 s is 2 Hz, not 0.5 Hz."
+        ],
+        "commonMistakes": [
+          "Reusing the period value as the frequency instead of taking its reciprocal."
+        ],
+        "concept": "Period and frequency",
+        "tags": [
+          "period",
+          "frequency"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-B03",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each part of the body to the biosignal measurement the lecture lists for it.",
+        "options": [
+          "Heart",
+          "Brain activity",
+          "Muscle"
+        ],
+        "matchOptions": [
+          "EMG (electromyogram)",
+          "ECG (electrocardiogram)",
+          "fMRI (functional magnetic resonance imaging)"
+        ],
+        "correctAnswer": [
+          1,
+          2,
+          0
+        ],
+        "explanation": "The lecture pairs the heart with the ECG, brain activity with fMRI, and muscle with the EMG.",
+        "concept": "Examples of biosignals",
+        "tags": [
+          "ECG",
+          "EMG",
+          "fMRI"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-B04",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A biosignal repeats every 0.2 s. What is its frequency in Hz?",
+        "correctAnswer": {
+          "value": 5,
+          "tolerance": 0
+        },
+        "explanation": "f = 1/T = 1/0.2 = 5 Hz.",
+        "concept": "f = 1/T",
+        "tags": [
+          "frequency",
+          "period"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-B05",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "According to the Shannon-Nyquist theorem, the sampling frequency must satisfy which condition?",
+        "options": [
+          "It must equal the highest frequency in the signal",
+          "It must be at least twice the highest frequency in the signal",
+          "It must be at most half the highest frequency in the signal",
+          "It must be an integer number of Hertz"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Shannon-Nyquist requires f_sampling ≥ 2·f_max.",
+        "optionExplanations": [
+          "Incorrect — equal is not enough; the requirement is a factor of two above the highest frequency.",
+          "Correct — the theorem states f_sampling ≥ 2·f_max.",
+          "Incorrect — sampling slower than the signal’s frequency content is exactly what causes aliasing.",
+          "Incorrect — nothing in the theorem requires an integer sampling rate."
+        ],
+        "concept": "Shannon-Nyquist theorem",
+        "tags": [
+          "nyquist",
+          "sampling rate"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-B06",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Temperature recorded once every hour is an example of a discrete signal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. A discrete signal is defined only at sample instants; hourly temperature readings give a few values rather than a value at every instant.",
+        "optionExplanations": [
+          "Correct — hourly readings exist only at the sampled times.",
+          "Incorrect — the statement is true; hourly readings exist only at the sampled times."
+        ],
+        "concept": "Continuous vs. discrete signals",
+        "tags": [
+          "discrete",
+          "continuous"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U7-SF-I01",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A signal is sampled at Fs = 400 Hz. What is the sampling period T in seconds?",
+        "correctAnswer": {
+          "value": 0.0025,
+          "tolerance": 0.000001
+        },
+        "explanation": "T = 1/Fs = 1/400 = 0.0025 s.",
+        "concept": "Sampling period",
+        "tags": [
+          "sampling period",
+          "Fs"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I02",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A recording has L = 1800 samples taken at Fs = 300 Hz. How many seconds long is the recording?",
+        "correctAnswer": {
+          "value": 6,
+          "tolerance": 0.001
+        },
+        "explanation": "Duration = L·T = L/Fs = 1800/300 = 6 s.",
+        "concept": "Recording duration from L and Fs",
+        "tags": [
+          "duration",
+          "samples"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I03",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "A signal contains components at 50 Hz and 120 Hz. Which is the lowest of these sampling rates that satisfies the Shannon-Nyquist theorem?",
+        "options": [
+          "100 Hz",
+          "120 Hz",
+          "240 Hz",
+          "400 Hz"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The highest frequency is 120 Hz, so f_sampling ≥ 2 × 120 = 240 Hz. Of the listed rates, 240 Hz is the lowest that works.",
+        "optionExplanations": [
+          "Incorrect — this is only twice the 50 Hz component; the 120 Hz component needs at least 240 Hz.",
+          "Incorrect — this equals the highest frequency, but the theorem needs at least twice that.",
+          "Correct — twice the highest frequency (2 × 120 Hz) is the smallest rate that meets f_sampling ≥ 2·f_max.",
+          "Incorrect — this satisfies the theorem but is not the lowest rate listed that does."
+        ],
+        "concept": "Choosing a sampling rate",
+        "tags": [
+          "nyquist",
+          "sampling rate"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I04",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "Fs = 1000;\nL = 1500;\nt = (0:L-1)/Fs;\ndisp(t(end))",
+        "language": "matlab",
+        "options": [
+          "1.5000",
+          "1.4990",
+          "1500",
+          "1.4000"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The time vector (0:L-1)/Fs runs from 0 to 1499/1000 = 1.499 s, so disp shows 1.4990.",
+        "optionExplanations": [
+          "Incorrect — the last sample time is (L−1)/Fs, not L/Fs.",
+          "Correct — the last of 1500 samples is index L−1 = 1499, and 1499/1000 = 1.499 s.",
+          "Incorrect — that is the number of samples, not the time of the last one.",
+          "Incorrect — this does not follow from 1499/1000."
+        ],
+        "concept": "Building a time vector",
+        "tags": [
+          "time vector",
+          "samples"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I05",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What is aliasing?",
+        "options": [
+          "Adding random noise to a signal during recording",
+          "Sampling a signal below the Nyquist frequency so its components are missed or misrepresented",
+          "Converting a signal from the time domain to the frequency domain",
+          "Sampling a signal at more than twice its highest frequency"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Aliasing is sampling at less than the Nyquist rate; the sampled data then misrepresents the original signal.",
+        "optionExplanations": [
+          "Incorrect — noise is a separate problem; aliasing comes from the sampling rate.",
+          "Correct — sampling too slowly lets fast components masquerade as slower ones and can miss events such as heartbeats.",
+          "Incorrect — that is the Fourier transform.",
+          "Incorrect — that is correct sampling and prevents aliasing."
+        ],
+        "concept": "Aliasing",
+        "tags": [
+          "aliasing",
+          "nyquist"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I06",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "Select all statements that are true about sampling.",
+        "options": [
+          "Sampling turns a continuous signal into a discrete one.",
+          "The sampling rate must be at least twice the highest frequency in the signal.",
+          "Sampling at a higher rate always makes the signal lose information.",
+          "In an ECG, improper sampling can lead to missed heartbeats in the recorded data."
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "Sampling makes a continuous signal discrete, and the sampling rate must obey f_sampling ≥ 2·f_max. Improper sampling can miss ECG features such as heartbeats. A higher rate does not lose information; it helps meet the Nyquist requirement.",
+        "concept": "Sampling rate basics",
+        "tags": [
+          "sampling",
+          "ECG",
+          "nyquist"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I07",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "The variable Fs holds the sampling frequency. Write the statement that stores the sampling period in a variable named T.",
+        "acceptableAnswers": [
+          "T = 1/Fs",
+          "T=1/Fs",
+          "T = 1/Fs;",
+          "T=1/Fs;",
+          "T = Fs^-1",
+          "T = Fs^(-1)",
+          "T = 1./Fs",
+          "T = 1./Fs;",
+          "T = Fs^-1;",
+          "T = Fs^(-1);"
+        ],
+        "correctAnswer": "T = 1/Fs",
+        "explanation": "The sampling period is the reciprocal of the sampling frequency: T = 1/Fs.",
+        "concept": "Sampling period",
+        "tags": [
+          "Fs",
+          "T"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-I08",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Fs = 500 and L = 1000 are defined. Which statement builds a time vector in seconds with one value per sample?",
+        "options": [
+          "t = (0:L-1)*Fs;",
+          "t = 0:Fs:L;",
+          "t = (0:L-1)/Fs;",
+          "t = 1:L;"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Sample indices divided by the sampling rate (equivalently multiplied by T = 1/Fs) convert samples to seconds.",
+        "optionExplanations": [
+          "Incorrect — multiplying by Fs gives the wrong units; the time step is 1/Fs.",
+          "Incorrect — this steps by 500 and ends at 1000, giving only three values.",
+          "Correct — sample numbers 0 to L−1 divided by Fs give times from 0 to 1.998 s.",
+          "Incorrect — this is just the sample index, not time in seconds."
+        ],
+        "concept": "Samples to time",
+        "tags": [
+          "time vector",
+          "Fs"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U7-SF-A01",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "A 40 Hz sine is sampled at only 50 Hz. What does the code display for the strongest frequency in the first half of the spectrum?",
+        "code": "Fs = 50; L = 500;\nt = (0:L-1)/Fs;\ny = sin(2*pi*40*t);\nY = abs(fft(y));\nf = Fs*(0:L-1)/L;\nY = Y(1:L/2);\nf = f(1:L/2);\n[peak, i] = max(Y);\ndisp(f(i))",
+        "language": "matlab",
+        "options": [
+          "40",
+          "25",
+          "50",
+          "10"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Because 50 Hz is below the 80 Hz Nyquist rate, the 40 Hz component aliases and appears at 10 Hz. The code displays 10.",
+        "optionExplanations": [
+          "Incorrect — the sampling rate is below 2 × 40 = 80 Hz, so the 40 Hz component cannot be reported correctly.",
+          "Incorrect — this is the Nyquist frequency (Fs/2), not where the aliased component lands.",
+          "Incorrect — this is the sampling rate; the spectrum used here only extends to 25 Hz.",
+          "Correct — sampling a 40 Hz sine at 50 Hz makes it appear at |40 − 50| = 10 Hz, which the first-half spectrum reports."
+        ],
+        "concept": "Aliasing in the spectrum",
+        "tags": [
+          "aliasing",
+          "fft"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-A02",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The code below should plot a 5 Hz sine sampled at 200 Hz for 1 second, but the plot shows no recognizable sine and the time axis runs to almost 40000. What is the bug?",
+        "code": "Fs = 200; T = 1/Fs; L = 200;\nsamples = 0:L-1;\nt = samples*Fs;\ny = sin(2*pi*5*t);\nplot(t, y)",
+        "language": "matlab",
+        "options": [
+          "The time vector is built with samples*Fs; it should be samples*T (or samples/Fs)",
+          "sin needs degrees instead of radians",
+          "L should be set to Fs/2",
+          "The frequency must be written as 5*pi"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The time axis must be in seconds: t = samples*T or samples/Fs. Using samples*Fs makes every time value a whole number of “seconds” (0, 200, 400, …), so each sample lands on a whole number of cycles and y is essentially 0 everywhere.",
+        "optionExplanations": [
+          "Correct — multiplying by Fs stretches the axis to 40000 “seconds”; the time step must be T = 1/Fs.",
+          "Incorrect — MATLAB’s sin takes radians, which is what 2*pi*f*t supplies.",
+          "Incorrect — L = 200 samples at 200 Hz is exactly 1 second.",
+          "Incorrect — the argument 2*pi*f*t already encodes frequency in Hertz."
+        ],
+        "concept": "Debugging a time vector",
+        "tags": [
+          "debug",
+          "time vector"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-A03",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "An ECG recording is sampled at 100 Hz, and the room’s 60 Hz powerline interference is present in the analog signal. Where will the interference appear in the sampled data?",
+        "options": [
+          "At 60 Hz, unchanged",
+          "It disappears completely",
+          "At 160 Hz",
+          "At 40 Hz"
+        ],
+        "correctAnswer": 3,
+        "explanation": "With Fs = 100 Hz the highest representable frequency is 50 Hz, so 60 Hz folds back to 100 − 60 = 40 Hz.",
+        "optionExplanations": [
+          "Incorrect — 60 Hz exceeds the 50 Hz Nyquist limit of a 100 Hz recording, so it cannot appear at 60 Hz.",
+          "Incorrect — aliasing does not remove the component; it relocates it.",
+          "Incorrect — sampled data cannot show frequencies above half the sampling rate (50 Hz).",
+          "Correct — the 60 Hz tone aliases to |60 − 100| = 40 Hz, below the 50 Hz Nyquist limit."
+        ],
+        "hint": "Sampled data can only show frequencies up to Fs/2.",
+        "concept": "Where an aliased component lands",
+        "tags": [
+          "aliasing",
+          "powerline",
+          "ECG"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-A04",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A student records a 50 Hz oscillation at 80 Hz and says, “80 is bigger than 50, so I meet the Shannon-Nyquist theorem.” What is the best response?",
+        "options": [
+          "Correct; any sampling rate above the signal frequency is fine",
+          "Incorrect; the rate must be at least 2 × 50 = 100 Hz, so 80 Hz risks aliasing",
+          "Incorrect; the rate must equal the signal frequency exactly",
+          "Correct; Nyquist only applies to ECG signals"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Meeting the theorem requires f_sampling ≥ 2·f_max. For f_max = 50 Hz that is 100 Hz, so 80 Hz is under-sampled.",
+        "optionExplanations": [
+          "Incorrect — being above the signal frequency is not sufficient.",
+          "Correct — the theorem requires f_sampling ≥ 2·f_max = 100 Hz, and 80 Hz falls short.",
+          "Incorrect — sampling at exactly the signal frequency would be even worse.",
+          "Incorrect — the theorem applies to any sampled signal."
+        ],
+        "concept": "Applying the Nyquist criterion",
+        "tags": [
+          "nyquist",
+          "evaluate"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-A05",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put these steps in order to simulate a sampled signal in MATLAB, following the lecture’s example.",
+        "options": [
+          "Choose the sampling frequency Fs and compute T = 1/Fs",
+          "Choose the number of samples L and create samples = 0:L-1",
+          "Convert samples to time with t = samples*T",
+          "Compute the signal values, for example S = sin(2*pi*50*t)",
+          "Plot the signal against t"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Set Fs and T, set L and the sample indices, convert them to time, evaluate the signal at those times, and then plot it.",
+        "concept": "Workflow for simulating a signal",
+        "tags": [
+          "workflow",
+          "time vector"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-A06",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "advanced",
+        "type": "true-false",
+        "cognitiveLevel": "analyze",
+        "question": "If the sampling frequency is doubled while the number of samples L stays the same, the recording lasts twice as long.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. Duration = L/Fs, so doubling Fs with L fixed halves the duration.",
+        "optionExplanations": [
+          "Incorrect — the statement is false; duration is L/Fs, so a faster sampling rate with the same L is a shorter recording.",
+          "Correct — duration is L/Fs, so a faster sampling rate with the same L is a shorter recording."
+        ],
+        "concept": "Duration, L, and Fs",
+        "tags": [
+          "duration",
+          "Fs"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U7-SF-X01",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A 60 Hz powerline signal is sampled at Fs = 100 Hz. At what frequency (in Hz) does it appear in the sampled data?",
+        "correctAnswer": {
+          "value": 40,
+          "tolerance": 0.1
+        },
+        "explanation": "The sampled data can only show frequencies up to Fs/2 = 50 Hz, so the 60 Hz tone folds back to 100 − 60 = 40 Hz.",
+        "concept": "Aliased frequency",
+        "tags": [
+          "aliasing",
+          "powerline"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-X02",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "A signal is known to contain components up to 150 Hz. Which of these proposed sampling rates satisfy the Shannon-Nyquist theorem? Select all that apply.",
+        "options": [
+          "250 Hz",
+          "300 Hz",
+          "400 Hz",
+          "299 Hz"
+        ],
+        "correctAnswer": [
+          1,
+          2
+        ],
+        "explanation": "The theorem needs f_sampling ≥ 2 × 150 = 300 Hz. That includes 300 Hz and 400 Hz; 250 Hz and 299 Hz fall short.",
+        "concept": "Evaluating candidate sampling rates",
+        "tags": [
+          "nyquist",
+          "design"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-SF-X03",
+        "unit": 7,
+        "topic": "signal-fundamentals",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "create",
+        "question": "Which statement creates exactly 2 seconds of a 10 Hz sine, sampled at 200 Hz?",
+        "options": [
+          "y = sin(2*pi*10*(0:199)/200);",
+          "y = sin(2*pi*10*(0:399)/200);",
+          "y = sin(10*(0:399)/200);",
+          "y = sin(2*pi*10*(0:399)*200);"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Two seconds at 200 Hz need L = 400 samples. The times are (0:399)/200 and the signal is sin(2*pi*10*t).",
+        "optionExplanations": [
+          "Incorrect — this is only 200 samples, which is 1 second at 200 Hz.",
+          "Correct — 400 samples at 200 Hz span 2 seconds, and the argument uses frequency 10 Hz and time (0:399)/200.",
+          "Incorrect — the factor 2*pi is missing, so the frequency is 10/(2π) Hz, not 10 Hz.",
+          "Incorrect — multiplying by the sampling rate instead of dividing makes the time axis wrong."
+        ],
+        "concept": "Constructing a sampled signal",
+        "tags": [
+          "design",
+          "time vector"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ]
+  },
+  "fourier-analysis": {
+    "beginner": [
+      {
+        "id": "U7-FA-B01",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does the Fourier transform do to a signal?",
+        "options": [
+          "It breaks the signal into its representative sinusoidal frequencies",
+          "It removes all noise automatically",
+          "It increases the sampling rate",
+          "It converts MATLAB code into a script"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The Fourier transform expresses a signal as a combination of sinusoids and reports how much of each frequency is present.",
+        "optionExplanations": [
+          "Correct — the lecture describes the transform as the breakdown of a signal into the sinusoids it is made of.",
+          "Incorrect — the transform only reveals the frequency content; filtering is a separate step you perform.",
+          "Incorrect — the transform does not change how the signal was sampled.",
+          "Incorrect — unrelated to signal processing."
+        ],
+        "concept": "What the Fourier transform reports",
+        "tags": [
+          "fourier transform"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-B02",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which MATLAB function computes the inverse Fourier transform?",
+        "options": [
+          "ifft",
+          "fft",
+          "abs",
+          "plot"
+        ],
+        "correctAnswer": 0,
+        "explanation": "fft(x) computes the Fourier transform and ifft(x) computes the inverse Fourier transform.",
+        "optionExplanations": [
+          "Correct — ifft returns a signal in the time domain from its frequency-domain values.",
+          "Incorrect — fft computes the forward transform, time to frequency.",
+          "Incorrect — abs returns magnitudes; it does not transform anything.",
+          "Incorrect — plot draws data; it does not compute a transform."
+        ],
+        "concept": "fft and ifft",
+        "tags": [
+          "fft",
+          "ifft"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-B03",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "abs(Y) gives the magnitude of the Fourier transformed values in Y.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. The transform values are complex, and abs returns their magnitude, which is what the lecture plots as amplitude.",
+        "optionExplanations": [
+          "Correct — Y is complex-valued and abs returns the magnitude of each entry.",
+          "Incorrect — the statement is true; Y is complex-valued and abs returns the magnitude of each entry."
+        ],
+        "concept": "Magnitude of the transform",
+        "tags": [
+          "abs",
+          "magnitude"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-B04",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each filter type with what it lets through.",
+        "options": [
+          "Low pass",
+          "High pass",
+          "Bandpass",
+          "Bandstop"
+        ],
+        "matchOptions": [
+          "Only frequencies above the cutoff",
+          "Only frequencies outside the stop band (below FCL and above FCH)",
+          "Only frequencies below the cutoff",
+          "Only frequencies between FCL and FCH"
+        ],
+        "correctAnswer": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "explanation": "Low pass keeps frequencies below Fc, high pass keeps those above Fc, bandpass keeps those between FCL and FCH, and bandstop keeps those outside FCL and FCH.",
+        "concept": "Filter types",
+        "tags": [
+          "filtering",
+          "low pass",
+          "high pass"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-B05",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In a plot of the Fourier transform magnitude, the horizontal axis shows time in seconds.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. The transform plot is in the frequency domain, so the horizontal axis is frequency in Hertz.",
+        "optionExplanations": [
+          "Incorrect — the statement is false; the transform output is plotted against frequency in Hz.",
+          "Correct — the transform output is plotted against frequency in Hz."
+        ],
+        "concept": "Frequency-domain plots",
+        "tags": [
+          "frequency domain",
+          "plot"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-B06",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "A lecture example removes noise from an ECG by zeroing frequency content. Which kind of noise does the lecture use as that example?",
+        "options": [
+          "Powerline interference at 50 or 60 Hz",
+          "Drift in the sampling rate",
+          "Aliasing from a low sampling rate",
+          "Rounding error in MATLAB"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The lecture’s ECG example removes powerline interference, caused by the way electricity is delivered by outlets.",
+        "optionExplanations": [
+          "Correct — the lecture describes powerline interference, 60 Hz in the USA and 50 Hz in many other places.",
+          "Incorrect — not a noise source discussed in the lecture.",
+          "Incorrect — aliasing is a sampling problem, not the interference example.",
+          "Incorrect — not what the example addresses."
+        ],
+        "concept": "ECG powerline interference",
+        "tags": [
+          "ECG",
+          "powerline"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U7-FA-I01",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "With Fs = 1000 Hz and L = 1500, the frequency vector is f = Fs*samples/L with samples = 0:L-1. At what MATLAB index does f equal 50 Hz?",
+        "correctAnswer": {
+          "value": 76,
+          "tolerance": 0
+        },
+        "explanation": "Sample k corresponds to f = 1000·k/1500, so 50 Hz is k = 75. MATLAB indexing starts at 1, so the index is 76.",
+        "concept": "Mapping frequency to an index",
+        "tags": [
+          "frequency vector",
+          "indexing"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I02",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A signal with L = 8000 samples is recorded at Fs = 2000 Hz. What is the spacing between neighboring frequency bins, in Hz?",
+        "correctAnswer": {
+          "value": 0.25,
+          "tolerance": 0.0001
+        },
+        "explanation": "Frequency spacing is Fs/L = 2000/8000 = 0.25 Hz.",
+        "concept": "Frequency resolution",
+        "tags": [
+          "frequency vector",
+          "resolution"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I03",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "x = [1 2 3 4];\ndisp(abs(fft(x)))",
+        "language": "matlab",
+        "options": [
+          "10.0000    2.8284    2.0000    2.8284",
+          "1    2    3    4",
+          "10    10    10    10",
+          "2.5000    2.5000    2.5000    2.5000"
+        ],
+        "correctAnswer": 0,
+        "explanation": "fft([1 2 3 4]) = [10, −2+2i, −2, −2−2i]. Taking abs gives 10, 2.8284, 2, 2.8284.",
+        "optionExplanations": [
+          "Correct — the first value is the sum 1+2+3+4 = 10, and the remaining magnitudes are |−2+2i| = 2.8284, |−2| = 2, and |−2−2i| = 2.8284.",
+          "Incorrect — fft returns frequency content, not the original samples; ifft would return them.",
+          "Incorrect — only the first value is the sum of the samples.",
+          "Incorrect — this is not what fft produces; the first value is the sum, not the mean."
+        ],
+        "concept": "Magnitude of a small transform",
+        "tags": [
+          "fft",
+          "abs"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I04",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "Fs = 1000, L = 1500, and f = Fs*(0:L-1)/L. After this code runs, what is displayed?",
+        "code": "Fs = 1000; L = 1500;\nf = Fs*(0:L-1)/L;\nf = f(1:L/2);\ndisp(sum(f < 80))",
+        "language": "matlab",
+        "options": [
+          "120",
+          "80",
+          "750",
+          "1500"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The spacing is 1000/1500 = 0.6667 Hz, so bins 0 to 119 are below 80 Hz (119 × 0.6667 = 79.33 Hz) and bin 120 is exactly 80 Hz. Thus 120 elements satisfy f < 80.",
+        "optionExplanations": [
+          "Correct — the bin spacing is 0.6667 Hz, and 120 bins (0 to 79.33 Hz) fall below 80 Hz.",
+          "Incorrect — this would be the count if the spacing were 1 Hz.",
+          "Incorrect — that is the length of f after keeping the first half, not the number below 80 Hz.",
+          "Incorrect — that is the length of the full frequency vector."
+        ],
+        "concept": "Counting bins below a cutoff",
+        "tags": [
+          "frequency vector",
+          "low pass"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I05",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the line that converts sample numbers to frequencies for plotting.",
+        "code": "samples = 0:L-1;\nf = Fs*samples/____;",
+        "language": "matlab",
+        "options": [
+          "L",
+          "T",
+          "Fs",
+          "2"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The frequency vector is f = Fs*samples/L, so the blank is L.",
+        "optionExplanations": [
+          "Correct — the frequency of bin k is Fs·k/L.",
+          "Incorrect — T is the sampling period; dividing by it would not produce Hertz.",
+          "Incorrect — Fs·samples/Fs would just return the sample numbers.",
+          "Incorrect — dividing by 2 has nothing to do with the bin spacing."
+        ],
+        "concept": "Building the frequency axis",
+        "tags": [
+          "frequency vector",
+          "Fs",
+          "L"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I06",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "Why does the lecture keep only the first half of the transform, Y = Y(1:L/2)?",
+        "options": [
+          "The Fourier transform of a real signal is symmetric, so the second half repeats the first",
+          "MATLAB’s fft only computes half of the values",
+          "The second half contains the noise",
+          "It speeds up the plot only and changes no information"
+        ],
+        "correctAnswer": 0,
+        "explanation": "For a real signal the second half mirrors the first, so Y(1:L/2) holds the useful frequency information up to the Nyquist frequency.",
+        "optionExplanations": [
+          "Correct — the lecture says the transform is symmetric, so the second half can be thrown away.",
+          "Incorrect — fft returns L values.",
+          "Incorrect — noise appears throughout the spectrum.",
+          "Incorrect — the real reason is the symmetry of the transform of a real signal."
+        ],
+        "concept": "Symmetry of the transform",
+        "tags": [
+          "symmetry",
+          "fft"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I07",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the statement that stores the magnitude of the transform Y in a variable named Y_abs.",
+        "acceptableAnswers": [
+          "Y_abs = abs(Y)",
+          "Y_abs=abs(Y)",
+          "Y_abs = abs(Y);",
+          "Y_abs=abs(Y);"
+        ],
+        "correctAnswer": "Y_abs = abs(Y)",
+        "explanation": "abs returns the magnitude of the complex values in Y: Y_abs = abs(Y).",
+        "concept": "Magnitude of the transform",
+        "tags": [
+          "abs"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-I08",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "To remove 60 Hz powerline noise from a signal that contains only slower physiological activity, which lecture-style approach fits best?",
+        "options": [
+          "Zero the transform values above about 59 Hz and use ifft",
+          "Zero the values below 59 Hz",
+          "Double the sampling rate",
+          "Apply abs to the signal in the time domain"
+        ],
+        "correctAnswer": 0,
+        "explanation": "In the lecture the noisy ECG is transformed, values above 59 Hz are set to zero, and ifft returns the filtered signal.",
+        "optionExplanations": [
+          "Correct — the lecture’s ECG example sets Y(ii) = 0 where f(ii) > 59 and then applies ifft, a low-pass approach.",
+          "Incorrect — that keeps the noise and removes the signal.",
+          "Incorrect — sampling faster does not remove noise that is already in the signal.",
+          "Incorrect — abs removes sign information but does not filter by frequency."
+        ],
+        "concept": "Low-pass filtering with the transform",
+        "tags": [
+          "filtering",
+          "ECG",
+          "powerline"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U7-FA-A01",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "A student builds a frequency axis for plotting a spectrum with the code below, but the peaks land at absurdly small frequencies. What is the bug?",
+        "code": "Fs = 1000; L = 1500;\nsamples = 0:L-1;\nf = samples/(Fs*L);\nplot(f(1:L/2), abs(Y(1:L/2)))",
+        "language": "matlab",
+        "options": [
+          "The frequency vector divides by Fs*L; it should be Fs*samples/L",
+          "plot cannot take a half-length vector",
+          "samples should start at 1",
+          "Y must be squared before plotting"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Bin k corresponds to the frequency Fs·k/L. Dividing by Fs*L instead of multiplying by Fs and dividing by L shrinks every frequency by a factor of Fs².",
+        "optionExplanations": [
+          "Correct — the frequency vector is f = Fs*samples/L.",
+          "Incorrect — plot accepts any pair of equal-length vectors, and both here have L/2 elements.",
+          "Incorrect — the lecture starts the sample vector at 0 so the first bin is 0 Hz.",
+          "Incorrect — the lecture plots the magnitude abs(Y), not its square."
+        ],
+        "concept": "Building the frequency axis",
+        "tags": [
+          "frequency vector",
+          "debug",
+          "plot"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-A02",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The code below produces an error at the plot line. What is the cause?",
+        "code": "Y = fft(S);\nY = Y(1:L/2);\nf = Fs*samples/L;\nplot(f, abs(Y))",
+        "language": "matlab",
+        "options": [
+          "Y was truncated to L/2 values but f still has L values, so the vectors differ in length",
+          "plot cannot display complex numbers",
+          "abs cannot take a vector",
+          "Fs must be an integer"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The lecture keeps the first half of both: Y = Y(1:L/2) and f = f(1:L/2). Truncating only Y leaves mismatched lengths.",
+        "optionExplanations": [
+          "Correct — plot needs x and y of the same length; the lecture truncates both Y and f.",
+          "Incorrect — abs(Y) is real.",
+          "Incorrect — abs works on vectors.",
+          "Incorrect — Fs has no such requirement."
+        ],
+        "concept": "Matching Y and f lengths",
+        "tags": [
+          "plot",
+          "debug",
+          "symmetry"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-A03",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This loop was meant to apply an ideal low-pass filter that keeps frequencies below 80 Hz. What does it actually do?",
+        "code": "for ii = 1:length(f)\n    if f(ii) < 80\n        Y(ii) = 0;\n    else\n        Y(ii) = Y(ii);\n    end\nend",
+        "language": "matlab",
+        "options": [
+          "It keeps only frequencies at or above 80 Hz, so it behaves as a high-pass filter",
+          "It keeps frequencies below 80 Hz as intended",
+          "It raises an error",
+          "It leaves the signal unchanged"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The if branch zeroes Y where f(ii) < 80 and keeps the rest, which is high-pass. Swap the branches to keep f(ii) < 80.",
+        "optionExplanations": [
+          "Correct — the conditions are reversed: values below 80 Hz are zeroed and the rest are kept.",
+          "Incorrect — the if branch zeroes the values below 80 Hz.",
+          "Incorrect — the code runs without error.",
+          "Incorrect — every value below 80 Hz is set to zero."
+        ],
+        "concept": "Reading a filter loop",
+        "tags": [
+          "filtering",
+          "for loop",
+          "debug"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-A04",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A direct DFT uses nested loops over n = 0…N−1 and k = 0…N−1. For N = 800 samples, how many times does the innermost statement execute?",
+        "correctAnswer": {
+          "value": 640000,
+          "tolerance": 0
+        },
+        "explanation": "The inner statement runs once for every (k, n) pair, so N × N = 800 × 800 = 640,000 times.",
+        "concept": "Cost of the loop DFT",
+        "tags": [
+          "DFT",
+          "for loop"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-A05",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A recorded signal looks messy in the time domain, yet its transform shows three clear peaks above a low, jagged floor. What explains this?",
+        "options": [
+          "Random noise spreads its energy across many frequencies, while each sinusoidal component concentrates at one frequency",
+          "The transform removes the noise automatically",
+          "The three peaks are caused by aliasing",
+          "The peaks are the sampling frequencies"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Sinusoids concentrate into narrow peaks in the frequency domain, whereas random noise is distributed over all frequencies.",
+        "optionExplanations": [
+          "Correct — the noise appears as a low floor over the spectrum and the sinusoidal components stand out as peaks.",
+          "Incorrect — the noise is still there; it simply sits below the peaks.",
+          "Incorrect — the peaks come from the signal’s sinusoids.",
+          "Incorrect — they appear at the component frequencies, not at Fs."
+        ],
+        "concept": "Reading a spectrum",
+        "tags": [
+          "spectrum",
+          "noise"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-A06",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For x = [1 2 3 4], the DFT is X_k = Σ x_n·e^(−j2πnk/N). What is X_0, the first value of the transform?",
+        "correctAnswer": {
+          "value": 10,
+          "tolerance": 0
+        },
+        "explanation": "For k = 0 every exponential equals 1, so X_0 is the sum of the samples: 1+2+3+4 = 10.",
+        "concept": "The k = 0 term",
+        "tags": [
+          "DFT",
+          "formula"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U7-FA-X01",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "S = sin(2π·50t) + sin(2π·120t) with Fs = 1000 and L = 1500. Following the lecture, you keep Y(1:L/2), zero every value with f ≥ 80 Hz, and compute Y_filt = ifft(Y, L). What is max(real(Y_filt)) to two decimals?",
+        "correctAnswer": {
+          "value": 0.5,
+          "tolerance": 0.01
+        },
+        "explanation": "Only half of the (symmetric) spectrum was kept, so the real part of the inverse transform has half the amplitude of the 50 Hz sine: about 0.5. Keeping both halves, or multiplying by 2, would restore an amplitude of 1.",
+        "concept": "Amplitude after a half-spectrum inverse",
+        "tags": [
+          "ifft",
+          "filtering",
+          "amplitude"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-X02",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A student wants to remove everything above 59 Hz from a transform and writes: if f(ii) == 59, Y(ii) = 0; end. The loop runs without error. Which critique is most accurate?",
+        "options": [
+          "It only targets a frequency exactly equal to 59 Hz, so the higher frequencies are untouched; the condition should be f(ii) > 59",
+          "It fails because f(ii) cannot be compared with a number",
+          "It filters correctly because 59 Hz is the cutoff",
+          "The condition should use || so more bins are tested"
+        ],
+        "correctAnswer": 0,
+        "explanation": "A low-pass filter needs an inequality over a range of frequencies. An equality test affects at most the single bin that matches 59 Hz (and may match none because of floating-point spacing), leaving all higher frequencies in place.",
+        "optionExplanations": [
+          "Correct — the lecture uses f(ii) > 59 to zero the whole range above the cutoff.",
+          "Incorrect — comparing a vector element with a number is ordinary MATLAB.",
+          "Incorrect — == removes at most one bin, not the range above 59 Hz.",
+          "Incorrect — || combines conditions but does not turn an equality into a range."
+        ],
+        "concept": "Writing a filter condition",
+        "tags": [
+          "filtering",
+          "relational operators",
+          "low pass"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-X03",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "create",
+        "question": "Put these steps in order to remove noise from a signal using the Fourier transform.",
+        "options": [
+          "Build or load the signal and its time vector",
+          "Compute Y = fft(S), keep the first half, and build the frequency vector f",
+          "Plot abs(Y) against f and identify the frequencies to keep",
+          "Set the unwanted values of Y to zero with a for loop and if statement",
+          "Compute the inverse transform with ifft(Y, L)",
+          "Plot the original and filtered signals against time"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "explanation": "Transform first, inspect the spectrum, then zero the unwanted frequencies, invert with ifft, and compare against the original.",
+        "concept": "Frequency-domain filtering workflow",
+        "tags": [
+          "workflow",
+          "filtering"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      },
+      {
+        "id": "U7-FA-X04",
+        "unit": 7,
+        "topic": "fourier-analysis",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A student computes x_back = ifft(fft(x)) for a real signal x and finds that max(abs(x_back - x)) is about 1e-15, not exactly 0. How should the result be interpreted?",
+        "options": [
+          "The transform pair is broken and must be rewritten",
+          "The tiny difference is floating-point round-off, so the signal is recovered to machine precision",
+          "ifft only approximates the original signal, usually to about 1 percent",
+          "The result should be exactly 0, otherwise there is a bug"
+        ],
+        "correctAnswer": 1,
+        "explanation": "fft followed by ifft returns the original samples up to floating-point round-off. A difference near 1e-15 is expected and does not indicate an error.",
+        "optionExplanations": [
+          "Incorrect — an error near 1e-15 is the size of ordinary round-off.",
+          "Correct — finite-precision arithmetic leaves differences at the 1e-15 level.",
+          "Incorrect — the pair recovers the signal to machine precision, not roughly 1 percent.",
+          "Incorrect — exact equality is not expected in floating-point arithmetic."
+        ],
+        "concept": "Round trip with fft and ifft",
+        "tags": [
+          "fft",
+          "ifft",
+          "error"
+        ],
+        "references": [
+          "Unit 7 – Lecture 7"
+        ]
+      }
+    ]
+  }
+}
