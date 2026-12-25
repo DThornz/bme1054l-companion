@@ -2,7 +2,7 @@
 id: fourier-analysis
 unit: 7
 title: Frequency Domain & the Fourier Transform
-kicker: Unit 7 · Case Study: Biosignal Processing
+kicker: Unit 7 · Case Study: Biosignal Processing & Machine Learning
 summary: How a noisy-looking signal is built from sinusoids, the definition of the Fourier transform and its inverse, how to compute and read a spectrum with fft, and how to filter a signal by zeroing frequencies and returning to the time domain with ifft.
 minutes: 12
 ---

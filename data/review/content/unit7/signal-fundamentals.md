@@ -2,7 +2,7 @@
 id: signal-fundamentals
 unit: 7
 title: Biosignals, Sampling & Aliasing
-kicker: Unit 7 · Case Study: Biosignal Processing
+kicker: Unit 7 · Case Study: Biosignal Processing & Machine Learning
 summary: What a biosignal is, how to read amplitude, period, and frequency from a signal, the difference between continuous and discrete signals, and why the sampling rate must obey the Shannon-Nyquist theorem to avoid aliasing.
 minutes: 9
 ---

@@ -49,6 +49,54 @@
     ]
   },
   {
+    "id": "U7-WB-B02",
+    "unit": 7,
+    "topic": "ml-preprocessing",
+    "difficulty": "beginner",
+    "title": "Cleaning and Scaling a Small Patient Table",
+    "context": "A clinic recorded the resting heart rate (beats/min) and skin temperature (°C) of six volunteers. One heart rate is missing because the sensor slipped. Get the table ready for a classifier: remove the gap, then put both features on the same scale. The numbers are made up for practice.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create the 6 × 2 matrix X and the label vector Y from the starter code. Display the size of X."
+      },
+      {
+        "label": "b",
+        "prompt": "Use isnan on the heart-rate column to find which row has the missing value, and store the row number in bad."
+      },
+      {
+        "label": "c",
+        "prompt": "Keep only the good rows of X and the matching entries of Y. Display the new size of X and the number of labels."
+      },
+      {
+        "label": "d",
+        "prompt": "Calculate the mean and standard deviation of each column, then store the z-scores in Z."
+      },
+      {
+        "label": "e",
+        "prompt": "Display Z, and check that each column of Z has mean 0 and standard deviation 1."
+      }
+    ],
+    "starterCode": "% Problem: Cleaning and Scaling a Small Patient Table\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Data: [heart rate, skin temperature], one row per volunteer\nX = [62 33.1; 75 34.0; NaN 33.5; 88 34.9; 70 33.4; 95 35.1];\nY = [1 1 1 2 1 2];      % 1 = resting, 2 = just exercised\n\n\n% b) Find the row with the missing heart rate\n\n\n% c) Keep only the good rows of X and the matching labels in Y\n\n\n% d) z-score each column\n\n\n% e) Display Z and check it\n",
+    "hints": [
+      "find(isnan(X(:,1))) returns the row number of the gap in column 1.",
+      "good = ~isnan(X(:,1)) is true for every row to keep. X(good,:) keeps those whole rows, and Y(good) keeps the matching labels.",
+      "mean(X) and std(X) each return one value per column. Use ./ to divide."
+    ],
+    "solutionCode": "% a) Data: [heart rate, skin temperature], one row per volunteer\nX = [62 33.1; 75 34.0; NaN 33.5; 88 34.9; 70 33.4; 95 35.1];\nY = [1 1 1 2 1 2];      % 1 = resting, 2 = just exercised\ndisp(size(X))\n\n% b) Find the row with the missing heart rate\nbad = find(isnan(X(:,1)));\nfprintf('Missing value in row %d\\n', bad);\n\n% c) Keep the good rows and the matching labels\ngood = ~isnan(X(:,1));\nX = X(good,:);\nY = Y(good);\ndisp(size(X))\nfprintf('%d labels\\n', numel(Y));\n\n% d) z-score each column\nmu = mean(X);\nsigma = std(X);\nZ = (X - mu)./sigma;\n\n% e) Display and check\ndisp(Z)\nfprintf('means: %.2f %.2f\\n', abs(mean(Z)));\nfprintf('stds:  %.2f %.2f\\n', std(Z));",
+    "solutionExplanation": "Row 3 has the gap, so X shrinks from 6 × 2 to 5 × 2 and Y keeps 5 labels. Forgetting to drop Y(3) would shift every later label by one row. The column means are 78 beats/min and 34.1 °C. After scaling, both columns have mean 0 and standard deviation 1, so neither feature outweighs the other. The means are wrapped in abs only so that a tiny negative rounding error does not print as -0.00.",
+    "concept": "Missing values and z-scores",
+    "tags": [
+      "NaN",
+      "isnan",
+      "z-score",
+      "preprocessing"
+    ],
+    "references": [
+      "Unit 7 – Machine Learning Review Chapters"
+    ]
+  },
+  {
     "id": "U7-WB-I01",
     "unit": 7,
     "topic": "signal-fundamentals",
@@ -142,6 +190,51 @@
     ],
     "references": [
       "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-I03",
+    "unit": 7,
+    "topic": "iris-classifier",
+    "difficulty": "intermediate",
+    "title": "Build a Nearest-Neighbor Classifier for Resting and Active Signals",
+    "context": "You can classify a biosignal the same way you classify a flower. Eight short muscle recordings were each reduced to two features: root mean square amplitude (mV) and peak-to-peak amplitude (mV). Four are from a relaxed muscle (label 1) and four from a contracted muscle (label 2). Write a 3-nearest-neighbor classifier with a loop and use it on new recordings. The numbers are made up for practice.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Use a for loop to calculate the distance from the new recording [0.30 1.00] to each of the 8 training recordings. Store the distances in d."
+      },
+      {
+        "label": "b",
+        "prompt": "Sort the distances and find the labels of the 3 nearest recordings."
+      },
+      {
+        "label": "c",
+        "prompt": "Use mode to find the winning label and display “relaxed” or “contracted” with an if statement."
+      },
+      {
+        "label": "d",
+        "prompt": "Repeat parts a to c for all three recordings in the matrix newX by adding an outer loop."
+      }
+    ],
+    "starterCode": "% Problem: Nearest-Neighbor Classifier for Muscle Recordings\n% Name:\n% Date:\n\nclear; clc;\n\n% Training data: [RMS, peak-to-peak], one row per recording (mV)\nX = [0.08 0.30; 0.12 0.41; 0.10 0.35; 0.15 0.52; ...\n     0.55 1.90; 0.48 1.62; 0.62 2.10; 0.40 1.45];\nY = [1 1 1 1 2 2 2 2];          % 1 = relaxed, 2 = contracted\n\nnewX = [0.30 1.00; 0.11 0.44; 0.50 1.75];\nk = 3;\n\n% a) Distances from newX(1,:) to every training recording\n\n\n% b) Labels of the 3 nearest recordings\n\n\n% c) Vote and display the result\n\n\n% d) Repeat for every row of newX\n",
+    "hints": [
+      "The distance between two rows is sqrt((X(i,1)-new(1))^2 + (X(i,2)-new(2))^2).",
+      "[dsorted, idx] = sort(d) gives the order of the recordings in idx, nearest first. Y(idx(1:k)) gives their labels.",
+      "For part d, put everything from parts a to c inside for j = 1:size(newX,1) and use new = newX(j,:)."
+    ],
+    "solutionCode": "% Training data: [RMS, peak-to-peak], one row per recording (mV)\nX = [0.08 0.30; 0.12 0.41; 0.10 0.35; 0.15 0.52; ...\n     0.55 1.90; 0.48 1.62; 0.62 2.10; 0.40 1.45];\nY = [1 1 1 1 2 2 2 2];          % 1 = relaxed, 2 = contracted\n\nnewX = [0.30 1.00; 0.11 0.44; 0.50 1.75];\nk = 3;\n\n% d) The outer loop repeats parts a to c for every new recording\nfor j = 1:size(newX,1)\n    new = newX(j,:);\n\n    % a) Distance to every training recording\n    d = zeros(1, size(X,1));\n    for i = 1:size(X,1)\n        d(i) = sqrt((X(i,1) - new(1))^2 + (X(i,2) - new(2))^2);\n    end\n\n    % b) Labels of the k nearest recordings\n    [dsorted, idx] = sort(d);\n    votes = Y(idx(1:k));\n\n    % c) Majority vote\n    if mode(votes) == 1\n        result = 'relaxed';\n    else\n        result = 'contracted';\n    end\n    fprintf('Recording %d: votes %d %d %d -> %s\\n', j, votes(1), votes(2), votes(3), result);\nend",
+    "solutionExplanation": "The first recording falls between the two groups. Its nearest neighbor is a contracted recording 0.46 mV away, but the next two are relaxed, so the vote is 2 to 1 for relaxed. With k = 1 the answer would have been contracted, which shows that borderline samples can depend on k. The other two recordings sit well inside one group and get unanimous votes.",
+    "concept": "k-nearest neighbors with loops, sort, and mode",
+    "tags": [
+      "k-NN",
+      "distance",
+      "sort",
+      "mode",
+      "loops"
+    ],
+    "references": [
+      "Unit 7 – Machine Learning Review Chapters"
     ]
   },
   {
@@ -242,6 +335,55 @@
     ],
     "references": [
       "Unit 7 – Lecture 7"
+    ]
+  },
+  {
+    "id": "U7-WB-A03",
+    "unit": 7,
+    "topic": "iris-classifier",
+    "difficulty": "advanced",
+    "title": "How Many Neighbors? Exploring k with the Iris Data",
+    "context": "The number of neighbors k is chosen by you, not learned from the data. Train the same classifier with several values of k on the built-in iris data and see how the test accuracy changes. This problem needs MATLAB with the Statistics and Machine Learning Toolbox. The iris data and fitcknn are not available in the browser sandbox.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Load the iris data and split it into 70% training and 30% test flowers with cvpartition. Call rng(0) first so your split can be repeated."
+      },
+      {
+        "label": "b",
+        "prompt": "Loop over k = [1 5 15 45 75 105]. For each value, train fitcknn on the training flowers and store the test accuracy in percent."
+      },
+      {
+        "label": "c",
+        "prompt": "Plot accuracy against k with circle markers and a connecting line. Label both axes."
+      },
+      {
+        "label": "d",
+        "prompt": "For k = 5, show the confusion matrix with confusionchart. Which species are confused with each other?"
+      },
+      {
+        "label": "e",
+        "prompt": "There are 105 training flowers, 35 of each species. In a comment, explain why k = 105 performs so badly."
+      }
+    ],
+    "starterCode": "% Problem: How Many Neighbors?\n% Name:\n% Date:\n\nclear; clc; close all;\n\n% a) Load and split the data\n\n\n% b) Train and test for several values of k\nkvals = [1 5 15 45 75 105];\n\n\n% c) Plot accuracy against k\n\n\n% d) Confusion matrix for k = 5\n\n\n% e) Why is k = 105 so poor?\n",
+    "hints": [
+      "The split is c = cvpartition(Y, 'HoldOut', 0.30); then use training(c) and test(c) as row indices.",
+      "Inside the loop, accuracy is 100*mean(predict(model, Xtest) == Ytest).",
+      "Think about which flowers get a vote when k equals the size of the training set."
+    ],
+    "solutionCode": "% a) Load and split the data\nload fisheriris\nX = meas;\nY = categorical(species);\nrng(0)\nc = cvpartition(Y, 'HoldOut', 0.30);\nXtrain = X(training(c),:);  Ytrain = Y(training(c));\nXtest  = X(test(c),:);      Ytest  = Y(test(c));\n\n% b) Train and test for several values of k\nkvals = [1 5 15 45 75 105];\nacc = zeros(size(kvals));\nfor i = 1:numel(kvals)\n    model = fitcknn(Xtrain, Ytrain, 'NumNeighbors', kvals(i));\n    acc(i) = 100*mean(predict(model, Xtest) == Ytest);\n    fprintf('k = %3d: %.2f%%\\n', kvals(i), acc(i));\nend\n\n% c) Plot accuracy against k\nfigure;\nplot(kvals, acc, 'o-');\nxlabel('Number of neighbors, k'); ylabel('Test accuracy (%)');\ntitle('Iris data: accuracy versus k'); ylim([0 105]); grid on;\n\n% d) Confusion matrix for k = 5\nmodel = fitcknn(Xtrain, Ytrain, 'NumNeighbors', 5);\nfigure;\nconfusionchart(Ytest, predict(model, Xtest));\ntitle('k = 5');\n\n% e) With k = 105, every training flower votes every time. Each species has\n%    35 votes, so the vote is always tied and every flower gets the same label.\n%    Only one species in three can be right, which gives 33.33%.",
+    "solutionExplanation": "With this split, k = 1, 5, and 15 all give 95.56% (43 of 45). Accuracy falls to 91.11% at k = 45, 66.67% at k = 75, and 33.33% at k = 105. A small to moderate k uses only flowers that really are similar. A very large k lets distant flowers vote, until the prediction no longer depends on the new flower at all. In the confusion matrix for k = 5, the two mistakes are one versicolor labeled virginica and one virginica labeled versicolor.",
+    "concept": "Choosing k in k-nearest neighbors",
+    "tags": [
+      "fitcknn",
+      "k-NN",
+      "accuracy",
+      "confusion matrix",
+      "iris"
+    ],
+    "references": [
+      "Unit 7 – Machine Learning Review Chapters"
     ]
   },
   {

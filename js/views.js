@@ -55,7 +55,7 @@ export function renderDashboard(container) {
     <div class="hero app-hero">
       <div class="hero-kicker">BME 1054L · Introduction to Biomedical Engineering Computing · 7 Modules, 2 Case Studies</div>
       <h1 class="hero-title">MATLAB Practice &amp; Modeling Companion</h1>
-      <p class="hero-sub">Build fluency in MATLAB from your first variable to functions, plots, loops, and basic numerical methods, then apply it to biosignals and a model of the cardiovascular system. Progressive, self-paced practice aligned with BME 1054L. This is a practice companion, not a replacement for course instruction.</p>
+      <p class="hero-sub">Build fluency in MATLAB from your first variable to functions, plots, loops, and basic numerical methods, then apply it to biosignals, a first look at machine learning, and a model of the cardiovascular system. Progressive, self-paced practice aligned with BME 1054L. This is a practice companion, not a replacement for course instruction.</p>
       <div class="hero-actions">
         <a href="#/unit/${UNITS[0].id}" class="btn btn-primary">Start Practicing</a>
         <a href="#/learn" class="btn btn-primary">Review the Material</a>

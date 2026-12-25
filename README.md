@@ -31,7 +31,7 @@ The site provides additional opportunities to practice MATLAB, numerical methods
 | 4 | Plotting |
 | 5 | User-Defined Functions |
 | 6 | Selection Statements & Loops |
-| 7 | Case Study: Biosignal Processing |
+| 7 | Case Study: Biosignal Processing & Machine Learning |
 | 8 | Introduction to Numerical Methods |
 | 9 | Case Study: A Model of the Cardiovascular System |
 

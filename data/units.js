@@ -10,7 +10,8 @@
 // new unit".
 //
 // Unit numbers follow the lecture sequence: Units 1–6 are Modules 1–6,
-// Unit 7 is the Biosignal Processing case study, Unit 8 is the
+// Unit 7 is the Biosignal Processing case study (with a short introduction
+// to machine learning), Unit 8 is the
 // Numerical Methods module, and Unit 9 is the Cardiovascular System
 // case study.
 // ─────────────────────────────────────────────────────────────
@@ -148,20 +149,25 @@ export const UNITS = [
   {
     id: 7,
     slug: 'unit7',
-    title: 'Case Study: Biosignal Processing',
-    short: 'Biosignal Processing',
-    description: 'Apply MATLAB to biosignals: amplitude, period, and frequency; continuous versus discrete signals; sampling and aliasing; and the Fourier transform as a way to see the frequencies inside a signal.',
+    title: 'Case Study: Biosignal Processing & Machine Learning',
+    short: 'Biosignals & ML',
+    description: 'Apply MATLAB to biosignals: amplitude, period, and frequency; continuous versus discrete signals; sampling and aliasing; and the Fourier transform as a way to see the frequencies inside a signal. A short companion section then introduces machine learning, from its history and types to a first classifier on the iris data set.',
     objectives: [
       'Describe a biosignal and read its amplitude, period, and frequency.',
       'Explain sampling rate, the Shannon-Nyquist theorem, and aliasing.',
       'Explain how a signal is built from sinusoids and what the Fourier transform reports.',
       'Compute and interpret a frequency-domain representation of a sampled signal in MATLAB.',
+      'Describe what machine learning is and tell supervised, unsupervised, and reinforcement learning apart.',
+      'Prepare data for a simple classifier, then train it and judge its accuracy.',
     ],
     materials: ['Lecture 7: Biosignal Processing', 'Case Study Quiz', 'Extra Credit Assignment: Module 7 (Mystery Signal)'],
     hasContent: true,
     topics: [
       { id: 'signal-fundamentals', title: 'Biosignals, Sampling & Aliasing', description: 'Time-domain characteristics, continuous versus discrete signals, sampling rate, Nyquist, and aliasing.' },
       { id: 'fourier-analysis',    title: 'Frequency Domain & the Fourier Transform', description: 'Signals as sums of sinusoids, the transform and its inverse, and reading a frequency spectrum.' },
+      { id: 'intro-to-ml',         title: 'What Is Machine Learning?', description: 'Learning rules from examples, a short history, and supervised, unsupervised, and reinforcement learning.' },
+      { id: 'ml-preprocessing',    title: 'Preparing Data for Machine Learning', description: 'Turning signals into features, removing missing values, scaling, and holding back a test set.' },
+      { id: 'iris-classifier',     title: 'A First Classifier with the Iris Data', description: 'Nearest-neighbor classification by hand and with fitcknn, and reading a confusion matrix.' },
     ],
   },
   {

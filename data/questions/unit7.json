@@ -188,7 +188,7 @@
         "question": "A signal is sampled at Fs = 400 Hz. What is the sampling period T in seconds?",
         "correctAnswer": {
           "value": 0.0025,
-          "tolerance": 0.000001
+          "tolerance": 1e-06
         },
         "explanation": "T = 1/Fs = 1/400 = 0.0025 s.",
         "concept": "Sampling period",
@@ -1403,6 +1403,1286 @@
         ],
         "references": [
           "Unit 7 – Lecture 7"
+        ]
+      }
+    ]
+  },
+  "intro-to-ml": {
+    "beginner": [
+      {
+        "id": "U7-ML-B01",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What makes a program “machine learning” rather than an ordinary program?",
+        "options": [
+          "It runs on a faster computer",
+          "It contains at least one loop",
+          "It works out its rule from example data",
+          "It always gives the right answer"
+        ],
+        "correctAnswer": 2,
+        "explanation": "In machine learning the rule comes from example data instead of being typed in by a person.",
+        "optionExplanations": [
+          "Incorrect — speed has nothing to do with the definition.",
+          "Incorrect — ordinary programs use loops too.",
+          "Correct — the rule is learned, not written by hand.",
+          "Incorrect — ML models make mistakes, which is why they are tested."
+        ],
+        "concept": "Learned rules versus written rules",
+        "tags": [
+          "machine learning"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-B02",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Deep learning is one kind of machine learning.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. Deep learning is machine learning that uses neural networks with many layers.",
+        "optionExplanations": [
+          "Correct — it sits inside machine learning, which sits inside artificial intelligence.",
+          "Incorrect — deep learning is a part of machine learning."
+        ],
+        "concept": "AI, ML, and deep learning",
+        "tags": [
+          "deep learning"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-B03",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "understand",
+        "question": "Match each type of machine learning to what it learns from.",
+        "options": [
+          "Supervised",
+          "Unsupervised",
+          "Reinforcement"
+        ],
+        "matchOptions": [
+          "Rewards for good actions",
+          "Examples with the correct answer attached",
+          "Examples with no answers attached"
+        ],
+        "correctAnswer": [
+          1,
+          2,
+          0
+        ],
+        "explanation": "Supervised learning uses labeled examples, unsupervised learning looks for groups in unlabeled examples, and reinforcement learning improves through rewards.",
+        "concept": "Types of machine learning",
+        "tags": [
+          "supervised",
+          "unsupervised",
+          "reinforcement"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-B04",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "In a table of patients, heart rate and temperature are measured inputs, and “well” or “fever” is the answer to predict. What are heart rate and temperature called?",
+        "options": [
+          "Labels",
+          "Features",
+          "Test sets",
+          "Models"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Features are the measured inputs. The answer to predict is the label.",
+        "optionExplanations": [
+          "Incorrect — the label is the answer, “well” or “fever”.",
+          "Correct — features are the measured inputs a model uses.",
+          "Incorrect — a test set is a group of samples held back for checking.",
+          "Incorrect — the model is the learned rule itself."
+        ],
+        "concept": "Features and labels",
+        "tags": [
+          "features",
+          "labels"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U7-ML-I01",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "A hospital has 500 heart recordings. A cardiologist has marked each one “healthy” or “tachycardic”. The hospital wants a program that marks new recordings the same way. Which type of learning fits?",
+        "options": [
+          "Supervised learning, because every recording has a label",
+          "Unsupervised learning, because the program finds groups by itself",
+          "Reinforcement learning, because the program is rewarded",
+          "None, because a cardiologist was involved"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Every example has a correct answer, so this is supervised learning. The answer is a category, so it is classification.",
+        "optionExplanations": [
+          "Correct — the cardiologist’s marks are the labels.",
+          "Incorrect — the groups are already given by the labels.",
+          "Incorrect — no actions or rewards are involved.",
+          "Incorrect — people often supply the labels for supervised learning."
+        ],
+        "concept": "Choosing a type of learning",
+        "tags": [
+          "supervised",
+          "classification"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-I02",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these are classification problems (the answer is a category)? Select all that apply.",
+        "options": [
+          "Predict whether a skin spot is benign or malignant",
+          "Predict a patient’s systolic blood pressure in mmHg",
+          "Predict the species of a flower",
+          "Predict a child’s adult height in cm"
+        ],
+        "correctAnswer": [
+          0,
+          2
+        ],
+        "explanation": "Benign or malignant and the species of a flower are categories. Blood pressure and height are numbers, so predicting them is regression.",
+        "concept": "Classification versus regression",
+        "tags": [
+          "classification",
+          "regression"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-I03",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "This program learns a cutoff from two groups of examples. What does it display?",
+        "code": "low  = [18 20 22];\nhigh = [38 40 42];\ncutoff = (mean(low) + mean(high))/2;\ndisp(cutoff)",
+        "language": "matlab",
+        "options": [
+          "20",
+          "30",
+          "40",
+          "60"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The group means are 20 and 40, and the cutoff is halfway between them: (20 + 40)/2 = 30.",
+        "optionExplanations": [
+          "Incorrect — this is the mean of the low group only.",
+          "Correct — halfway between the means 20 and 40.",
+          "Incorrect — this is the mean of the high group only.",
+          "Incorrect — this is the sum of the means before dividing by 2."
+        ],
+        "concept": "Learning a cutoff from data",
+        "tags": [
+          "mean",
+          "cutoff"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-I04",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "intermediate",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Put these events in order, earliest first.",
+        "options": [
+          "Fisher publishes his analysis of the iris flowers",
+          "Rosenblatt introduces the perceptron",
+          "AlexNet wins a major image-recognition contest",
+          "ChatGPT is released to the public"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Fisher’s iris paper was 1936, the perceptron 1958, AlexNet 2012, and ChatGPT 2022.",
+        "concept": "History of machine learning",
+        "tags": [
+          "history"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U7-ML-A01",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "The learned cutoff program uses resting heart rates of 62, 70, 66, and 74 and exercise heart rates of 118, 126, 110, and 134. The 134 was mistyped as 1340. What happens to the learned cutoff?",
+        "options": [
+          "Nothing, because the program ignores unusual values",
+          "It drops, because the data is less reliable",
+          "It rises far above any real heart rate",
+          "MATLAB stops with an error"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The wrong value raises the exercise mean from 122 to 423.5, so the cutoff rises from 95 to 245.75. Every real exercise reading would then be labeled “at rest”.",
+        "optionExplanations": [
+          "Incorrect — the mean uses every value it is given.",
+          "Incorrect — a larger value raises the mean.",
+          "Correct — the exercise mean becomes 423.5, so the cutoff becomes 245.75.",
+          "Incorrect — 1340 is a valid number to MATLAB."
+        ],
+        "concept": "Effect of bad data",
+        "tags": [
+          "data quality",
+          "mean"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-A02",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A program learns a cutoff halfway between the means of two groups: [10 12 14] and [30 34 38]. What cutoff does it learn?",
+        "correctAnswer": {
+          "value": 23,
+          "tolerance": 0
+        },
+        "explanation": "The means are 12 and 34, and halfway between them is (12 + 34)/2 = 23.",
+        "concept": "Learning a cutoff from data",
+        "tags": [
+          "mean",
+          "cutoff"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-A03",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "Which description of reinforcement learning is correct?",
+        "options": [
+          "A model copies the labels in its training set",
+          "A model sorts unlabeled patients into similar groups",
+          "A person writes every rule by hand",
+          "A controller tries actions and keeps the ones that earn rewards"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Reinforcement learning improves by trying actions and receiving rewards.",
+        "optionExplanations": [
+          "Incorrect — that describes supervised learning.",
+          "Incorrect — that describes unsupervised learning.",
+          "Incorrect — no learning happens in that case.",
+          "Correct — learning is driven by rewards."
+        ],
+        "concept": "Reinforcement learning",
+        "tags": [
+          "reinforcement"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U7-ML-X01",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A clinic wants to “use machine learning” to flag body temperatures above 38.0 °C, a limit its doctors have already chosen. What is the best advice?",
+        "options": [
+          "Train a deep neural network, since it is the newest method",
+          "Use a simple if statement, because the rule is already known",
+          "Use unsupervised learning to rediscover the limit",
+          "Collect a million temperatures first"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The rule is already known, so one if statement does the job and is easy to check. Machine learning helps when the rule is unknown or too complicated to write down.",
+        "optionExplanations": [
+          "Incorrect — a network would only approximate a rule that is already known.",
+          "Correct — machine learning is useful when nobody can write the rule down.",
+          "Incorrect — the limit is already known, and grouping would not guarantee 38.0.",
+          "Incorrect — no data is needed to apply a known limit."
+        ],
+        "concept": "When machine learning is unnecessary",
+        "tags": [
+          "machine learning",
+          "if statement"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-ML-X02",
+        "unit": 7,
+        "topic": "intro-to-ml",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "A model that spots arrhythmias was trained only on recordings from adults over 60. The clinic now wants to use it on teenagers. Which statements are reasonable? Select all that apply.",
+        "options": [
+          "It should be tested on labeled recordings from teenagers first",
+          "It will work equally well, because the heart has the same parts at any age",
+          "Adding teenagers to the training data could help",
+          "Its accuracy on adults over 60 guarantees its accuracy on teenagers"
+        ],
+        "correctAnswer": [
+          0,
+          2
+        ],
+        "explanation": "A model knows only what its examples show. Teenagers may differ from the training group, so the model needs testing on them, and training data that includes them would help. A good score on older adults does not settle the question.",
+        "concept": "Training data and new data",
+        "tags": [
+          "data quality",
+          "test set"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ]
+  },
+  "ml-preprocessing": {
+    "beginner": [
+      {
+        "id": "U7-PRE-B01",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "In the usual layout for machine learning in MATLAB, what does one row of the matrix X hold?",
+        "options": [
+          "One sample",
+          "One feature",
+          "All of the labels",
+          "The learned model"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Each row is one sample, such as a patient or a flower. Each column is one feature.",
+        "optionExplanations": [
+          "Correct — for example, all the measurements of one patient.",
+          "Incorrect — features are the columns.",
+          "Incorrect — labels are stored separately in Y.",
+          "Incorrect — the model is created later, from X and Y."
+        ],
+        "concept": "Samples in rows, features in columns",
+        "tags": [
+          "features",
+          "matrix"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-B02",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The test set should be used to train the model so that it learns as much as possible.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. The test set is held back so you can check the model on samples it has never seen.",
+        "optionExplanations": [
+          "Incorrect — a model tested on its own training samples can look better than it is.",
+          "Correct — the test set must stay out of training."
+        ],
+        "concept": "Purpose of a test set",
+        "tags": [
+          "test set"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-B03",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does NaN usually mean in a list of sensor readings?",
+        "options": [
+          "The reading was exactly zero",
+          "The reading was negative",
+          "The sensor name is unknown",
+          "The reading is missing"
+        ],
+        "correctAnswer": 3,
+        "explanation": "NaN stands for “not a number”. It usually marks a reading that is missing.",
+        "optionExplanations": [
+          "Incorrect — a zero reading is stored as 0.",
+          "Incorrect — negative readings are stored as ordinary numbers.",
+          "Incorrect — NaN is a numeric value, not a name.",
+          "Correct — NaN marks a gap in numeric data."
+        ],
+        "concept": "Missing values",
+        "tags": [
+          "NaN"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-B04",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "understand",
+        "question": "Match each preprocessing step to its purpose.",
+        "options": [
+          "Remove NaN values",
+          "Scale the features",
+          "Extract features from a signal",
+          "Hold back a test set"
+        ],
+        "matchOptions": [
+          "Put measurements on a similar scale",
+          "Get rid of gaps in the data",
+          "Check the model on unseen samples",
+          "Describe a long recording with a few numbers"
+        ],
+        "correctAnswer": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "explanation": "Each step fixes a different problem: gaps, unequal scales, too many raw points, and an honest check of the model.",
+        "concept": "Preprocessing steps",
+        "tags": [
+          "preprocessing"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U7-PRE-I01",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code display?",
+        "code": "x = [4 8 NaN 6];\ngood = x(~isnan(x));\ndisp(mean(good))",
+        "language": "matlab",
+        "options": [
+          "NaN",
+          "4.5",
+          "6",
+          "18"
+        ],
+        "correctAnswer": 2,
+        "explanation": "isnan finds the gap, ~ keeps the other values, and the mean of 4, 8, and 6 is 6.",
+        "optionExplanations": [
+          "Incorrect — the NaN was removed before taking the mean.",
+          "Incorrect — this divides the sum 18 by 4 instead of 3.",
+          "Correct — (4 + 8 + 6)/3 = 6.",
+          "Incorrect — this is the sum, not the mean."
+        ],
+        "concept": "Removing missing values",
+        "tags": [
+          "NaN",
+          "isnan"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-I02",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A column of training data has mean 70 and standard deviation 10. What is the z-score of the value 85?",
+        "correctAnswer": {
+          "value": 1.5,
+          "tolerance": 0.001
+        },
+        "explanation": "z = (85 − 70)/10 = 1.5, so the value is one and a half standard deviations above the mean.",
+        "concept": "z-score",
+        "tags": [
+          "z-score",
+          "scaling"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-I03",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "You have 60 recordings and use 70% of them for training. How many recordings are left for testing?",
+        "correctAnswer": {
+          "value": 18,
+          "tolerance": 0
+        },
+        "explanation": "70% of 60 is 42 for training, which leaves 60 − 42 = 18 for testing.",
+        "concept": "Train/test split",
+        "tags": [
+          "test set"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-I04",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the line so Z holds the z-score of every column of X.",
+        "code": "mu = mean(X);\nsigma = std(X);\nZ = ___;",
+        "language": "matlab",
+        "options": [
+          "X - mu./sigma",
+          "(X - mu)./sigma",
+          "(X + mu)./sigma",
+          "(X - sigma)./mu"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Subtract each column’s mean, then divide element by element by each column’s standard deviation.",
+        "optionExplanations": [
+          "Incorrect — without parentheses only mu is divided by sigma.",
+          "Correct — subtract the mean first, then divide element by element.",
+          "Incorrect — the mean must be subtracted.",
+          "Incorrect — the mean and standard deviation are swapped."
+        ],
+        "concept": "Scaling a matrix",
+        "tags": [
+          "z-score",
+          "element-wise"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U7-PRE-A01",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "Heart rate ranges from about 50 to 150 and body temperature from about 36 to 40. You compare patients by distance without scaling. What happens?",
+        "options": [
+          "Heart rate dominates, and temperature hardly matters",
+          "Temperature dominates, because it is measured more precisely",
+          "Both features matter equally",
+          "The distance cannot be calculated"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Differences in heart rate can be tens of units, while differences in temperature are only a few. Heart rate dominates the distance until both features are scaled.",
+        "optionExplanations": [
+          "Correct — its differences are much larger numbers.",
+          "Incorrect — precision does not affect the distance formula.",
+          "Incorrect — that is only true after scaling.",
+          "Incorrect — MATLAB calculates it, but the result is misleading."
+        ],
+        "concept": "Why scaling matters",
+        "tags": [
+          "scaling",
+          "distance"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-A02",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "X has 6 rows and Y has 6 labels. Row 4 of X has a missing value, so a student runs the line below and starts training. What is wrong?",
+        "code": "X(4,:) = [];",
+        "language": "matlab",
+        "options": [
+          "The line deletes column 4 instead of row 4",
+          "Rows of a matrix can never be deleted",
+          "The matching label Y(4) was not deleted",
+          "X must be sorted first"
+        ],
+        "correctAnswer": 2,
+        "explanation": "X now has 5 rows and Y still has 6 labels, so they no longer match. Y(4) must be deleted too.",
+        "optionExplanations": [
+          "Incorrect — X(4,:) means row 4, all columns.",
+          "Incorrect — assigning [] deletes a row.",
+          "Correct — every sample needs its own label in the same position.",
+          "Incorrect — sorting is not needed to delete a row."
+        ],
+        "concept": "Keeping X and Y lined up",
+        "tags": [
+          "NaN",
+          "labels"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-A03",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "A tiny muscle signal is described by one feature, its peak-to-peak amplitude. What does this code display?",
+        "code": "emg = [0.1 -0.3 0.5 -0.2 0.0];\np2p = max(emg) - min(emg);\nfprintf('%.1f\\n', p2p)",
+        "language": "matlab",
+        "options": [
+          "0.2",
+          "0.5",
+          "-0.3",
+          "0.8"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The largest value is 0.5 and the smallest is −0.3, so the peak-to-peak amplitude is 0.5 − (−0.3) = 0.8.",
+        "optionExplanations": [
+          "Incorrect — this subtracts 0.3 instead of −0.3.",
+          "Incorrect — this is the maximum only.",
+          "Incorrect — this is the minimum only.",
+          "Correct — 0.5 − (−0.3) = 0.8."
+        ],
+        "concept": "Extracting a feature from a signal",
+        "tags": [
+          "feature extraction",
+          "amplitude"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U7-PRE-X01",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A file lists 50 healthy patients in rows 1–50 and 50 patients with a disease in rows 51–100. A student trains on rows 1–70 and tests on rows 71–100. What is the main problem?",
+        "options": [
+          "70 rows is too few to train any model",
+          "The rows were not shuffled, so the test set contains no healthy patients",
+          "The test set should be larger than the training set",
+          "There is no problem, because the split is 70/30"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Training sees 50 healthy and only 20 diseased patients, and the test set has no healthy patients at all. Shuffling the rows with randperm before splitting fixes this.",
+        "optionExplanations": [
+          "Incorrect — small data sets can still train simple models.",
+          "Correct — rows 71–100 are all patients with the disease.",
+          "Incorrect — the training set is normally the larger one.",
+          "Incorrect — the percentages are fine, but the groups are not mixed."
+        ],
+        "concept": "Shuffling before splitting",
+        "tags": [
+          "randperm",
+          "test set"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-PRE-X02",
+        "unit": 7,
+        "topic": "ml-preprocessing",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "evaluate",
+        "question": "Put these steps in the order recommended for preparing recordings for a classifier.",
+        "options": [
+          "Smooth the raw signals to reduce noise",
+          "Extract features from each cleaned signal into a row of X",
+          "Split the rows of X into training and test sets",
+          "Calculate the mean and standard deviation of the training rows",
+          "Scale both sets with those two values"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Clean the signals, turn them into features, split the samples, and then scale using values calculated from the training rows.",
+        "concept": "Preprocessing order",
+        "tags": [
+          "preprocessing"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ]
+  },
+  "iris-classifier": {
+    "beginner": [
+      {
+        "id": "U7-KNN-B01",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What is predicted from the four measurements in the iris data set?",
+        "options": [
+          "The age of the flower",
+          "The species of the flower",
+          "The petal length",
+          "The number of petals"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The label is the species: setosa, versicolor, or virginica.",
+        "optionExplanations": [
+          "Incorrect — age is not part of the data set.",
+          "Correct — it is one of three species.",
+          "Incorrect — petal length is one of the four features.",
+          "Incorrect — petals are not counted in this data set."
+        ],
+        "concept": "The iris data set",
+        "tags": [
+          "iris",
+          "labels"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-B02",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "beginner",
+        "type": "numeric",
+        "cognitiveLevel": "understand",
+        "question": "The iris data set has 3 species with 50 flowers each. How many rows does the feature matrix have?",
+        "correctAnswer": {
+          "value": 150,
+          "tolerance": 0
+        },
+        "explanation": "Each flower is one row, so there are 3 × 50 = 150 rows.",
+        "concept": "The iris data set",
+        "tags": [
+          "iris",
+          "matrix"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-B03",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "understand",
+        "question": "Match each MATLAB command to its job.",
+        "options": [
+          "cvpartition",
+          "fitcknn",
+          "predict",
+          "confusionchart"
+        ],
+        "matchOptions": [
+          "Trains a nearest-neighbor classifier",
+          "Shows correct and incorrect predictions in a table",
+          "Chooses the training and test samples",
+          "Labels new samples with a trained model"
+        ],
+        "correctAnswer": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "explanation": "cvpartition splits, fitcknn trains, predict labels new samples, and confusionchart shows right and wrong answers.",
+        "concept": "Classifier commands",
+        "tags": [
+          "fitcknn",
+          "predict"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-B04",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "In a k-nearest neighbors classifier with k = 3, the three closest training samples vote on the prediction.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. The most common label among the k closest training samples is the prediction.",
+        "optionExplanations": [
+          "Correct — k is the number of neighbors that vote.",
+          "Incorrect — that is exactly what k = 3 means."
+        ],
+        "concept": "k-nearest neighbors",
+        "tags": [
+          "k-NN"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U7-KNN-I01",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "These are the labels of the five nearest neighbors of a new flower. What does the code display?",
+        "code": "votes = [2 3 2 2 3];\ndisp(mode(votes))",
+        "language": "matlab",
+        "options": [
+          "2",
+          "3",
+          "2.4",
+          "5"
+        ],
+        "correctAnswer": 0,
+        "explanation": "mode returns the most common value. Species 2 appears three times.",
+        "optionExplanations": [
+          "Correct — species 2 has three of the five votes.",
+          "Incorrect — species 3 has only two votes.",
+          "Incorrect — this is the mean, which has no meaning for species numbers.",
+          "Incorrect — this is the number of votes."
+        ],
+        "concept": "Majority vote with mode",
+        "tags": [
+          "mode",
+          "k-NN"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-I02",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A new flower has petal length 4 cm and petal width 1 cm. A training flower has petal length 7 cm and petal width 5 cm. What is the distance between them, in cm?",
+        "correctAnswer": {
+          "value": 5,
+          "tolerance": 0.001
+        },
+        "explanation": "The differences are 3 and 4, so the distance is sqrt(3² + 4²) = sqrt(25) = 5.",
+        "concept": "Distance between samples",
+        "tags": [
+          "distance"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-I03",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A classifier labels 43 of 45 test flowers correctly. What is its accuracy in percent, to two decimal places?",
+        "correctAnswer": {
+          "value": 95.56,
+          "tolerance": 0.01
+        },
+        "explanation": "43/45 × 100 = 95.56%.",
+        "concept": "Accuracy",
+        "tags": [
+          "accuracy"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-I04",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Complete the line so that accuracy holds the percentage of correct predictions.",
+        "code": "accuracy = 100*___;",
+        "language": "matlab",
+        "options": [
+          "sum(pred == Ytest)",
+          "mean(pred ~= Ytest)",
+          "max(pred == Ytest)",
+          "mean(pred == Ytest)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "pred == Ytest is true (1) where a prediction is right, so its mean is the fraction correct.",
+        "optionExplanations": [
+          "Incorrect — this counts correct answers without dividing by how many there are.",
+          "Incorrect — this is the fraction that are wrong.",
+          "Incorrect — this is 1 if even a single prediction is right.",
+          "Correct — the mean of true/false values is the fraction that are true."
+        ],
+        "concept": "Accuracy in MATLAB",
+        "tags": [
+          "accuracy",
+          "logical"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-I05",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which line trains a classifier that uses the 5 nearest neighbors?",
+        "options": [
+          "fitcknn(Ytrain, Xtrain, 'NumNeighbors', 5)",
+          "predict(model, Xtest, 5)",
+          "fitcknn(Xtrain, Ytrain, 'NumNeighbors', 5)",
+          "fitcknn(Xtest, Ytest, 'NumNeighbors', 5)"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The training features come first, then the training labels, then the number of neighbors.",
+        "optionExplanations": [
+          "Incorrect — the features must come before the labels.",
+          "Incorrect — predict uses a model that is already trained.",
+          "Correct — features, labels, then the number of neighbors.",
+          "Incorrect — the test set must not be used for training."
+        ],
+        "concept": "Training with fitcknn",
+        "tags": [
+          "fitcknn"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U7-KNN-A01",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A confusion matrix has true species in rows and predictions in columns. The virginica row reads: setosa 0, versicolor 1, virginica 14. What does it say?",
+        "options": [
+          "One versicolor flower was mistaken for virginica",
+          "One virginica flower was mistaken for versicolor",
+          "14 virginica flowers were mistaken for other species",
+          "There were 14 virginica flowers in the test set"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Reading across the virginica row: 15 flowers were truly virginica, 14 were labeled correctly, and 1 was labeled versicolor.",
+        "optionExplanations": [
+          "Incorrect — that would appear in the versicolor row.",
+          "Correct — the row gives the true species and the column gives the prediction.",
+          "Incorrect — 14 is the number labeled correctly.",
+          "Incorrect — the row adds up to 15."
+        ],
+        "concept": "Reading a confusion matrix",
+        "tags": [
+          "confusion matrix"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-A02",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This code should find the 3 flowers closest to a new one, but it picks the wrong neighbors. d holds the distances to every training flower. What is the fix?",
+        "code": "[dsorted, idx] = sort(d, 'descend');\nnearest = idx(1:3);",
+        "language": "matlab",
+        "options": [
+          "Remove 'descend' so the smallest distances come first",
+          "Use dsorted(1:3) instead of idx(1:3)",
+          "Use max(d) instead of sort",
+          "Change 1:3 to 1:1"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The second output of sort gives the positions of the values, smallest first. With 'descend' the code selects the 3 farthest flowers.",
+        "optionExplanations": [
+          "Correct — the nearest neighbors have the smallest distances.",
+          "Incorrect — that returns distances, not the positions of the flowers.",
+          "Incorrect — that returns the largest distance.",
+          "Incorrect — that still picks the farthest flower."
+        ],
+        "concept": "Finding the nearest neighbors",
+        "tags": [
+          "sort",
+          "index"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-A03",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "A 1-nearest-neighbor classifier compares a new petal length with four training flowers. What does this code display?",
+        "code": "X = [1.4 4.8 6.0 1.3];   % petal lengths (cm)\nY = [1 2 3 1];           % species numbers\nnew = 4.5;\n[dmin, i] = min(abs(X - new));\ndisp(Y(i))",
+        "language": "matlab",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0.3"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The distances are 3.1, 0.3, 1.5, and 3.2. The smallest is in position 2, and Y(2) is 2.",
+        "optionExplanations": [
+          "Incorrect — those flowers are more than 3 cm away.",
+          "Correct — 4.8 is the closest petal length, and its label is 2.",
+          "Incorrect — 6.0 is 1.5 cm away, farther than 4.8.",
+          "Incorrect — this is the smallest distance, not the label."
+        ],
+        "concept": "One nearest neighbor",
+        "tags": [
+          "min",
+          "k-NN"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-A04",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "With the same 45 test flowers, a k-NN model reaches 75.56% using the two sepal measurements and 97.78% using the two petal measurements. What is the best conclusion?",
+        "options": [
+          "Sepal measurements contain errors",
+          "Any two features give about the same result",
+          "The model needs more neighbors",
+          "Petal measurements separate these species better"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The petal measurements separate the three species much better, so the choice of features matters.",
+        "optionExplanations": [
+          "Incorrect — lower accuracy does not mean the measurements are wrong.",
+          "Incorrect — the two results differ by more than 20 percentage points.",
+          "Incorrect — the same model was used in both cases.",
+          "Correct — the species overlap less when plotted by petal size."
+        ],
+        "concept": "Choosing features",
+        "tags": [
+          "features",
+          "accuracy"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U7-KNN-X01",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "In a group of 1000 people, 20 have a rare disease. A classifier labels everyone “healthy”. Which statement is correct?",
+        "options": [
+          "Its accuracy is 2%, so the problem is easy to notice",
+          "Its accuracy is 98%, so it is ready for use",
+          "Its accuracy is 98%, but it finds none of the 20 people who are ill",
+          "Its accuracy cannot be calculated"
+        ],
+        "correctAnswer": 2,
+        "explanation": "980 of 1000 labels are right, so the accuracy is 98%, but all 20 people with the disease are missed. The confusion matrix would show this at once.",
+        "optionExplanations": [
+          "Incorrect — the accuracy is 98%.",
+          "Incorrect — it misses every person who has the disease.",
+          "Correct — high accuracy can hide a useless model.",
+          "Incorrect — 980 correct out of 1000 gives 98%."
+        ],
+        "concept": "Accuracy can mislead",
+        "tags": [
+          "accuracy",
+          "confusion matrix"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-X02",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A k-NN classifier with k = 1 scores 100% on the flowers it was trained on. A friend says this proves the model is perfect. What is the best reply?",
+        "options": [
+          "Each training flower is its own nearest neighbor, so check the test set instead",
+          "Correct, 100% cannot be improved",
+          "The score is wrong, because k = 1 can never reach 100%",
+          "Train again on the test set to be sure"
+        ],
+        "correctAnswer": 0,
+        "explanation": "With k = 1, each training flower’s nearest neighbor is itself, so a perfect training score is expected. Only samples the model has not seen show how well it works.",
+        "optionExplanations": [
+          "Correct — a training score with k = 1 says very little.",
+          "Incorrect — that score comes from samples the model already knew.",
+          "Incorrect — it easily can on its own training samples.",
+          "Incorrect — the test set must stay out of training."
+        ],
+        "concept": "Training score versus test score",
+        "tags": [
+          "test set",
+          "k-NN"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
+        ]
+      },
+      {
+        "id": "U7-KNN-X03",
+        "unit": 7,
+        "topic": "iris-classifier",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "evaluate",
+        "question": "Put these steps of a classification project in order.",
+        "options": [
+          "Load the measurements and labels",
+          "Plot the data to see how the groups overlap",
+          "Split the samples into training and test sets",
+          "Train the classifier on the training set",
+          "Predict labels for the test set",
+          "Compare the predictions with the true test labels"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "explanation": "Load and plot the data, split it, train on one part, predict the other part, and then compare the predictions with the true labels.",
+        "concept": "Classification workflow",
+        "tags": [
+          "workflow",
+          "iris"
+        ],
+        "references": [
+          "Unit 7 – Machine Learning Review Chapters"
         ]
       }
     ]
