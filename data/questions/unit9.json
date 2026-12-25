@@ -1,0 +1,2178 @@
+{
+  "circulation-anatomy": {
+    "beginner": [
+      {
+        "id": "U9-ANAT-B01",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which three components make up the cardiovascular system in this lecture?",
+        "options": [
+          "The heart, the systemic circulation, and the pulmonary circulation",
+          "The lungs, the liver, and the heart",
+          "The atria, the ventricles, and the valves",
+          "The heart, the arteries, and the veins"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The lecture divides the cardiovascular system into the heart, the systemic circulation, and the pulmonary circulation.",
+        "optionExplanations": [
+          "Correct — The heart pumps blood through the systemic circulation (to the body) and the pulmonary circulation (to the lungs).",
+          "Incorrect — The lungs are served by the pulmonary circulation, but the liver is not one of the three components.",
+          "Incorrect — These are parts of the heart only; they leave out both circulations.",
+          "Incorrect — Arteries and veins are vessel types within the circulations, not the three top-level components."
+        ],
+        "concept": "Components of the circulation",
+        "tags": [
+          "anatomy",
+          "circulation"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B02",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "The heart has two sides, four chambers, and four valves.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The heart has a left and a right side, four chambers (L-atrium, L-ventricle, R-atrium, R-ventricle), and four valves (mitral, aortic, tricuspid, pulmonary).",
+        "optionExplanations": [
+          "Correct — Left and right sides; left and right atria and ventricles (four chambers); mitral, aortic, tricuspid, and pulmonary valves (four valves).",
+          "Incorrect — Each of those counts is correct: two sides, four chambers, four valves."
+        ],
+        "concept": "Heart structure",
+        "tags": [
+          "heart",
+          "valves"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B03",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which valve lies between the left atrium and the left ventricle?",
+        "options": [
+          "Aortic valve",
+          "Tricuspid valve",
+          "Mitral valve",
+          "Pulmonary valve"
+        ],
+        "correctAnswer": 2,
+        "explanation": "On the left side, blood passes through the mitral valve from the atrium to the ventricle, then through the aortic valve into the aorta.",
+        "optionExplanations": [
+          "Incorrect — The aortic valve sits between the left ventricle and the aorta.",
+          "Incorrect — The tricuspid valve is on the right side, between the right atrium and right ventricle.",
+          "Correct — The mitral (atrioventricular) valve connects the left atrium to the left ventricle.",
+          "Incorrect — The pulmonary valve sits between the right ventricle and the pulmonary artery."
+        ],
+        "concept": "Heart valves",
+        "tags": [
+          "valves",
+          "mitral"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B04",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which chamber receives oxygenated blood returning from the lungs?",
+        "options": [
+          "Right atrium",
+          "Left atrium",
+          "Right ventricle",
+          "Left ventricle"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Oxygenated blood returns from the lungs through the pulmonary veins into the left atrium.",
+        "optionExplanations": [
+          "Incorrect — The right atrium receives deoxygenated blood from the systemic circulation.",
+          "Correct — The left atrium receives blood that was oxygenated during its passage through the lungs.",
+          "Incorrect — The right ventricle pumps deoxygenated blood toward the lungs.",
+          "Incorrect — The left ventricle receives blood from the left atrium and pumps it to the body."
+        ],
+        "concept": "Blood flow through the heart",
+        "tags": [
+          "heart",
+          "oxygenation"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B05",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each heart valve to the two places it separates.",
+        "options": [
+          "Mitral valve",
+          "Aortic valve",
+          "Tricuspid valve",
+          "Pulmonary valve"
+        ],
+        "matchOptions": [
+          "Right atrium and right ventricle",
+          "Left ventricle and aorta",
+          "Right ventricle and pulmonary artery",
+          "Left atrium and left ventricle"
+        ],
+        "correctAnswer": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "explanation": "The mitral and tricuspid valves are atrioventricular valves (atrium to ventricle on the left and right). The aortic and pulmonary valves are semilunar valves at the exits of the left and right ventricles.",
+        "concept": "Heart valves",
+        "tags": [
+          "valves",
+          "matching"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B06",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "ordering",
+        "cognitiveLevel": "understand",
+        "question": "Put these systemic vessels in the order blood meets them after leaving the left ventricle.",
+        "options": [
+          "Aorta",
+          "Arterioles",
+          "Capillaries",
+          "Venules",
+          "Vena cava"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Blood leaves the left ventricle into the aorta, passes through progressively smaller arteries and arterioles to the capillaries, then returns through venules and veins of increasing size to the vena cava.",
+        "concept": "Systemic circulation",
+        "tags": [
+          "systemic",
+          "ordering"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-B07",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which is the largest artery in the body?",
+        "options": [
+          "Pulmonary vein",
+          "Vena cava",
+          "Capillary",
+          "Aorta"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The aorta is the largest artery; the vena cava is the largest vein.",
+        "optionExplanations": [
+          "Incorrect — The pulmonary veins carry blood into the left atrium; they are veins, not arteries.",
+          "Incorrect — The vena cava is the largest vein, not an artery.",
+          "Incorrect — Capillaries are the smallest vessels.",
+          "Correct — The aorta receives blood from the left ventricle and is the largest artery."
+        ],
+        "concept": "Systemic circulation",
+        "tags": [
+          "aorta",
+          "systemic"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U9-ANAT-I01",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "During systole, through which valves does blood leave the ventricles?",
+        "options": [
+          "Mitral and aortic",
+          "Tricuspid and pulmonary",
+          "Mitral and tricuspid",
+          "Aortic and pulmonary"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Systole is contraction: blood exits the left and right ventricles through the aortic and pulmonary valves.",
+        "optionExplanations": [
+          "Incorrect — The mitral valve is a filling valve, so this pair mixes one filling valve with one ejection valve.",
+          "Incorrect — The tricuspid valve is a filling valve, so this pair mixes one filling valve with one ejection valve.",
+          "Incorrect — The mitral and tricuspid valves are the filling valves used in diastole.",
+          "Correct — When the ventricles contract, the aortic valve (left) and pulmonary valve (right) open and blood is ejected."
+        ],
+        "concept": "Valves during the heartbeat",
+        "tags": [
+          "systole",
+          "valves"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I02",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "During diastole the ventricles fill with blood from the atria through the aortic and pulmonary valves.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. In diastole the heart relaxes and the ventricles fill from the atria through the mitral (left) and tricuspid (right) valves.",
+        "optionExplanations": [
+          "Incorrect — The aortic and pulmonary valves are the exit valves of the ventricles.",
+          "Correct — Filling happens through the mitral and tricuspid valves, which connect each atrium to its ventricle."
+        ],
+        "concept": "Valves during the heartbeat",
+        "tags": [
+          "diastole",
+          "valves"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I03",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these compartments hold oxygenated blood? Select all that apply.",
+        "options": [
+          "Pulmonary veins",
+          "Left atrium",
+          "Vena cava",
+          "Pulmonary artery",
+          "Aorta",
+          "Right ventricle"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          4
+        ],
+        "explanation": "Blood is oxygenated in the lungs, then travels through the pulmonary veins, the left atrium, the left ventricle, and the aorta. The vena cava, right ventricle, and pulmonary artery carry blood that has released its oxygen.",
+        "concept": "Oxygenated versus deoxygenated blood",
+        "tags": [
+          "oxygenation",
+          "select-all"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I04",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "ordering",
+        "cognitiveLevel": "apply",
+        "question": "Order the stages of one trip around the loop, starting in the left atrium.",
+        "options": [
+          "Left atrium",
+          "Left ventricle",
+          "Aorta",
+          "Systemic capillaries",
+          "Vena cava",
+          "Right atrium",
+          "Right ventricle",
+          "Pulmonary artery",
+          "Pulmonary capillaries",
+          "Pulmonary veins"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "explanation": "Left heart to the body, back through the vena cava to the right heart, then through the lungs and back to the left atrium by the pulmonary veins.",
+        "concept": "Closed loop of the circulation",
+        "tags": [
+          "closed loop",
+          "ordering"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I05",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which pair are the atrioventricular valves?",
+        "options": [
+          "Mitral and tricuspid",
+          "Aortic and pulmonary",
+          "Mitral and aortic",
+          "Tricuspid and pulmonary"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The atrioventricular valves are the mitral and tricuspid; the semilunar valves are the aortic and pulmonary.",
+        "optionExplanations": [
+          "Correct — The mitral (left) and tricuspid (right) valves lie between an atrium and a ventricle.",
+          "Incorrect — The aortic and pulmonary valves are the semilunar valves at the ventricular exits.",
+          "Incorrect — This pair mixes an atrioventricular valve with a semilunar valve.",
+          "Incorrect — This pair mixes an atrioventricular valve with a semilunar valve."
+        ],
+        "concept": "Heart valves",
+        "tags": [
+          "valves",
+          "atrioventricular"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I06",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "In the simplified closed-loop schematic, what separates the systemic circulation from the pulmonary circulation?",
+        "options": [
+          "The capillaries",
+          "The vena cava",
+          "The left and right sides of the heart",
+          "A valve in the aorta"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The schematic cuts the heart in half and untangles the vessels, producing one closed loop in which the two sides of the heart separate the systemic and pulmonary circulations.",
+        "optionExplanations": [
+          "Incorrect — Capillaries are part of each circulation, not a divider between them.",
+          "Incorrect — The vena cava is a single systemic vessel.",
+          "Correct — Cutting the heart in half leaves the left heart and the right heart as the two points that separate the two circulations.",
+          "Incorrect — One valve does not divide the loop into two circulations."
+        ],
+        "concept": "Simplified schematic of the circulation",
+        "tags": [
+          "closed loop",
+          "schematic"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-I07",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "Where does the blood pick up oxygen?",
+        "options": [
+          "In the right atrium",
+          "In the pulmonary capillaries in the lungs",
+          "In the left ventricle",
+          "In the aorta"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Deoxygenated blood from the right ventricle travels through the pulmonary circulation, and is oxygenated in the lungs before the pulmonary veins return it to the left atrium.",
+        "optionExplanations": [
+          "Incorrect — The right atrium receives blood that has already released its oxygen to the tissues.",
+          "Correct — Blood is oxygenated during its passage through the lungs, in the pulmonary circulation.",
+          "Incorrect — The left ventricle only pumps blood that is already oxygenated.",
+          "Incorrect — The aorta carries oxygenated blood away from the heart; it does not oxygenate it."
+        ],
+        "concept": "Pulmonary circulation",
+        "tags": [
+          "pulmonary",
+          "oxygenation"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U9-ANAT-A01",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "The loop is stored as a cell array, and the index is wrapped with mod. What does this code display?",
+        "code": "loop = {'LA','LV','Aorta','Cap','RA','RV'};\nstart = 2; k = 9;\nidx = mod(start - 1 + k, numel(loop)) + 1;\ndisp(loop{idx})",
+        "language": "matlab",
+        "options": [
+          "LV",
+          "Aorta",
+          "Cap",
+          "RA"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Starting at position 2 and moving 9 steps around a 6-element loop gives mod(10, 6) + 1 = 5, which is RA. Wrapping with mod keeps the index inside the loop.",
+        "optionExplanations": [
+          "Incorrect — idx = 2 would mean a whole number of loops; 9 steps from position 2 is not a multiple of 6.",
+          "Incorrect — Aorta is position 3, but mod(2 - 1 + 9, 6) + 1 is 5.",
+          "Incorrect — Cap is position 4, but mod(2 - 1 + 9, 6) + 1 is 5.",
+          "Correct — mod(2 - 1 + 9, 6) = mod(10, 6) = 4, so idx = 5 and loop{5} is RA."
+        ],
+        "concept": "Wrapping around a closed loop with mod",
+        "tags": [
+          "mod",
+          "cell array",
+          "closed loop"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-A02",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "In the closed-loop model the same flow Q is used for the left heart, the systemic circulation, the right heart, and the pulmonary circulation. Why?",
+        "options": [
+          "The left and right ventricles are the same size",
+          "Blood moves faster in the pulmonary circulation than in the systemic circulation",
+          "The two circulations always have identical resistances",
+          "The circulations are connected in series, so in steady state what one side delivers the other must return, otherwise blood would pile up in one place"
+        ],
+        "correctAnswer": 3,
+        "explanation": "A closed loop in series cannot carry different steady flows in different sections without accumulating blood somewhere, so one flow Q appears in every flow equation.",
+        "optionExplanations": [
+          "Incorrect — Chamber size does not determine the steady-state flow in a series loop.",
+          "Incorrect — The model does not assume different flows in the two circulations.",
+          "Incorrect — The lecture gives different resistances for the two sides; equal flow does not come from equal resistance.",
+          "Correct — Because the loop is closed and the circuits are in series, a persistent mismatch in flow would keep adding blood to one side. The model uses one Q."
+        ],
+        "concept": "Closed loop and conservation of flow",
+        "tags": [
+          "closed loop",
+          "flow"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-A03",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "advanced",
+        "type": "matching",
+        "cognitiveLevel": "analyze",
+        "question": "In the lecture’s “pipes, balloons, and pumps” model, how is each part of the circulation represented?",
+        "options": [
+          "Aorta and large arteries",
+          "Capillaries",
+          "Vena cava",
+          "The heart"
+        ],
+        "matchOptions": [
+          "Pump",
+          "Compliant balloon",
+          "Resistive pipe"
+        ],
+        "correctAnswer": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "explanation": "Large vessels are compliant structures like inflatable balloons, small vessels (arterioles, capillaries, venules) offer resistance like pipes, and the heart is a pump.",
+        "concept": "Pipes, balloons, and pumps",
+        "tags": [
+          "model",
+          "matching"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-A04",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script is meant to count the pulmonary compartments but it errors. What is the problem?",
+        "code": "loop = {'Pulmonary artery','Aorta','Pulmonary vein'};\nisPulm = loop == 'Pulmonary';\ndisp(sum(isPulm))",
+        "language": "matlab",
+        "options": [
+          "== cannot compare a cell array with text; use contains(loop, 'Pulmonary') (or strcmp for exact matches)",
+          "loop must be a numeric array",
+          "sum only works on row vectors of characters",
+          "disp cannot display a sum"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The == operator is not defined for a cell array compared with text. contains(loop, 'Pulmonary') returns [1 0 1], and sum gives 2.",
+        "optionExplanations": [
+          "Correct — Relational operators do not work between a cell array and text. contains(loop, 'Pulmonary') returns a logical array that sum can count.",
+          "Incorrect — Cell arrays are the right way to store text labels of different lengths.",
+          "Incorrect — sum operates on numeric or logical arrays and has no such restriction.",
+          "Incorrect — disp displays numbers without trouble; the error occurs earlier, in the comparison."
+        ],
+        "concept": "Comparing text in cell arrays",
+        "commonMistakes": [
+          "Using == to compare strings or cell arrays of text."
+        ],
+        "tags": [
+          "cell array",
+          "contains",
+          "debugging"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U9-ANAT-X01",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "A red blood cell leaves the right ventricle and travels once around the loop back to the right ventricle. Counting every heart valve it passes through, how many valves does it cross?",
+        "correctAnswer": {
+          "value": 4,
+          "tolerance": 0
+        },
+        "explanation": "Pulmonary valve (out of the right ventricle), mitral valve (left atrium to left ventricle), aortic valve (out of the left ventricle), and tricuspid valve (right atrium to right ventricle): 4 valves.",
+        "concept": "Valves along the closed loop",
+        "tags": [
+          "valves",
+          "closed loop"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-X02",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A classmate says, “Arterioles, capillaries, and venules are tiny, so the model can ignore the pressure drop across them.” How should you respond?",
+        "options": [
+          "Agree; tiny vessels hold no blood",
+          "Agree; the aorta alone sets the flow",
+          "Disagree; the small vessels offer significant resistance, and the pressure drop across them is what drives flow from the arteries to the veins",
+          "Agree; pressure only changes in the heart"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The lecture models small vessels as resistances because they produce a significant pressure drop between inlet and outlet. Ignoring it would remove the relationship that links flow to pressure.",
+        "optionExplanations": [
+          "Incorrect — Volume is not the issue; the point is that small vessels resist flow.",
+          "Incorrect — The aorta is a compliant vessel in the model and does not set the flow alone.",
+          "Correct — Small vessels offer significant resistance, like a plumbing pipe, so the inlet pressure is higher than the outlet pressure and flow follows that difference.",
+          "Incorrect — Pressure also falls along the vessels; the heart is not the only place it changes."
+        ],
+        "concept": "Role of small vessels",
+        "tags": [
+          "resistance",
+          "model"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-ANAT-X03",
+        "unit": 9,
+        "topic": "circulation-anatomy",
+        "difficulty": "expert",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "The loop has 16 compartments numbered 1 to 16, and blood in compartment 16 moves to compartment 1. Write one statement that uses mod to store the next compartment after number 16 in nxt.",
+        "acceptableAnswers": [
+          "nxt = mod(16, 16) + 1;",
+          "nxt = mod(16,16)+1;",
+          "nxt = 1 + mod(16, 16);",
+          "nxt = mod(16, 16) + 1",
+          "nxt = mod(16 + 1 - 1, 16) + 1;",
+          "nxt = 1 + mod(16, 16)",
+          "nxt = mod(16 + 1 - 1, 16) + 1"
+        ],
+        "correctAnswer": "nxt = mod(16, 16) + 1;",
+        "explanation": "mod(16, 16) is 0, and adding 1 gives 1, so the index wraps from the last compartment back to the first.",
+        "concept": "Wrapping around a closed loop with mod",
+        "tags": [
+          "mod",
+          "closed loop"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ]
+  },
+  "vessel-models": {
+    "beginner": [
+      {
+        "id": "U9-VESS-B01",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which vessels does the model treat as compliant “balloons”?",
+        "options": [
+          "Arterioles, capillaries, and venules",
+          "The aorta, large arteries and veins, the vena cava, and the pulmonary artery and veins",
+          "Only the capillaries",
+          "Only the heart valves"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Large vessels expand as pressure rises and are modeled as compliant balloons; small vessels resist flow and are modeled as resistive pipes.",
+        "optionExplanations": [
+          "Incorrect — Those small vessels are modeled as resistances.",
+          "Correct — The volume of large vessels increases as pressure increases, so they are modeled as compliant structures.",
+          "Incorrect — Capillaries are small vessels and offer resistance to flow.",
+          "Incorrect — Valves are not vessels, and they are not modeled as balloons."
+        ],
+        "concept": "Pipes versus balloons",
+        "tags": [
+          "compliance",
+          "model"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B02",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Arterioles, capillaries, and venules are modeled as resistances, with a pressure drop between their inlet and outlet.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Small vessels are treated like pipes: pressure falls between the inlet and the outlet.",
+        "optionExplanations": [
+          "Correct — The small vessels offer significant resistance to flow, like a plumbing pipe.",
+          "Incorrect — The lecture models these vessels as pipes with resistance."
+        ],
+        "concept": "Pipes versus balloons",
+        "tags": [
+          "resistance",
+          "model"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B03",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "In the equation V = V0 + C·P, what does C represent?",
+        "options": [
+          "The total blood volume",
+          "The resistance of the vessel",
+          "The residual volume at zero pressure",
+          "The slope of the volume–pressure line, called compliance"
+        ],
+        "correctAnswer": 3,
+        "explanation": "C, the slope, is the compliance. V0, the intercept, is the residual volume at P = 0.",
+        "optionExplanations": [
+          "Incorrect — The total blood volume is a separate quantity, Vtotal.",
+          "Incorrect — Resistance appears in the flow equation, not in the volume–pressure line.",
+          "Incorrect — That is V0, the intercept.",
+          "Correct — C is the slope of the V-versus-P line: the volume gained per mmHg of pressure."
+        ],
+        "concept": "Compliance",
+        "tags": [
+          "compliance",
+          "V = V0 + CP"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B04",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "In V = V0 + C·P, what does V0 represent?",
+        "options": [
+          "The residual volume when pressure is 0",
+          "The flow rate",
+          "The slope of the line",
+          "The pressure at zero volume"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The intercept V0 is the residual volume when the pressure is zero.",
+        "optionExplanations": [
+          "Correct — V0 is the intercept of the line: the volume remaining when P = 0.",
+          "Incorrect — Flow is a separate unknown, Q.",
+          "Incorrect — The slope is C, the compliance.",
+          "Incorrect — V0 is a volume, not a pressure."
+        ],
+        "concept": "Residual volume",
+        "tags": [
+          "compliance",
+          "V = V0 + CP"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B05",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which units does the lecture use for resistance to flow?",
+        "options": [
+          "L/min",
+          "mmHg·L",
+          "L/mmHg",
+          "mmHg/(L/min)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "From Q = ΔP / R, resistance is R = ΔP / Q, expressed in mmHg/(L/min).",
+        "optionExplanations": [
+          "Incorrect — L/min is the unit of flow Q.",
+          "Incorrect — This is not the unit of a pressure difference divided by a flow.",
+          "Incorrect — L/mmHg is the unit of compliance.",
+          "Correct — Resistance is pressure difference divided by flow, so its unit is mmHg per (L/min)."
+        ],
+        "concept": "Units of resistance",
+        "tags": [
+          "resistance",
+          "units"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B06",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each symbol from the model to its meaning.",
+        "options": [
+          "Csa",
+          "Vsao",
+          "Rs",
+          "KL"
+        ],
+        "matchOptions": [
+          "Left heart pump coefficient",
+          "Systemic resistance",
+          "Compliance of the systemic arteries",
+          "Residual volume of the systemic arteries"
+        ],
+        "correctAnswer": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "explanation": "C is compliance, V with a trailing o is residual volume, R is resistance (s for systemic), and K is a heart pump coefficient (L for left).",
+        "concept": "Notation of the model",
+        "tags": [
+          "notation",
+          "matching"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B07",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "Poiseuille’s law gives R = 8nL / (πr⁴), so resistance increases with vessel length and decreases as the radius increases.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Longer vessels and thicker blood increase resistance; wider vessels reduce it sharply because of the r⁴ dependence.",
+        "optionExplanations": [
+          "Correct — R is proportional to length L and falls steeply as r grows, since r appears to the fourth power.",
+          "Incorrect — L is in the numerator and r⁴ is in the denominator, so the statement is correct."
+        ],
+        "concept": "Poiseuille’s law",
+        "tags": [
+          "Poiseuille",
+          "resistance"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-B08",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "How is the heart represented in the model?",
+        "options": [
+          "A compliant balloon",
+          "A resistive pipe",
+          "A pump",
+          "A valve only"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The model is a system of pipes (small vessels), balloons (large vessels), and pumps (the left and right heart).",
+        "optionExplanations": [
+          "Incorrect — Balloons represent large vessels.",
+          "Incorrect — Pipes represent small vessels.",
+          "Correct — The model treats the heart as a pump that moves blood from veins to arteries.",
+          "Incorrect — The model does not reduce the heart to valves."
+        ],
+        "concept": "Pipes, balloons, and pumps",
+        "tags": [
+          "model",
+          "pump"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U9-VESS-I01",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A fit of a patient’s systemic-artery data gives Vsao = 0.70 L and Csa = 0.0125 L/mmHg. Using V = V0 + C·P, what volume (in L) does the model predict at P = 120 mmHg?",
+        "correctAnswer": {
+          "value": 2.2,
+          "tolerance": 0.005
+        },
+        "explanation": "V = 0.70 + 0.0125 × 120 = 0.70 + 1.50 = 2.20 L.",
+        "concept": "Using V = V0 + CP",
+        "tags": [
+          "compliance",
+          "prediction"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I02",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which value completes the call so p(1) is the compliance and p(2) is the residual volume?",
+        "code": "p = polyfit(Psa, Vsa, ___);\nCsa  = p(1);\nVsao = p(2);",
+        "language": "matlab",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "length(Psa)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A degree-1 polyfit returns the slope first and the intercept second, matching V = V0 + C·P.",
+        "optionExplanations": [
+          "Incorrect — Degree 0 fits a constant, so there would be no slope.",
+          "Correct — Degree 1 fits a straight line; polyfit returns [slope intercept].",
+          "Incorrect — Degree 2 returns three coefficients of a parabola, so p(1) would not be a slope.",
+          "Incorrect — That degree would force a polynomial through every point and does not give a linear model."
+        ],
+        "concept": "Fitting V versus P with polyfit",
+        "commonMistakes": [
+          "Reading the intercept as p(1); polyfit lists the highest power first."
+        ],
+        "tags": [
+          "polyfit",
+          "linear fit"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I03",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A patient’s systemic arterial pressure is 105 mmHg, the systemic venous pressure is 3 mmHg, and Rs = 20 mmHg/(L/min). Using Q = (Psa − Psv) / Rs, find Q in L/min.",
+        "correctAnswer": {
+          "value": 5.1,
+          "tolerance": 0.01
+        },
+        "explanation": "Q = (105 − 3) / 20 = 102 / 20 = 5.1 L/min.",
+        "concept": "Flow through the systemic side (Eq. 5)",
+        "tags": [
+          "flow",
+          "resistance"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I04",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A practice patient’s right-heart diastolic compliance is 0.045 L/mmHg and the heart rate is F = 64 beats/min. Using KR = F · Cdiastole,R, find KR in L/min/mmHg.",
+        "correctAnswer": {
+          "value": 2.88,
+          "tolerance": 0.01
+        },
+        "explanation": "KR = 64 × 0.045 = 2.88 L/min/mmHg.",
+        "concept": "Pump coefficient (Eq. 8)",
+        "tags": [
+          "heart pump",
+          "KR"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I05",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "In a patient’s pulmonary circulation Ppa = 18 mmHg, Ppv = 6 mmHg, and Rp = 2.0 mmHg/(L/min). Find Q in L/min using Eq. 6.",
+        "correctAnswer": {
+          "value": 6,
+          "tolerance": 0.02
+        },
+        "explanation": "Q = (18 − 6) / 2.0 = 6.0 L/min.",
+        "concept": "Flow through the pulmonary side (Eq. 6)",
+        "tags": [
+          "flow",
+          "resistance"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I06",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "The table gives the single-vessel resistance, and the number of vessels N, for each vessel type. How is the total systemic resistance Rs calculated?",
+        "options": [
+          "Add all the single-vessel resistances",
+          "Divide each single-vessel resistance by its N, then add the results",
+          "Multiply each single-vessel resistance by its N, then add",
+          "Divide the sum of single-vessel resistances by the total number of vessels"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Same-order vessels are in parallel, so each type contributes R/N. Different orders are connected in series, so the contributions are summed.",
+        "optionExplanations": [
+          "Incorrect — That ignores that thousands to billions of identical vessels share the flow in parallel.",
+          "Correct — Identical vessels of one order are in parallel (divide by N), and the different orders are in series (add).",
+          "Incorrect — Multiplying by N would make parallel vessels harder to flow through, the opposite of the effect.",
+          "Incorrect — This mixes the parallel and series effects and gives a meaningless value."
+        ],
+        "concept": "Series and parallel resistance",
+        "tags": [
+          "resistance",
+          "parallel",
+          "series"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I07",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "If a vessel’s radius is cut in half and nothing else changes, by what factor does its resistance (Poiseuille’s law) change?",
+        "correctAnswer": {
+          "value": 16,
+          "tolerance": 0.01
+        },
+        "explanation": "R ∝ 1/r⁴. With r halved, (1/2)⁻⁴ = 16, so resistance rises sixteen-fold.",
+        "concept": "Poiseuille’s law",
+        "tags": [
+          "Poiseuille",
+          "radius"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I08",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write one statement that stores the left heart pump coefficient KL (heart rate 64 beats/min, Cdiastole,L = 0.020 L/mmHg) in a variable named KL, as the product of the two numbers.",
+        "acceptableAnswers": [
+          "KL = 64*0.02;",
+          "KL = 64 * 0.02;",
+          "KL = 0.02*64;",
+          "KL = 0.02 * 64;",
+          "KL=64*0.02;",
+          "KL = 64*0.02",
+          "KL = 64*0.020;",
+          "KL = 64*0.020",
+          "KL = 0.020*64;",
+          "KL = 0.020*64",
+          "KL = 0.02*64",
+          "KL = 64*.02;",
+          "KL = 64*.02",
+          "KL = .02*64;",
+          "KL = .02*64",
+          "KL = 64*.020;",
+          "KL = 64*.020",
+          "KL = .020*64;",
+          "KL = .020*64"
+        ],
+        "correctAnswer": "KL = 64*0.02;",
+        "explanation": "KL = F · Cdiastole,L = 64 × 0.020 = 1.28 L/min/mmHg.",
+        "concept": "Pump coefficient (Eq. 7)",
+        "tags": [
+          "heart pump",
+          "KL"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-I09",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Many capillaries in parallel have a larger total resistance than a single capillary.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. RC = Rcap / NC: with billions of capillaries in parallel, the total is far smaller than one capillary’s resistance.",
+        "optionExplanations": [
+          "Incorrect — More parallel paths make it easier, not harder, for blood to flow.",
+          "Correct — Flow splits among the parallel capillaries, so their total resistance is the single-capillary resistance divided by their number."
+        ],
+        "concept": "Parallel resistance",
+        "tags": [
+          "parallel",
+          "capillaries"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U9-VESS-A01",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What does this code print?",
+        "code": "p = polyfit([0 10 20], [1 1.5 2], 1);\nfprintf('%.2f %.1f\\n', p);",
+        "language": "matlab",
+        "options": [
+          "1.0 0.05",
+          "0.05 1.0",
+          "0.50 1.0",
+          "0.05 0.5"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The data are exactly linear with slope 0.5/10 = 0.05 and intercept 1.",
+        "optionExplanations": [
+          "Incorrect — polyfit lists the slope first, then the intercept, so the order is reversed.",
+          "Correct — The points lie on V = 1 + 0.05 P, so p = [0.05 1], printed as 0.05 and 1.0.",
+          "Incorrect — The slope is 0.5 per 10 units, which is 0.05 per unit, not 0.50.",
+          "Incorrect — The intercept is 1 (the value at P = 0), not 0.5."
+        ],
+        "concept": "polyfit output order",
+        "tags": [
+          "polyfit",
+          "output-prediction"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-A02",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A practice patient’s fitted systemic-vein compliance is Csv ≈ 1.38 L/mmHg and the systemic-artery compliance is Csa ≈ 0.0124 L/mmHg. About how many times larger is Csv than Csa?",
+        "correctAnswer": {
+          "value": 111,
+          "tolerance": 2
+        },
+        "explanation": "1.38 / 0.0124 ≈ 111. Veins hold far more additional volume per mmHg than arteries, which is why most of the blood volume sits on the venous side.",
+        "concept": "Comparing compliances",
+        "tags": [
+          "compliance",
+          "veins",
+          "arteries"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-A03",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "In a pulmonary-artery data set the volume at 16 mmHg (0.22 L) is slightly lower than at 12 mmHg (0.23 L), although the trend is upward overall. What does a least-squares linear fit do with this?",
+        "options": [
+          "The fit fails because the data must increase at every step",
+          "polyfit returns NaN for data that are not monotonic",
+          "The line balances all points by minimizing the sum of squared vertical errors, so it passes near the data without hitting every point, and its slope stays positive",
+          "The point must always be deleted before fitting"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A degree-1 fit does not interpolate: it minimizes the total squared residual, so a single out-of-order point only nudges the line.",
+        "optionExplanations": [
+          "Incorrect — polyfit does not require strictly increasing data.",
+          "Incorrect — polyfit returns numbers for any numeric data of sufficient length.",
+          "Correct — Least squares finds the single best-fit line for all the points; a noisy point pulls the line a little but does not stop the fit.",
+          "Incorrect — Removing data requires a reason; a small scatter is normal in measurements."
+        ],
+        "concept": "Least-squares fitting",
+        "tags": [
+          "polyfit",
+          "least squares"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-A04",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script is meant to compute the resistance of a single arteriole in g/(cm⁴·s), which should be about 5.5 × 10⁹. What is wrong?",
+        "code": "n = 0.03; L = 0.15; r = 0.0012;\nR = 8*n*L/pi*r^4;",
+        "language": "matlab",
+        "options": [
+          "The denominator needs parentheses: 8*n*L/pi*r^4 divides by pi and then multiplies by r^4; it should be 8*n*L/(pi*r^4)",
+          "r^4 should be r*4",
+          "L and n must be swapped",
+          "pi is not defined in MATLAB"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Write 8*n*L/(pi*r^4). Without the parentheses, r^4 ends up in the numerator.",
+        "optionExplanations": [
+          "Correct — Operators of equal precedence evaluate left to right, so this multiplies by r^4 instead of dividing, giving a tiny value (about 2e-14).",
+          "Incorrect — r^4 is r to the fourth power, which is what Poiseuille’s law needs.",
+          "Incorrect — Swapping n and L would not change a product in the numerator.",
+          "Incorrect — pi is a built-in constant in MATLAB."
+        ],
+        "concept": "Operator precedence in Poiseuille’s law",
+        "commonMistakes": [
+          "Forgetting parentheses around a multi-term denominator."
+        ],
+        "tags": [
+          "precedence",
+          "debugging",
+          "Poiseuille"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-A05",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "Here n, L, and r are 1×7 row vectors, one entry per vessel type. This line errors. What is the fix?",
+        "code": "R = 8*n*L/(pi*r^4);",
+        "language": "matlab",
+        "options": [
+          "Replace pi with 3",
+          "Convert each vector to a scalar with sum",
+          "Use element-wise operators: R = 8*n.*L./(pi*r.^4);",
+          "Transpose only r"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Without the dots, * and ^ are matrix operations, which are undefined for two 1×7 vectors. The element-wise form calculates one resistance per vessel type.",
+        "optionExplanations": [
+          "Incorrect — Changing pi to 3 would give an inaccurate result and not fix the dimension error.",
+          "Incorrect — That would lose the per-vessel-type values.",
+          "Correct — .* , ./ and .^ apply the formula to each vessel type separately and return a 1×7 vector.",
+          "Incorrect — Transposing r alone still leaves a matrix-multiply and a matrix power."
+        ],
+        "concept": "Element-wise operators",
+        "commonMistakes": [
+          "Using * and ^ where .* and .^ are needed."
+        ],
+        "tags": [
+          "element-wise",
+          "debugging"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-A06",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "Three vessel orders are in series. Their single-vessel resistances and vessel counts are (6000, N = 3000), (900, N = 300), and (2000, N = 1000), all in mmHg/(L/min). What is the total resistance of the three orders?",
+        "correctAnswer": {
+          "value": 7,
+          "tolerance": 0.01
+        },
+        "explanation": "Each order contributes R/N: 6000/3000 = 2, 900/300 = 3, 2000/1000 = 2. In series they add: 2 + 3 + 2 = 7 mmHg/(L/min).",
+        "concept": "Series and parallel resistance",
+        "tags": [
+          "series",
+          "parallel",
+          "resistance"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U9-VESS-X01",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "Exposure to a drug shrinks every capillary radius by 10% (r becomes 0.9 r), with no change in length, viscosity, or number of capillaries. By what factor does the total capillary resistance RC change?",
+        "correctAnswer": {
+          "value": 1.524,
+          "tolerance": 0.005
+        },
+        "explanation": "R ∝ 1/r⁴, so the factor is (1/0.9)⁴ ≈ 1.524: a 10% narrowing raises the capillary resistance by about 52%.",
+        "concept": "Sensitivity to radius",
+        "tags": [
+          "Poiseuille",
+          "sensitivity"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-X02",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A student proposes modeling the aorta as a rigid pipe with a resistance, not as a compliant balloon. What is the most important thing this would lose?",
+        "options": [
+          "The aorta’s length",
+          "The ability to represent how the volume stored in the vessel depends on its pressure, which the model needs for the volume equations and for conservation of blood volume",
+          "The viscosity of blood",
+          "The number of heart valves"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Large vessels store blood in proportion to their pressure. The model uses those volumes in the conservation equation Vtotal = Vsa + Vsv + Vpa + Vpv.",
+        "optionExplanations": [
+          "Incorrect — Length would not be modeled either way; the key loss is the volume–pressure relation.",
+          "Correct — The volume–pressure line V = V0 + C·P links each large vessel’s volume to its pressure. Without it the model could not track where the blood volume sits.",
+          "Incorrect — Viscosity enters the resistance of small vessels and is unaffected by this choice.",
+          "Incorrect — The valves are not part of this vessel choice."
+        ],
+        "concept": "Choosing a model for a vessel",
+        "tags": [
+          "compliance",
+          "model"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-VESS-X03",
+        "unit": 9,
+        "topic": "vessel-models",
+        "difficulty": "expert",
+        "type": "select-all",
+        "cognitiveLevel": "evaluate",
+        "question": "Which statements about the heart pump equations are consistent with the lecture? Select all that apply.",
+        "options": [
+          "Q = KL·Ppv: the left heart’s output depends on the pressure in the pulmonary veins that supply it",
+          "Doubling the heart rate F, with the diastolic compliance fixed, doubles KL",
+          "Q = KR·Psv: the right heart is supplied by the systemic arteries",
+          "KL is a constant unrelated to heart rate",
+          "With the same heart rate, KR is larger than KL when the right heart’s diastolic compliance is larger than the left’s"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          4
+        ],
+        "explanation": "KL = F·Cdiastole,L and KR = F·Cdiastole,R. The left heart is supplied by the pulmonary veins and the right heart by the systemic veins, not the arteries. At the same heart rate, the heart side with the larger diastolic compliance has the larger pump coefficient.",
+        "concept": "The heart as a pump (Eqs. 7 and 8)",
+        "tags": [
+          "heart pump",
+          "select-all"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ]
+  },
+  "solving-the-model": {
+    "beginner": [
+      {
+        "id": "U9-SOLV-B01",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "How many unknown variables does the cardiovascular model have?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "4"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The unknowns are Psa, Psv, Ppa, Ppv, Vsa, Vsv, Vpa, Vpv, and Q.",
+        "optionExplanations": [
+          "Incorrect — Eight equations are written from the physiology, but there are nine unknowns, which is why a ninth equation is needed.",
+          "Correct — Four pressures, four volumes, and the flow Q make nine unknowns.",
+          "Incorrect — The model has no tenth unknown.",
+          "Incorrect — Four is only the number of pressures (or of volumes)."
+        ],
+        "concept": "Unknowns of the model",
+        "tags": [
+          "unknowns",
+          "system of equations"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B02",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which equation supplies the ninth equation of the model?",
+        "options": [
+          "Q = KL·Ppv",
+          "Vsa = Vsao + Csa·Psa",
+          "Poiseuille’s law",
+          "Conservation of blood volume: Vtotal = Vsa + Vsv + Vpa + Vpv"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Eight equations come from the volume–pressure lines, the flow equations, and the pump equations. Conservation of blood volume is the ninth.",
+        "optionExplanations": [
+          "Incorrect — Q = KL·Ppv is one of the first eight equations.",
+          "Incorrect — That is one of the volume–pressure equations among the first eight.",
+          "Incorrect — Poiseuille’s law is used to estimate Rs, not as an equation of the system.",
+          "Correct — Blood volume is conserved (unless the subject is bleeding), so the four volumes must add up to Vtotal."
+        ],
+        "concept": "Conservation of blood volume (Eq. 9)",
+        "tags": [
+          "conservation",
+          "system of equations"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B03",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "In the lecture’s unknown vector X = [Vsa; Vsv; Vpa; Vpv; Q; Psa; Psv; Ppa; Ppv], the fifth entry X(5) is the cardiac flow Q.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The order of the columns of A fixes the order of X: Vsa, Vsv, Vpa, Vpv, Q, Psa, Psv, Ppa, Ppv.",
+        "optionExplanations": [
+          "Correct — Four volumes come first, then Q, then four pressures.",
+          "Incorrect — Counting down the list, the fifth entry is Q."
+        ],
+        "concept": "Unknown vector",
+        "tags": [
+          "X vector"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B04",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which MATLAB operator solves the linear system A*X = B for X?",
+        "options": [
+          "A*B",
+          "A\\B",
+          "A.*B",
+          "A'*B"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Use X = A\\B (or inv(A)*B, which is less preferred). This is the method from the earlier module on linear systems.",
+        "optionExplanations": [
+          "Incorrect — That multiplies the matrices; it does not solve for X.",
+          "Correct — The backslash operator performs a left division and solves A*X = B.",
+          "Incorrect — That is element-wise multiplication.",
+          "Incorrect — That multiplies the transpose of A by B."
+        ],
+        "concept": "Solving A*X = B",
+        "tags": [
+          "backslash",
+          "linear systems"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B05",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "ordering",
+        "cognitiveLevel": "understand",
+        "question": "Order the steps for building and solving the cardiovascular model.",
+        "options": [
+          "Fit the V-versus-P data to get each V0 and C",
+          "Compute the resistance Rs and the pump coefficients KL and KR",
+          "Write the nine equations with the unknowns on the left",
+          "Assemble the matrix A and the vector B",
+          "Solve A*X = B in MATLAB"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "First collect the parameters, then arrange the equations in standard form, put them into matrix form, and solve.",
+        "concept": "Workflow for the model",
+        "tags": [
+          "workflow",
+          "ordering"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B06",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What is the size of the coefficient matrix A?",
+        "options": [
+          "9 × 1",
+          "8 × 9",
+          "9 × 9",
+          "9 × 8"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A has one row per equation and one column per unknown: 9 × 9. B and X are 9 × 1.",
+        "optionExplanations": [
+          "Incorrect — That is the size of B and X.",
+          "Incorrect — Eight rows would leave the system one equation short.",
+          "Correct — Nine equations in nine unknowns give a 9 × 9 square matrix.",
+          "Incorrect — There are nine unknowns, so A has nine columns."
+        ],
+        "concept": "Matrix form",
+        "tags": [
+          "matrix",
+          "size"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B07",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "The model conserves blood volume, which holds unless the subject is bleeding.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The total blood volume Vtotal is a fixed parameter of the model, as long as no blood is lost.",
+        "optionExplanations": [
+          "Correct — Vtotal stays constant in the model, assuming no blood is lost.",
+          "Incorrect — The lecture states that volume is conserved unless the subject is bleeding."
+        ],
+        "concept": "Conservation of blood volume",
+        "tags": [
+          "conservation"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-B08",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which of these quantities is a known parameter, not an unknown, when the model is solved?",
+        "options": [
+          "Psa",
+          "Q",
+          "Vpv",
+          "Rs"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The unknowns are four pressures, four volumes, and Q. Rs, Rp, KL, KR, the V0 and C values, and Vtotal are parameters.",
+        "optionExplanations": [
+          "Incorrect — The systemic arterial pressure is one of the four unknown pressures.",
+          "Incorrect — The cardiac flow Q is one of the nine unknowns.",
+          "Incorrect — The pulmonary vein volume is one of the four unknown volumes.",
+          "Correct — Rs is computed beforehand from vessel dimensions, so it is known when the system is solved."
+        ],
+        "concept": "Unknowns versus parameters",
+        "tags": [
+          "parameters",
+          "unknowns"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U9-SOLV-I01",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which line completes the script so X holds the solution of the system?",
+        "code": "A = [2 1; 1 -1];\nB = [5; 1];\nX = ___;",
+        "language": "matlab",
+        "options": [
+          "A*B",
+          "B\\A",
+          "A\\B",
+          "A.\\B"
+        ],
+        "correctAnswer": 2,
+        "explanation": "X = A\\B returns [2; 1], since 2(2) + 1 = 5 and 2 − 1 = 1.",
+        "optionExplanations": [
+          "Incorrect — That multiplies A and B and does not solve for X.",
+          "Incorrect — B\\A reverses the roles and is also not conformable here (B is 2×1, A is 2×2).",
+          "Correct — A\\B solves A*X = B.",
+          "Incorrect — That is element-wise left division, not a system solve."
+        ],
+        "concept": "Backslash operator",
+        "tags": [
+          "backslash",
+          "code-completion"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I02",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "The unknown vector is [Vsa Vsv Vpa Vpv Q Psa Psv Ppa Ppv]. Which row of A represents Rs·Q − Psa + Psv = 0?",
+        "options": [
+          "[0 0 0 0 Rs -1 1 0 0]",
+          "[0 0 0 0 -1 1 Rs 0 0]",
+          "[1 0 0 0 0 -Csa 0 0 0]",
+          "[0 0 0 0 Rs 1 -1 0 0]"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Place each coefficient in the column of its variable: Q is column 5, Psa is column 6, and Psv is column 7.",
+        "optionExplanations": [
+          "Correct — The coefficient of Q is Rs, of Psa is −1, and of Psv is +1; every other entry is 0.",
+          "Incorrect — The coefficients are in the wrong columns: Rs belongs in the Q column, not in the Psv column.",
+          "Incorrect — That row represents Vsa − Csa·Psa = Vsao.",
+          "Incorrect — The signs of the two pressures are reversed; this row represents Rs·Q + Psa − Psv = 0."
+        ],
+        "concept": "Building rows of A",
+        "tags": [
+          "matrix A",
+          "coefficients"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I03",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Substituting the volume–pressure lines into the volume balance leaves a reduced model with the unknown order [Psa Psv Ppa Ppv Q]. Which row of its 5 × 5 matrix represents Q − KL·Ppv = 0?",
+        "options": [
+          "[1 -1 0 0 -Rs]",
+          "[0 -KR 0 0 1]",
+          "[0 0 0 -KL 1]",
+          "[0 0 1 -1 -Rp]"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The left heart is supplied by the pulmonary veins, so Ppv (column 4 in this order) has coefficient −KL and Q (column 5) has coefficient 1.",
+        "optionExplanations": [
+          "Incorrect — This is the systemic flow equation Psa − Psv − Rs·Q = 0.",
+          "Incorrect — This is the right-heart equation Q − KR·Psv = 0.",
+          "Correct — Ppv (column 4) has coefficient −KL and Q (column 5) has coefficient 1.",
+          "Incorrect — This is the pulmonary flow equation Ppa − Ppv − Rp·Q = 0."
+        ],
+        "concept": "Building rows of A",
+        "tags": [
+          "matrix A",
+          "coefficients"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I04",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "A solution has Vsa = 1.70 L, Vsv = 2.95 L, and Vpa = 0.22 L. With Vtotal = 5.2 L, what must Vpv be (in L)?",
+        "correctAnswer": {
+          "value": 0.33,
+          "tolerance": 0.005
+        },
+        "explanation": "Vpv = 5.2 − (1.70 + 2.95 + 0.22) = 5.2 − 4.87 = 0.33 L.",
+        "concept": "Conservation of blood volume",
+        "tags": [
+          "conservation",
+          "checking"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I05",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which checks can confirm that a computed solution X is consistent with the model? Select all that apply.",
+        "options": [
+          "norm(A*X - B) is essentially zero",
+          "sum(X(1:4)) equals Vtotal",
+          "(X(6) - X(7))/Rs equals X(5)",
+          "X(5) equals X(1)",
+          "X(7) equals Vtotal"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "A correct X satisfies every equation, so the residual of A*X − B is near zero, the four volumes add up to Vtotal, and the flow computed from the systemic equation matches Q. Q and Vsa are unrelated quantities with different units, as are Psv and Vtotal.",
+        "concept": "Checking the solution",
+        "tags": [
+          "checking",
+          "select-all"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I06",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For a heart rate of F = 60 beats/min and Cdiastole,L = 0.022 L/mmHg, what is KL in L/min/mmHg?",
+        "correctAnswer": {
+          "value": 1.32,
+          "tolerance": 0.005
+        },
+        "explanation": "KL = 60 × 0.022 = 1.32 L/min/mmHg.",
+        "concept": "Pump coefficient",
+        "tags": [
+          "heart pump",
+          "KL"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I07",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write MATLAB statements that define A = [2 1; 1 -1] and B = [5; 1] and then store the solution of A*X = B in X, all on one line.",
+        "acceptableAnswers": [
+          "A = [2 1; 1 -1]; B = [5; 1]; X = A\\B;",
+          "A = [2 1;1 -1]; B = [5;1]; X = A\\B;",
+          "A=[2 1;1 -1]; B=[5;1]; X=A\\B;",
+          "A = [2 1; 1 -1]; B = [5; 1]; X = A\\B",
+          "A = [2 1; 1 -1]; B = [5; 1]; X = inv(A)*B;",
+          "A = [2 1; 1 -1]; B = [5; 1]; X = inv(A)*B",
+          "A = [2 1; 1 -1]; B = [5; 1]; X = mldivide(A,B);",
+          "A = [2 1; 1 -1]; B = [5; 1]; X = mldivide(A,B)",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = A\\B;",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = A\\B",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = inv(A)*B;",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = inv(A)*B",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = mldivide(A,B);",
+          "A = [2, 1; 1, -1]; B = [5; 1]; X = mldivide(A,B)"
+        ],
+        "correctAnswer": "A = [2 1; 1 -1]; B = [5; 1]; X = A\\B;",
+        "explanation": "The backslash operator solves the system; here X = [2; 1].",
+        "concept": "Solving A*X = B",
+        "tags": [
+          "backslash",
+          "code-entry"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-I08",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "intermediate",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The unknown vector X contains the parameters Rs and Rp.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. Rs, Rp, KL, KR, the V0 values, the C values, and Vtotal are all known. The nine unknowns are the volumes, the flow, and the pressures.",
+        "optionExplanations": [
+          "Incorrect — Rs and Rp are computed beforehand, so they are known when the system is solved.",
+          "Correct — Rs and Rp are known parameters (they appear as coefficients in A); X holds the four volumes, Q, and the four pressures."
+        ],
+        "concept": "Unknowns versus parameters",
+        "tags": [
+          "parameters",
+          "unknowns"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U9-SOLV-A01",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "A practice patient (numbers differ from the lecture’s) has fitted Vsao = 0.7062, Vsvo = 0.2548, Vpao = 0.0749, Vpvo = 0.1188 L; Csa = 0.01243, Csv = 1.3786, Cpa = 0.01029, Cpv = 0.04829 L/mmHg; Rs = 14.21 and Rp = 1.6 mmHg/(L/min); F = 64 beats/min with Cdiastole,L = 0.020 and Cdiastole,R = 0.045 L/mmHg; and Vtotal = 5.2 L. Set up and solve the model. What is the cardiac flow Q in L/min?",
+        "correctAnswer": {
+          "value": 5.6,
+          "tolerance": 0.03
+        },
+        "explanation": "With KL = 1.28 and KR = 2.88, solving the system gives Q ≈ 5.60 L/min.",
+        "concept": "Solving the full model",
+        "tags": [
+          "full model",
+          "cardiac output"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-A02",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "analyze",
+        "question": "For the same practice patient (Vsao = 0.7062, Vsvo = 0.2548, Vpao = 0.0749, Vpvo = 0.1188 L; Csa = 0.01243, Csv = 1.3786, Cpa = 0.01029, Cpv = 0.04829 L/mmHg; Rs = 14.21, Rp = 1.6; F = 64, Cdiastole,L = 0.020, Cdiastole,R = 0.045; Vtotal = 5.2 L), what is the systemic arterial pressure Psa in mmHg?",
+        "correctAnswer": {
+          "value": 81.6,
+          "tolerance": 0.6
+        },
+        "explanation": "The solution is Psa ≈ 81.6 mmHg and Psv ≈ 1.95 mmHg, so (81.6 − 1.95)/14.21 ≈ 5.60 L/min.",
+        "concept": "Solving the full model",
+        "tags": [
+          "full model",
+          "pressure"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-A03",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "In the reduced model with five unknowns, A is a 5 × 5 matrix and sumV0 is the sum of the four residual volumes. This code errors on the last line. What is the problem?",
+        "code": "B = [0 0 0 0 (Vtotal - sumV0)];\nX = A\\B;",
+        "language": "matlab",
+        "options": [
+          "The backslash must be a forward slash",
+          "B is a row vector, but A\\B needs a column vector with 5 rows; separate the entries with semicolons",
+          "A must be 1 × 5",
+          "Vtotal - sumV0 cannot appear in B"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Write B = [0; 0; 0; 0; Vtotal - sumV0];, or transpose with B'.",
+        "optionExplanations": [
+          "Incorrect — The forward slash performs right division, which is a different operation.",
+          "Correct — Left division A\\B needs B to have the same number of rows as A, so B should be 5 × 1.",
+          "Incorrect — A is a 5 × 5 matrix.",
+          "Incorrect — Vtotal - sumV0 is the constant on the right-hand side of the volume balance, so it belongs in B."
+        ],
+        "concept": "Dimensions of B",
+        "commonMistakes": [
+          "Building B with spaces instead of semicolons."
+        ],
+        "tags": [
+          "dimensions",
+          "debugging"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-A04",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "A two-equation version of a vessel model is Vsa − 0.02·Psa = 0.6 and Vsa = 2.2. What does this code print?",
+        "code": "A = [1 -0.02; 1 0];\nB = [0.6; 2.2];\nX = A\\B;\nfprintf('%g %g\\n', X);",
+        "language": "matlab",
+        "options": [
+          "2.2 80",
+          "80 2.2",
+          "0.6 2.2",
+          "2.2 1.6"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The second equation gives Vsa = 2.2. The first gives 2.2 − 0.02·Psa = 0.6, so Psa = 80. X = [2.2; 80].",
+        "optionExplanations": [
+          "Correct — X = [Vsa; Psa] = [2.2; 80]; from 2.2 − 0.02 Psa = 0.6, Psa = 80.",
+          "Incorrect — The unknown order is [Vsa; Psa], so Vsa is printed first.",
+          "Incorrect — Those are the entries of B, not the solution.",
+          "Incorrect — 1.6 is the product 0.02·Psa, not Psa itself."
+        ],
+        "concept": "Reading a small system",
+        "tags": [
+          "output-prediction",
+          "backslash"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-A05",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A hemorrhage removes 0.6 L of blood from a patient’s 5.2 L total. Which change to the system represents this?",
+        "options": [
+          "Change the (5,5) entry of A",
+          "Replace Vtotal with 4.6 on the right-hand side of the conservation equation",
+          "Change the entry −KL in A",
+          "Delete the last row of A"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The conservation equation reads Vsa + Vsv + Vpa + Vpv = Vtotal, so lowering Vtotal to 4.6 L changes only that constant in B.",
+        "optionExplanations": [
+          "Incorrect — A(5,5) is Rs, which is unaffected by blood loss in this model.",
+          "Correct — Vtotal appears only on the right-hand side of the conservation equation, so nothing in A changes.",
+          "Incorrect — KL depends on heart rate and diastolic compliance, not on blood volume.",
+          "Incorrect — Deleting the conservation equation would leave the system with too few equations."
+        ],
+        "concept": "Simulating a change",
+        "tags": [
+          "hemorrhage",
+          "what-if"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-A06",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "In the model, the systemic resistance rises (for example because the arterioles constrict). Which entries need to be updated?",
+        "options": [
+          "Only the entry A(5,5), the coefficient of Q in the equation Rs·Q − Psa + Psv = 0",
+          "The first four entries of B",
+          "The whole fifth row and fifth column of A",
+          "Only the Vtotal entry of B"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Rs multiplies Q in the fifth equation only, so changing Rs changes the single entry A(5,5).",
+        "optionExplanations": [
+          "Correct — Rs appears only as the coefficient of Q in the fifth equation.",
+          "Incorrect — Those entries are the residual volumes, which do not depend on Rs.",
+          "Incorrect — Only one entry in that row and column contains Rs.",
+          "Incorrect — Vtotal is the total blood volume, which does not change with resistance."
+        ],
+        "concept": "Simulating a change",
+        "tags": [
+          "what-if",
+          "matrix A"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U9-SOLV-X01",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "expert",
+        "type": "numeric",
+        "cognitiveLevel": "evaluate",
+        "question": "For the practice patient (Vsao = 0.7062, Vsvo = 0.2548, Vpao = 0.0749, Vpvo = 0.1188 L; Csa = 0.01243, Csv = 1.3786, Cpa = 0.01029, Cpv = 0.04829 L/mmHg; Rs = 14.21, Rp = 1.6; Cdiastole,L = 0.020, Cdiastole,R = 0.045; Vtotal = 5.2 L), raise the heart rate from 64 to F = 100 beats/min so KL = 100 × 0.020 and KR = 100 × 0.045. What is Q in L/min?",
+        "correctAnswer": {
+          "value": 7.61,
+          "tolerance": 0.05
+        },
+        "explanation": "Rebuilding the system with KL = 2.0 and KR = 4.5 and solving gives Q ≈ 7.61 L/min, about 36% above the practice patient’s baseline of 5.60 L/min.",
+        "concept": "What-if analysis",
+        "tags": [
+          "tachycardia",
+          "what-if"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-X02",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "A student predicts that doubling a patient’s Vtotal from 5.2 L to 10.4 L will exactly double Q. Evaluate this prediction. (For this patient the four residual volumes add up to about 1.15 L.)",
+        "options": [
+          "Correct: all unknowns scale with Vtotal",
+          "Q would fall, because more blood raises Rs",
+          "Q would stay the same because the heart rate is fixed",
+          "Q would rise by a factor of about 2.3, not 2: because every volume has a residual part V0, flow scales with Vtotal minus the sum of the V0 values (about 1.15 L), not with Vtotal itself"
+        ],
+        "correctAnswer": 3,
+        "explanation": "All equations except the volume lines are proportional to (Q, pressures), so Vtotal − ΣV0 = Σ C·P is proportional to Q. Going from 5.2 L to 10.4 L multiplies Vtotal − 1.15 by about 2.3.",
+        "optionExplanations": [
+          "Incorrect — The residual volumes V0 do not scale with Vtotal, so the volumes do not scale in proportion.",
+          "Incorrect — In this model Rs is a fixed parameter and does not depend on the blood volume.",
+          "Incorrect — Higher volume raises the pressures, which raises Q, even at a fixed heart rate.",
+          "Correct — Subtracting the V0 values gives (10.4 − 1.15)/(5.2 − 1.15) ≈ 2.3, so Q rises by about 2.3 times."
+        ],
+        "concept": "Interpreting the linear model",
+        "tags": [
+          "linearity",
+          "evaluate"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      },
+      {
+        "id": "U9-SOLV-X03",
+        "unit": 9,
+        "topic": "solving-the-model",
+        "difficulty": "expert",
+        "type": "multiple-choice",
+        "cognitiveLevel": "evaluate",
+        "question": "For the practice patient, Rp is doubled from 1.6 to 3.2 mmHg/(L/min) (a narrowing of the pulmonary circuit). Which prediction best matches the model’s solution?",
+        "options": [
+          "Q drops by about half and Ppa is unchanged",
+          "Nothing changes because Rp only affects the left heart",
+          "Q doubles and Ppv falls to zero",
+          "Q falls only slightly (about 2%), while Ppa rises sharply (from about 13 to about 22 mmHg)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Because the pump equations Q = KL·Ppv and Q = KR·Psv hold the filling pressures nearly in place, the main effect of a higher Rp is a larger pressure drop across the pulmonary circuit (Ppa − Ppv), so Ppa rises while Q changes little.",
+        "optionExplanations": [
+          "Incorrect — Q is set by the loop as a whole, not by Rp alone, and Ppa must change.",
+          "Incorrect — Rp appears in the pulmonary flow equation, so it changes the solution.",
+          "Incorrect — Higher resistance cannot raise flow.",
+          "Correct — Solving with Rp = 3.2 gives Q ≈ 5.48 L/min (down about 2% from 5.60) and Ppa ≈ 21.8 mmHg (up from about 13.3)."
+        ],
+        "concept": "What-if analysis",
+        "tags": [
+          "what-if",
+          "pulmonary resistance"
+        ],
+        "references": [
+          "Unit 9 – Lecture 9"
+        ]
+      }
+    ]
+  }
+}

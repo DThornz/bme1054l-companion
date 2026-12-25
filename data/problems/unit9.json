@@ -1,0 +1,286 @@
+[
+  {
+    "id": "U9-WB-B01",
+    "unit": 9,
+    "topic": "vessel-models",
+    "difficulty": "beginner",
+    "title": "Practice Patient: Systemic Arteries as a Balloon",
+    "context": "In the cardiovascular model, large vessels are treated as compliant balloons whose volume rises linearly with pressure: V = V0 + C·P. For a practice patient, an experiment measured the volume of the systemic arteries (Vsa, in liters) at several pressures (Psa, in mmHg): Psa = [60 80 100 120 140 160] and Vsa = [1.45 1.71 1.93 2.22 2.43 2.70]. The practice patient’s numbers are invented for this problem and differ from the lecture’s. Fit the line and use it.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the six pressures in Psa and the six volumes in Vsa."
+      },
+      {
+        "label": "b",
+        "prompt": "Use polyfit with degree 1 to fit Vsa = Vsao + Csa·Psa. Store the slope (compliance) in Csa and the intercept (residual volume) in Vsao, and print both with fprintf."
+      },
+      {
+        "label": "c",
+        "prompt": "Use the fitted line to predict the arterial volume at Psa = 110 mmHg and print it to 3 decimal places."
+      },
+      {
+        "label": "d",
+        "prompt": "Plot the data as circles and the fitted line as a solid line over 50 to 170 mmHg. Label the axes and add a legend."
+      }
+    ],
+    "starterCode": "% Problem: Systemic arteries as a balloon\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Enter the data\n\n\n% b) Fit a straight line with polyfit; extract Csa and Vsao\n\n\n% c) Predict the volume at 110 mmHg\n\n\n% d) Plot the data and the fit\n",
+    "hints": [
+      "polyfit(x, y, 1) returns a vector [slope intercept]. The slope is the first element, the intercept is the second.",
+      "The slope is the compliance Csa (L/mmHg); the intercept is Vsao, the volume the line predicts at zero pressure.",
+      "To predict, either compute Vsao + Csa*110 yourself or call polyval(p, 110).",
+      "For the line, make a vector such as Pfit = linspace(50, 170, 100) and plot polyval(p, Pfit) against it."
+    ],
+    "solutionCode": "% Partial solution: lines marked ____ are left for you to complete.\n% Compare your results with the check values in the walkthrough.\n\n% a) Enter the practice patient's data\nPsa = [60 80 100 120 140 160];              % mmHg\nVsa = [1.45 1.71 1.93 2.22 2.43 2.70];      % L\n\n% b) Linear fit: Vsa = Vsao + Csa*Psa\np = ____;       % degree-1 fit of volume against pressure\nCsa  = ____;    % slope = compliance (L/mmHg)\nVsao = ____;    % intercept = residual volume at P = 0 (L)\nfprintf('Csa  = %.5f L/mmHg\\n', Csa);\nfprintf('Vsao = %.4f L\\n', Vsao);\n\n% c) Predict the volume at 110 mmHg from the fitted line\nV110 = ____;\nfprintf('Vsa at 110 mmHg = %.3f L\\n', V110);\n\n% d) Plot the data and the fitted line\nPfit = linspace(50, 170, 100);\nVfit = ____;    % the fitted line evaluated at Pfit\nfigure;\nplot(Psa, Vsa, 'o', Pfit, Vfit, '-');\nxlabel('P_{sa} (mmHg)'); ylabel('V_{sa} (L)');\ntitle('Practice patient: systemic arteries, volume vs. pressure');\nlegend('Data', 'Linear fit', 'Location', 'northwest');\ngrid on;\n",
+    "solutionExplanation": "Check values: Csa ≈ 0.01243 L/mmHg, Vsao ≈ 0.7062 L, and a predicted volume of about 2.073 L at 110 mmHg. Each additional mmHg adds about 12 mL to the arteries. If your slope and intercept look swapped, remember that polyfit returns the highest power first. On the plot, the line should pass close to every circle.",
+    "concept": "Fitting a compliance line with polyfit",
+    "tags": [
+      "polyfit",
+      "compliance",
+      "V = V0 + CP"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  },
+  {
+    "id": "U9-WB-I01",
+    "unit": 9,
+    "topic": "vessel-models",
+    "difficulty": "intermediate",
+    "title": "From Poiseuille’s Law to the Systemic Resistance Rs",
+    "context": "Small vessels resist flow, and Poiseuille’s law estimates the resistance of a single cylindrical vessel: R = 8nL / (πr⁴), with n the blood viscosity, L the length, and r the radius. Many identical vessels of one order work in parallel, and the different orders are connected in series. For a practice patient, the dimensions of seven vessel types are given in the starter code (Art, Arteriole, TermArt, Cap, TermVen, Venule, Vein). The practice patient’s numbers are invented for this problem and differ from the lecture’s. Estimate the patient’s systemic resistance Rs.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "For a single arteriole (L = 0.30 cm, r = 0.0020 cm, n = 0.024 g/cm/s), compute R in g/(cm⁴·s)."
+      },
+      {
+        "label": "b",
+        "prompt": "Convert to mmHg/(L/min) using 1 g/(cm·s²) = 0.1 Pa, 1 mmHg = 133.322 Pa, and 1 L/min = 1000/60 cm³/s. Store the conversion factor in conv (about 0.0125) and the single-arteriole resistance in Rart."
+      },
+      {
+        "label": "c",
+        "prompt": "There are NA = 2.2e6 arterioles in parallel. Find the resistance of the arteriole bed, RA = Rart/NA."
+      },
+      {
+        "label": "d",
+        "prompt": "Using the radius, length, viscosity, and vessel-count vectors in the starter code, compute the single-vessel resistance and the same-order resistance for all 7 types with element-wise operators. Print a table."
+      },
+      {
+        "label": "e",
+        "prompt": "Add the 7 same-order resistances (they are in series) to obtain Rs, and print it."
+      }
+    ],
+    "starterCode": "% Problem: Estimating the systemic resistance Rs\n% Name:\n% Date:\n\nclear; clc;\n\n% Practice patient's vessel data (7 types)\nnames = {'Art','Arteriole','TermArt','Cap','TermVen','Venule','Vein'};\nr = [0.0042 0.0020 0.0006 0.00035 0.0009 0.0018 0.0070];   % cm\nL = [0.50 0.30 0.07 0.06 0.07 0.30 0.50];                  % cm\nn = [0.022 0.024 0.045 0.085 0.045 0.024 0.022];           % g/cm/s\nN = [5.0e5 2.2e6 4.0e8 5.5e9 4.0e8 2.5e7 5.0e5];           % vessels\n\n% a) Single arteriole, cgs units\n\n\n% b) Convert to mmHg/(L/min)\n\n\n% c) Arteriole bed in parallel\n\n\n% d) All 7 types: single-vessel and same-order resistance\n\n\n% e) Systemic resistance Rs\n",
+    "hints": [
+      "Poiseuille’s law is R = 8*n*L/(pi*r^4). Put the whole denominator in parentheses.",
+      "Work through the units one at a time: g/(cm·s²) to Pa, Pa to mmHg, then cm³/s to L/min. The result should be about 0.0125.",
+      "With vectors, every multiplication, division, and power between vessel properties must be element-wise. Your result should have 7 values.",
+      "Vessels of one order share the flow in parallel (divide by N); different orders add in series (use sum)."
+    ],
+    "solutionCode": "% Partial solution: lines marked ____ are left for you to complete.\n% Compare your results with the check values in the walkthrough.\n\n% a) Poiseuille's law for a single arteriole: R = 8*n*L/(pi*r^4)\nn = 0.024;       % viscosity, g/cm/s\nL = 0.30;        % length, cm\nr = 0.0020;      % radius, cm\nRcgs = 8*n*L/(pi*r^4);                 % g/(cm^4*s)\nfprintf('R (cgs) = %.3e g/(cm^4 s)\\n', Rcgs);\n\n% b) Convert to mmHg/(L/min)\n% 1 g/(cm s^2) = 0.1 Pa;  1 mmHg = 133.322 Pa;  1 L/min = 1000/60 cm^3/s\nconv = ____;\nRart = Rcgs*conv;\nfprintf('conversion factor = %.4f\\n', conv);\nfprintf('Single arteriole = %.3e mmHg/(L/min)\\n', Rart);\n\n% c) Identical arterioles in parallel\nNA = 2.2e6;\nRA = ____;\nfprintf('Arteriole bed = %.2f mmHg/(L/min)\\n', RA);\n\n% d) All 7 vessel types: use the vectors r, L, n, N from the starter code\nRsingle = ____;    % one value per vessel type, element-wise, converted\nRtype   = ____;    % vessels of the same type are in parallel\n\n% e) Different types are in series\nRs = ____;\nfprintf('Rs = %.2f mmHg/(L/min)\\n', Rs);\n",
+    "solutionExplanation": "Check values: a single arteriole has R ≈ 1.15 × 10⁹ g/(cm⁴·s) ≈ 1.43 × 10⁷ mmHg/(L/min), the conversion factor is about 0.0125, and the arteriole bed is about 6.5 mmHg/(L/min). The seven types together give Rs ≈ 14.21 mmHg/(L/min). The arteriole bed and the capillaries contribute most of Rs, while the venous side contributes little. If parts a to c match but Rs does not, check the element-wise operators and whether you divided each type by its own count.",
+    "concept": "Poiseuille’s law with parallel and series vessels",
+    "tags": [
+      "Poiseuille",
+      "resistance",
+      "element-wise"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  },
+  {
+    "id": "U9-WB-I02",
+    "unit": 9,
+    "topic": "circulation-anatomy",
+    "difficulty": "intermediate",
+    "title": "Tracing Blood Around the Closed Loop",
+    "context": "The lecture simplifies the circulation into a closed loop: left atrium, left ventricle, aorta, systemic arteries, arterioles, capillaries, venules, veins, vena cava, right atrium, right ventricle, pulmonary artery, pulmonary arterioles, pulmonary capillaries, pulmonary venules, and pulmonary veins, then back to the left atrium. Store the loop in MATLAB and use it to trace blood and count compartments.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Store the 16 compartments, in order of flow, in a cell array named loop. Print how many there are."
+      },
+      {
+        "label": "b",
+        "prompt": "Starting in the L-atrium, find where blood is after k = 7 steps. Use find with strcmp for the start index and mod so the index wraps around the loop."
+      },
+      {
+        "label": "c",
+        "prompt": "Use contains to count the pulmonary compartments and the systemic compartments (Aorta, anything with “Systemic”, and Vena cava). The remaining compartments are heart chambers; compute that count and print all three."
+      },
+      {
+        "label": "d",
+        "prompt": "Store the four valves (Mitral, Aortic, Tricuspid, Pulmonary) with the compartment each one lies after (from) and before (to), and print a sentence for each using a loop."
+      },
+      {
+        "label": "e",
+        "prompt": "Print how many valves blood crosses on one complete trip around the loop."
+      }
+    ],
+    "starterCode": "% Problem: Tracing blood around the closed loop\n% Name:\n% Date:\n\nclear; clc;\n\n% a) Store the loop in a cell array\n\n\n% b) Where is the blood after 7 steps from the L-atrium?\n\n\n% c) Count pulmonary, systemic, and heart-chamber compartments\n\n\n% d) Valves and the compartments they separate\n\n\n% e) Valves crossed per full loop\n",
+    "hints": [
+      "A cell array uses braces: loop = {'L-atrium', 'L-ventricle', ...}. Index into it with loop{i}.",
+      "find(strcmp(loop, 'L-atrium')) returns the position of a name in the cell array.",
+      "To move k steps and wrap around, use mod(start - 1 + k, nSteps) + 1.",
+      "contains(loop, 'Pulmonary') returns a logical array; sum counts the true entries. contains also accepts a cell array of patterns."
+    ],
+    "solutionCode": "% a) The closed loop, in order of blood flow\nloop = {'L-atrium','L-ventricle','Aorta','Systemic arteries','Systemic arterioles', ...\n        'Systemic capillaries','Systemic venules','Systemic veins','Vena cava', ...\n        'R-atrium','R-ventricle','Pulmonary artery','Pulmonary arterioles', ...\n        'Pulmonary capillaries','Pulmonary venules','Pulmonary veins'};\nnSteps = numel(loop);\nfprintf('The loop has %d compartments.\\n', nSteps);\n\n% b) Where is the blood after k steps, starting in the L-atrium?\nstart = find(strcmp(loop, 'L-atrium'));\nk = 7;\nidx = mod(start - 1 + k, nSteps) + 1;   % wrap around the loop\nfprintf('After %d steps: %s\\n', k, loop{idx});\n\n% c) Count compartments in each circulation\nisPulm = contains(loop, 'Pulmonary');\nisSys  = contains(loop, {'Aorta','Systemic','Vena cava'});\nfprintf('Pulmonary compartments: %d\\n', sum(isPulm));\nfprintf('Systemic compartments:  %d\\n', sum(isSys));\nfprintf('Heart chambers:         %d\\n', nSteps - sum(isPulm) - sum(isSys));\n\n% d) Valves sit between specific compartments\nvalve = {'Mitral','Aortic','Tricuspid','Pulmonary'};\nfrom  = {'L-atrium','L-ventricle','R-atrium','R-ventricle'};\nto    = {'L-ventricle','Aorta','R-ventricle','Pulmonary artery'};\nfor v = 1:numel(valve)\n    fprintf('The %s valve: %s -> %s\\n', valve{v}, from{v}, to{v});\nend\n\n% e) Valves crossed on one complete trip around the loop\nfprintf('Valves crossed per full loop: %d\\n', numel(valve));\n",
+    "solutionExplanation": "Seven steps from the L-atrium reaches the systemic veins (L-atrium, L-ventricle, Aorta, Systemic arteries, Systemic arterioles, Systemic capillaries, Systemic venules, then Systemic veins). The loop has 5 pulmonary compartments, 7 systemic compartments, and 4 heart chambers, for 16 in total. Four valves separate the chambers from the vessels along the loop: mitral, aortic, tricuspid, and pulmonary. Subtracting the pulmonary and systemic counts from 16 leaves the heart chambers.",
+    "concept": "Closed loop of the circulation",
+    "tags": [
+      "closed loop",
+      "cell array",
+      "mod",
+      "valves"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  },
+  {
+    "id": "U9-WB-A01",
+    "unit": 9,
+    "topic": "solving-the-model",
+    "difficulty": "advanced",
+    "title": "Solve a Practice Patient’s Cardiovascular Model",
+    "context": "The model has nine unknowns, but substituting each volume–pressure line V = V0 + C·P into the volume balance leaves a reduced system of five equations in X = [Psa; Psv; Ppa; Ppv; Q]. Fit the practice patient’s four data sets (in the starter code), then use Rs = 14.21 and Rp = 1.6 mmHg/(L/min), a heart rate of 64 beats/min with diastolic compliances 0.020 L/mmHg (left) and 0.045 L/mmHg (right), and Vtotal = 5.2 L. The practice patient’s numbers are invented for this problem and differ from the lecture’s.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Fit the four data sets (sa, sv, pa, pv) with polyfit and store each V0 and C (Vsao, Csa, Vsvo, Csv, Vpao, Cpa, Vpvo, Cpv)."
+      },
+      {
+        "label": "b",
+        "prompt": "Store the remaining parameters: Rs, Rp, F, KL = F·0.020, KR = F·0.045, and Vtotal."
+      },
+      {
+        "label": "c",
+        "prompt": "Build the 5 × 5 matrix A and the 5 × 1 vector B for the unknown order [Psa; Psv; Ppa; Ppv; Q] from these equations: Psa − Psv = Rs·Q; Ppa − Ppv = Rp·Q; Q = KL·Ppv; Q = KR·Psv; and Csa·Psa + Csv·Psv + Cpa·Ppa + Cpv·Ppv = Vtotal − (Vsao + Vsvo + Vpao + Vpvo)."
+      },
+      {
+        "label": "d",
+        "prompt": "Solve with the backslash operator and print each unknown with its units."
+      },
+      {
+        "label": "e",
+        "prompt": "Recover the four volumes from V = V0 + C·P and check the answer: print norm(A*X − B), the sum of the four volumes, and the flow Q computed from each of Eq. 5 – Eq. 8."
+      }
+    ],
+    "starterCode": "% Problem: Solve a practice patient's cardiovascular model\n% Name:\n% Date:\n\nclear; clc;\n\n% Practice patient's data (mmHg, L)\nPsa=[60 80 100 120 140 160];  Vsa=[1.45 1.71 1.93 2.22 2.43 2.70];\nPsv=[3 5 7 9 11 13];          Vsv=[4.4 7.0 10.1 12.6 15.5 18.1];\nPpa=[8 12 16 20 24 28];       Vpa=[0.16 0.19 0.25 0.27 0.33 0.36];\nPpv=[4 6 8 10 12 14];         Vpv=[0.31 0.42 0.49 0.61 0.69 0.80];\n\n% a) Fit V = V0 + C*P for each group\n\n\n% b) Other parameters (Rs, Rp, F, KL, KR, Vtotal)\n\n\n% c) Build A (5x5) and B (5x1), unknown order [Psa; Psv; Ppa; Ppv; Q]\n\n\n% d) Solve A*X = B\n\n\n% e) Recover the volumes and check the solution\n",
+    "hints": [
+      "Each fit is p = polyfit(P, V, 1); the compliance is p(1) and the residual volume is p(2).",
+      "Write each equation with the unknowns on the left. For example, Psa − Psv − Rs·Q = 0 gives the row [1 -1 0 0 -Rs] with B = 0.",
+      "Move every unknown to the left side of its equation, then place each coefficient in that unknown’s column and a 0 everywhere else. The volume balance is the only equation with a nonzero right-hand side.",
+      "After solving, use Vsa = Vsao + Csa*X(1) and so on for the other volumes."
+    ],
+    "solutionCode": "% Partial solution: lines marked ____ are left for you to complete.\n% Compare your results with the check values in the walkthrough.\n\n% a) Fit each vessel group: V = V0 + C*P\n%    Use the data vectors in the starter code. Repeat for all four groups.\np = ____;  Csa = ____;  Vsao = ____;\n% ... systemic veins, pulmonary arteries, pulmonary veins\n\n% b) Other parameters\nRs = 14.21;  Rp = 1.6;        % mmHg/(L/min)\nF  = 64;                      % beats/min\nKL = ____;                    % L/min/mmHg\nKR = ____;                    % L/min/mmHg\nVtotal = 5.2;                 % L\n\n% c) Reduced system, unknowns X = [Psa; Psv; Ppa; Ppv; Q]\n%    One row per equation, with every unknown moved to the left side.\nA = [1 -1  0  0  -Rs;      % Psa - Psv - Rs*Q = 0\n     ____;                 % Ppa - Ppv = Rp*Q\n     ____;                 % Q = KL*Ppv\n     ____;                 % Q = KR*Psv\n     ____];                % volume balance\nB = ____;                  % 5 x 1 column vector\n\n% d) Solve\nX = ____;\n\n% e) Recover the volumes, then check the solution\n%    - norm(A*X - B) should be close to zero\n%    - the four volumes should add up to Vtotal\n%    - Eq. 5 to Eq. 8 should all give the same Q\n",
+    "solutionExplanation": "Check values: Psa ≈ 81.6, Psv ≈ 1.95, Ppa ≈ 13.3, and Ppv ≈ 4.38 mmHg, with Q ≈ 5.60 L/min. The volumes are about 1.72, 2.94, 0.21, and 0.33 L, which add up to Vtotal. Because every volume is V0 + C·P, the conservation equation involves only the four pressures, so five equations in five unknowns are enough. If your answer differs, test each equation separately with your X: the one that is not satisfied points to the row of A or B to correct.",
+    "concept": "Matrix form of the cardiovascular model",
+    "tags": [
+      "linear system",
+      "backslash",
+      "polyfit",
+      "reduced system"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  },
+  {
+    "id": "U9-WB-A02",
+    "unit": 9,
+    "topic": "solving-the-model",
+    "difficulty": "advanced",
+    "title": "How Does Heart Rate Change Cardiac Flow?",
+    "context": "The pump coefficients are KL = F·Cdiastole,L and KR = F·Cdiastole,R, so a faster heart rate raises both. Using the practice patient’s parameters below, solve the model repeatedly for heart rates from 40 to 140 beats/min and study how cardiac flow Q and the venous pressures respond. The practice patient’s numbers are invented for this problem and differ from the lecture’s.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Write a local function X = solveCV(P) that takes a struct of parameters (including P.F) and returns the 5 × 1 solution X = [Psa; Psv; Ppa; Ppv; Q] of the reduced model (volumes substituted out)."
+      },
+      {
+        "label": "b",
+        "prompt": "Loop over F = 40:10:140, call solveCV, and store Q (X(5)), Psv (X(2)), and Ppv (X(4)) for each rate."
+      },
+      {
+        "label": "c",
+        "prompt": "Print a table of F, Q, Psv, and Ppv."
+      },
+      {
+        "label": "d",
+        "prompt": "Plot Q against F with axis labels and a title."
+      },
+      {
+        "label": "e",
+        "prompt": "Compare Q/F at 40 and at 140 beats/min. Is Q proportional to F? Explain in a comment."
+      }
+    ],
+    "starterCode": "% Problem: Heart rate and cardiac flow\n% Name:\n% Date:\n\nclear; clc;\n\n% Practice patient's parameters\nP.Vo  = [0.7062 0.2548 0.0749 0.1188];       % Vsao Vsvo Vpao Vpvo (L)\nP.C   = [0.01243 1.3786 0.01029 0.04829];    % Csa Csv Cpa Cpv (L/mmHg)\nP.Rs  = 14.21;  P.Rp = 1.6;  P.Vtotal = 5.2;\nP.Cdl = 0.020;  P.Cdr = 0.045;               % diastolic compliances (L/mmHg)\n\n% a)-b) Sweep F = 40:10:140\n\n\n% c) Table\n\n\n% d) Plot\n\n\n% e) Is Q proportional to F?\n\n% Local functions go at the END of the script file:\n% function X = solveCV(P)\n%   ...\n% end\n",
+    "hints": [
+      "Inside solveCV, compute KL = P.F*P.Cdl and KR = P.F*P.Cdr, then build the 5 × 5 A and the B vector from the reduced equations: Psa − Psv = Rs·Q, Ppa − Ppv = Rp·Q, Q = KL·Ppv, Q = KR·Psv, and ΣC·P = Vtotal − ΣV0.",
+      "B must be a 5 × 1 column vector, so separate its entries with semicolons. Only the volume balance has a nonzero right-hand side.",
+      "In a script, local functions must come after all other code. Set P.F = Fvals(k) inside the loop before calling solveCV(P).",
+      "Compute Q./F at the two ends. If Q were proportional to F, the ratio would be unchanged."
+    ],
+    "solutionCode": "% Partial solution: lines marked ____ are left for you to complete.\n% Compare your results with the check values in the walkthrough.\n\n% Practice patient's parameters\nP.Vo  = [0.7062 0.2548 0.0749 0.1188];       % Vsao Vsvo Vpao Vpvo (L)\nP.C   = [0.01243 1.3786 0.01029 0.04829];    % Csa Csv Cpa Cpv (L/mmHg)\nP.Rs  = 14.21;  P.Rp = 1.6;  P.Vtotal = 5.2;\nP.Cdl = 0.020;  P.Cdr = 0.045;               % diastolic compliances (L/mmHg)\n\n% a)-b) Sweep the heart rate\nFvals = 40:10:140;\nQs = zeros(size(Fvals));  Psvs = Qs;  Ppvs = Qs;\nfor k = 1:numel(Fvals)\n    P.F = Fvals(k);\n    X = solveCV(P);                          % X = [Psa Psv Ppa Ppv Q]\n    Qs(k) = X(5);  Psvs(k) = X(2);  Ppvs(k) = X(4);\nend\n\n% c) Table\nfprintf('  F (1/min)   Q (L/min)   Psv (mmHg)   Ppv (mmHg)\\n');\nfor k = 1:numel(Fvals)\n    fprintf('  %6d      %7.3f     %8.3f     %8.3f\\n', Fvals(k), Qs(k), Psvs(k), Ppvs(k));\nend\n\n% d) Plot\nfigure;\nplot(Fvals, Qs, '-o');\nxlabel('Heart rate F (beats/min)'); ylabel('Cardiac flow Q (L/min)');\ntitle('Cardiac flow vs. heart rate'); grid on;\n\n% e) Is Q proportional to F? Compare the ratio Q/F\nfprintf('Q/F at 40: %.4f   at 140: %.4f\\n', Qs(1)/Fvals(1), Qs(end)/Fvals(end));\n% Not proportional: Q = KL*Ppv and Q = KR*Psv, but Ppv and Psv both fall as F\n% rises (blood is pumped out of the veins faster), so Q rises less than F does.\n\nfunction X = solveCV(P)\n    KL = P.F*P.Cdl;  KR = P.F*P.Cdr;\n    A = ____;    % 5 x 5 matrix, order [Psa; Psv; Ppa; Ppv; Q]\n    B = ____;    % 5 x 1 column vector\n    X = A\\B;\nend\n",
+    "solutionExplanation": "The matrix inside solveCV is left for you: it is the reduced system from “Solve a Practice Patient’s Cardiovascular Model”, written with the fields of P. Q rises from about 3.89 L/min at 40 beats/min to 5.60 at 64 and 9.30 at 140, but Q/F falls from 0.097 to 0.067, so Q is not proportional to F. Both Q = KL·Ppv and Q = KR·Psv hold, and as F rises the filling pressures Psv and Ppv fall, so Q increases less than F does.",
+    "concept": "Parameter sweeps with a solver function",
+    "tags": [
+      "loop",
+      "local function",
+      "heart rate",
+      "sweep"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  },
+  {
+    "id": "U9-WB-X01",
+    "unit": 9,
+    "topic": "solving-the-model",
+    "difficulty": "expert",
+    "title": "What-If Scenarios: Hemorrhage, High Resistance, Tachycardia",
+    "context": "A solved cardiovascular model lets you ask what-if questions. Starting from the practice patient’s baseline parameters in the starter code, simulate three scenarios: a hemorrhage that lowers the total blood volume to 4.6 L, a 50% increase in the systemic resistance Rs, and a heart rate of 100 beats/min. Then determine how much blood volume the baseline model needs for a cardiac flow of 6 L/min. The practice patient’s numbers are invented for this problem and differ from the lecture’s.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create copies of the baseline struct for each scenario and change only the relevant parameter. Write a local function solveCV(P) that returns the solution vector X = [Psa; Psv; Ppa; Ppv; Q] of the reduced model."
+      },
+      {
+        "label": "b",
+        "prompt": "Solve the baseline and the three scenarios. Print Q, Psa, and the percentage change in Q from the baseline in a table."
+      },
+      {
+        "label": "c",
+        "prompt": "Q depends linearly on Vtotal in this model. Solve for two values of Vtotal (4 and 6 L) and use linear interpolation of the two Q values to estimate the Vtotal that gives Q = 6 L/min."
+      },
+      {
+        "label": "d",
+        "prompt": "Confirm by solving the full model at that Vtotal and printing Q."
+      }
+    ],
+    "starterCode": "% Problem: What-if scenarios\n% Name:\n% Date:\n\nclear; clc;\n\n% Practice patient's baseline parameters\nP.Vo  = [0.7062 0.2548 0.0749 0.1188];       % Vsao Vsvo Vpao Vpvo (L)\nP.C   = [0.01243 1.3786 0.01029 0.04829];    % Csa Csv Cpa Cpv (L/mmHg)\nP.Rs  = 14.21;  P.Rp = 1.6;  P.F = 64;  P.Vtotal = 5.2;\nP.Cdl = 0.020;  P.Cdr = 0.045;\n\n% a) Scenario structs\n\n\n% b) Solve and tabulate\n\n\n% c) Vtotal needed for Q = 6 L/min (two solves + linear interpolation)\n\n\n% d) Confirm\n",
+    "hints": [
+      "Copy the struct with hem = P; and then change only one field, for example hem.Vtotal = 4.6.",
+      "Store the scenarios in a cell array and loop over it so the table code is written once.",
+      "Because Q is linear in Vtotal, the line through (4, Q(4)) and (6, Q(6)) is exact: Vneed = V1 + (6 - q1)*(V2 - V1)/(q2 - q1).",
+      "Percent change is 100*(Q - Qbase)/Qbase."
+    ],
+    "solutionCode": "% Partial solution: lines marked ____ are left for you to complete.\n% Compare your results with the check values in the walkthrough.\n\n% Practice patient's baseline parameters\nP.Vo  = [0.7062 0.2548 0.0749 0.1188];       % Vsao Vsvo Vpao Vpvo (L)\nP.C   = [0.01243 1.3786 0.01029 0.04829];    % Csa Csv Cpa Cpv (L/mmHg)\nP.Rs  = 14.21;  P.Rp = 1.6;  P.F = 64;  P.Vtotal = 5.2;\nP.Cdl = 0.020;  P.Cdr = 0.045;\n\n% a) Baseline and three scenarios\nbase = P;\nhem  = P;  hem.Vtotal = 4.6;      % hemorrhage: 0.6 L lost\nhyp  = P;  hyp.Rs = 1.5*P.Rs;     % raised systemic resistance\ntach = P;  tach.F = 100;          % faster heart rate\nscen = {base, hem, hyp, tach};\nlabel = {'Baseline','Hemorrhage','High Rs','Tachycardia'};\n\n% b) Solve each and tabulate Q, Psa, and the % change in Q\nXb = solveCV(base);                % X = [Psa Psv Ppa Ppv Q]\nfprintf('%-12s %8s %9s %10s\\n', 'Scenario', 'Q', 'Psa', 'dQ (%)');\nfor k = 1:numel(scen)\n    X = solveCV(scen{k});\n    fprintf('%-12s %8.3f %9.2f %10.1f\\n', label{k}, X(5), X(1), 100*(X(5)-Xb(5))/Xb(5));\nend\n\n% c) Which Vtotal gives Q = 6 L/min? Q is linear in Vtotal, so two solves suffice.\nV1 = 4;  V2 = 6;\nq1 = solveQ(P, V1);  q2 = solveQ(P, V2);\nVneed = V1 + (6 - q1)*(V2 - V1)/(q2 - q1);\nfprintf('Vtotal needed for Q = 6 L/min: %.3f L\\n', Vneed);\n\n% d) Confirm by solving the full model at that Vtotal\nP.Vtotal = Vneed;\nX = solveCV(P);\nfprintf('Check: Q = %.4f L/min\\n', X(5));\n\nfunction Q = solveQ(P, Vtotal)\n    P.Vtotal = Vtotal;\n    X = solveCV(P);\n    Q = X(5);\nend\n\nfunction X = solveCV(P)\n    KL = P.F*P.Cdl;  KR = P.F*P.Cdr;\n    A = ____;    % 5 x 5 matrix, order [Psa; Psv; Ppa; Ppv; Q]\n    B = ____;    % 5 x 1 column vector\n    X = A\\B;\nend\n",
+    "solutionExplanation": "The matrix inside solveCV is left for you: it is the same reduced system used in the other problems, written with the fields of P. Relative to the baseline Q ≈ 5.60 L/min: the hemorrhage lowers Q to about 4.77 L/min (−15%) and Psa to about 69.5 mmHg, raising Rs by 50% lowers Q to about 4.99 L/min (−11%) while Psa rises to about 108 mmHg, and a heart rate of 100 beats/min raises Q to about 7.61 L/min (+36%). A cardiac flow of 6 L/min needs Vtotal ≈ 5.49 L. The exact linearity follows because every equation except the volume lines is homogeneous in the unknowns, so Q is proportional to Vtotal minus the sum of the residual volumes.",
+    "concept": "What-if analysis with the linear model",
+    "tags": [
+      "what-if",
+      "struct",
+      "interpolation",
+      "hemorrhage"
+    ],
+    "references": [
+      "Unit 9 – Lecture 9"
+    ]
+  }
+]

@@ -58,6 +58,11 @@ export const REVIEW_CHAPTERS = [
   { unit: 8, id: 'linear-systems', topic: 'linear-systems', title: 'Solving Linear Systems', keywords: ['linear systems', 'a*x = b', 'matrix form', 'inv', 'inverse', 'left division', 'backslash', 'gaussian elimination', 'identity matrix', 'determinant', 'singular'] },
   { unit: 8, id: 'interpolation', topic: 'interpolation', title: 'Interpolation', keywords: ['interpolation', 'interp1', 'linear interpolation', 'spline', 'cubic spline', 'extrapolation', 'nan', 'xnew'] },
   { unit: 8, id: 'curve-fitting', topic: 'curve-fitting', title: 'Curve Fitting & Regression', keywords: ['curve fitting', 'regression', 'least squares', 'residual', 'polyfit', 'polyval', 'polynomial', 'sum of squared errors', 'norm', 'basic fitting'] },
+
+  // ─ Unit 9 ─
+  { unit: 9, id: 'circulation-anatomy', topic: 'circulation-anatomy', title: 'Anatomy of the Circulation', keywords: ['heart', 'chambers', 'valves', 'mitral', 'aortic', 'tricuspid', 'pulmonary', 'systemic circulation', 'pulmonary circulation', 'closed loop', 'systole', 'diastole', 'mod', 'cell array'] },
+  { unit: 9, id: 'vessel-models', topic: 'vessel-models', title: 'Modeling Vessels: Compliance & Resistance', keywords: ['compliance', 'residual volume', 'v = v0 + cp', 'polyfit', 'resistance', 'poiseuille', 'parallel', 'series', 'pump coefficient', 'heart rate', 'rs', 'rp', 'kl', 'kr'] },
+  { unit: 9, id: 'solving-the-model', topic: 'solving-the-model', title: 'Solving the Cardiovascular Model', keywords: ['system of equations', 'matrix', 'backslash', 'a\\b', 'unknowns', 'conservation of volume', 'cardiac output', 'what-if', 'hemorrhage', 'tachycardia', 'residual'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters
