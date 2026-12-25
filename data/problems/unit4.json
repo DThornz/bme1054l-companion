@@ -1,0 +1,290 @@
+[
+  {
+    "id": "U4-WB-B01",
+    "unit": 4,
+    "topic": "basic-plots",
+    "difficulty": "beginner",
+    "title": "Plasma Glucose After a Meal",
+    "context": "A nutrition study measures plasma glucose in a volunteer every 30 minutes after a meal. You will store the measurements in vectors, plot them with the basic plot command, label the figure, and find the peak.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create a row vector t with the times 0, 30, 60, ..., 240 minutes (9 values) and a vector g = [90 125 150 140 118 100 92 88 87] of glucose values in mg/dL. Print the number of elements in each, then plot glucose against time with plot(t, g)."
+      },
+      {
+        "label": "b",
+        "prompt": "Add the title 'Plasma Glucose After a Meal', the x-axis label 'Time (min)', and the y-axis label 'Glucose (mg/dL)'."
+      },
+      {
+        "label": "c",
+        "prompt": "Create a vector th that holds the times in hours and plot glucose against th in a new figure with the same title and a suitable x-axis label."
+      },
+      {
+        "label": "d",
+        "prompt": "Use max with two outputs to find the peak glucose and the time at which it occurs. Print both with fprintf."
+      }
+    ],
+    "starterCode": "% Problem: Plasma Glucose After a Meal\n\nclear; clc; close all\n\n% a) Create t and g, print their lengths, and plot\n\n\n% b) Title and axis labels\n\n\n% c) Time in hours, new figure\n\n\n% d) Peak glucose and its time\n",
+    "hints": [
+      "Build t with the colon operator: 0:30:240 gives 9 values. numel(t) and numel(g) must match before plot will work.",
+      "title, xlabel, and ylabel each take one string. Put the units in parentheses.",
+      "Dividing a vector by a scalar needs no dot: th = t/60. Start the second plot with the figure command so the first figure is kept.",
+      "[gmax, k] = max(g) returns the largest value and its index k. Use t(k) to get the time at that index."
+    ],
+    "solutionCode": "% a) Create the data and plot glucose against time\nt = [0 30 60 90 120 150 180 210 240];        % time after the meal (min)\ng = [90 125 150 140 118 100 92 88 87];       % plasma glucose (mg/dL)\nfprintf('t has %d elements and g has %d elements\\n', numel(t), numel(g));\nplot(t, g)\n\n% b) Label the plot\ntitle('Plasma Glucose After a Meal')\nxlabel('Time (min)')\nylabel('Glucose (mg/dL)')\n\n% c) Convert time to hours and plot again in a new figure\nth = t / 60;                                  % element-wise division by a scalar\nfigure\nplot(th, g)\ntitle('Plasma Glucose After a Meal')\nxlabel('Time (hours)')\nylabel('Glucose (mg/dL)')\n\n% d) Find the peak value and the time at which it occurs\n[gmax, k] = max(g);\nfprintf('Peak glucose: %d mg/dL at %d min\\n', gmax, t(k));",
+    "solutionExplanation": "plot pairs t(k) with g(k), so the vectors must have the same length; both have 9 elements here. Labels and a title make the figure readable. Converting minutes to hours is a division by the scalar 60, which needs no dot. The second output of max is an index, so t(k) looks up the matching time: the peak is 150 mg/dL at 60 minutes.",
+    "concept": "The plot command, equal-length vectors, and basic labels",
+    "tags": [
+      "plot",
+      "xlabel",
+      "ylabel",
+      "max"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  },
+  {
+    "id": "U4-WB-B02",
+    "unit": 4,
+    "topic": "line-specifiers",
+    "difficulty": "beginner",
+    "title": "Body Temperature with Different Line Specifiers",
+    "context": "Body temperature is recorded every 2 hours for a day. You will plot the same data three ways to see how a line specifier changes the figure, and then see what happens when a specifier is invalid.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create t = 0:2:24 (hours) and T = [36.6 36.4 36.3 36.5 36.9 37.2 37.4 37.3 37.2 37.1 36.9 36.7 36.6] (degrees Celsius). Print how many elements each has."
+      },
+      {
+        "label": "b",
+        "prompt": "Plot T against t as a green dotted line with * markers. Add axis labels and a title."
+      },
+      {
+        "label": "c",
+        "prompt": "In a new figure, plot the same data as a red dashed line with o markers."
+      },
+      {
+        "label": "d",
+        "prompt": "In a new figure, plot the same data as black squares only, with no connecting line."
+      },
+      {
+        "label": "e",
+        "prompt": "Show that plot(t, T, 'rg') fails. Put the call between try and catch, and display a message that says why after catch. If a line after try causes an error, MATLAB jumps to the lines after catch instead of stopping the script; end closes the block."
+      }
+    ],
+    "starterCode": "% Problem: Body Temperature with Different Line Specifiers\n\nclear; clc; close all\n\n% a) Create t and T and print their lengths\n\n\n% b) Green dotted line with * markers\n\n\n% c) Red dashed line with o markers\n\n\n% d) Black squares only\n\n\n% e) Invalid specifier inside try/catch\n",
+    "hints": [
+      "The specifier is one string with up to three parts: a color, a line style, and a marker. g is green, : is dotted, and * is the asterisk marker.",
+      "'r' is red, '--' is dashed, and 'o' is a circle marker. The order of the characters does not matter.",
+      "A marker with no line style draws only the markers. k is black and s is a square.",
+      "'rg' contains two colors. Only one color, one line style, and one marker may appear in a specifier. The layout is: try, then the plot call, then catch, then disp('...'), then end, each on its own line."
+    ],
+    "solutionCode": "% a) Data: body temperature recorded every 2 hours for a day\nt = 0:2:24;                                   % hours\nT = [36.6 36.4 36.3 36.5 36.9 37.2 37.4 37.3 37.2 37.1 36.9 36.7 36.6]; % deg C\nfprintf('%d times, %d temperatures\\n', numel(t), numel(T));\n\n% b) Green dotted line with star markers\nfigure\nplot(t, T, 'g:*')\ntitle('Body Temperature: green dotted line with * markers')\nxlabel('Time (hours)'); ylabel('Temperature (\\circC)')\n\n% c) Red dashed line with circle markers (order of characters does not matter)\nfigure\nplot(t, T, 'r--o')\ntitle('Body Temperature: red dashed line with o markers')\nxlabel('Time (hours)'); ylabel('Temperature (\\circC)')\n\n% d) Markers only: no line style, so no connecting line is drawn\nfigure\nplot(t, T, 'ks')\ntitle('Body Temperature: black squares only')\nxlabel('Time (hours)'); ylabel('Temperature (\\circC)')\n\n% e) Invalid specifier: two colors in one string -> error, caught here\ntry\n    plot(t, T, 'rg')\ncatch\n    disp('The specifier ''rg'' fails: it contains two colors.')\nend",
+    "solutionExplanation": "Each specifier string combines at most one color, one line style, and one marker, in any order. 'g:*' is green, dotted, with * markers; 'r--o' is red, dashed, with circles; 'ks' has a color and a marker but no line style, so only black squares are drawn. 'rg' names two colors, so plot raises an error, which try/catch handles.",
+    "concept": "Line specifiers and the one-element-per-category rule",
+    "tags": [
+      "linespec",
+      "plot",
+      "try/catch"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  },
+  {
+    "id": "U4-WB-I01",
+    "unit": 4,
+    "topic": "multiple-curves",
+    "difficulty": "intermediate",
+    "title": "Prosthetic Knee Joint Motion",
+    "context": "A gait lab models the angle of a prosthetic knee over 4 seconds as angle(t) = 0.5t³ − 3t² + 4t degrees. Its first derivative (angular velocity) is 1.5t² − 6t + 4 deg/s, and its second derivative (angular acceleration) is 3t − 6 deg/s². You will plot all three quantities together in two ways and then separately with subplot.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create t = 0:0.25:4 and compute the angle, velocity, and acceleration as the vectors pos, vel, and acc, using element-wise operators."
+      },
+      {
+        "label": "b",
+        "prompt": "Plot all three in one plot call with line specifiers: solid blue for pos, dashed red for vel, and dotted green for acc. Add axis labels, a title, and a legend."
+      },
+      {
+        "label": "c",
+        "prompt": "Build the same figure with plot, hold on, and hold off in a new figure, and limit the axes to [0 4 -10 10]."
+      },
+      {
+        "label": "d",
+        "prompt": "In a new figure, show the three quantities in three stacked panels using subplot(3,1,p), with a y-axis label for each panel."
+      },
+      {
+        "label": "e",
+        "prompt": "Print the largest angle and the time at which it occurs."
+      }
+    ],
+    "starterCode": "% Problem: Prosthetic Knee Joint Motion\n\nclear; clc; close all\n\n% a) t, pos, vel, acc\n\n\n% b) One plot call, three curves, legend\n\n\n% c) The same curves with hold on / hold off, axis limits\n\n\n% d) Three panels with subplot\n\n\n% e) Largest angle and its time\n",
+    "hints": [
+      "t.^3 and t.^2 need the dot because t is a vector. 3*t - 6 needs no dot.",
+      "Use triples: plot(t, pos, '-b', t, vel, '--r', t, acc, 'g:'). The legend strings must follow the plotting order.",
+      "Draw the first curve, then hold on, then the other two, then hold off. axis takes [xmin xmax ymin ymax].",
+      "subplot(3,1,1) is the top panel. Call plot after each subplot, and use xlabel only on the bottom panel if you like."
+    ],
+    "solutionCode": "% a) Position, velocity, and acceleration of a prosthetic knee joint\nt = 0:0.25:4;                                  % time (s)\npos = 0.5*t.^3 - 3*t.^2 + 4*t;                 % angle (deg)\nvel = 1.5*t.^2 - 6*t + 4;                      % first derivative (deg/s)\nacc = 3*t - 6;                                 % second derivative (deg/s^2)\n\n% b) All three curves in ONE plot call, each with its own specifier\nfigure\nplot(t, pos, '-b', t, vel, '--r', t, acc, 'g:')\nxlabel('Time (s)'); ylabel('Value')\ntitle('Knee Joint Motion: one plot call')\nlegend('Angle (deg)', 'Angular velocity (deg/s)', 'Angular acceleration (deg/s^2)')\n\n% c) The same figure built with hold on / hold off\nfigure\nplot(t, pos, '-b')\nhold on\nplot(t, vel, '--r')\nplot(t, acc, 'g:')\nhold off\nxlabel('Time (s)'); ylabel('Value')\ntitle('Knee Joint Motion: hold on')\nlegend('Angle (deg)', 'Angular velocity (deg/s)', 'Angular acceleration (deg/s^2)')\naxis([0 4 -10 10])\n\n% d) Three separate panels with subplot\nfigure\nsubplot(3,1,1), plot(t, pos, '-b'), ylabel('Angle (deg)')\nsubplot(3,1,2), plot(t, vel, '--r'), ylabel('Velocity (deg/s)')\nsubplot(3,1,3), plot(t, acc, 'g:'), ylabel('Accel. (deg/s^2)')\nxlabel('Time (s)')\n\n% e) Largest angle in the data\n[pmax, k] = max(pos);\nfprintf('Largest angle: %.3f deg at t = %.2f s\\n', pmax, t(k));",
+    "solutionExplanation": "The three quantities are computed with element-wise powers so each stays a vector with the same length as t. One plot call with x,y,specifier triples and hold on with three separate plot calls draw the same curves; the legend names must follow the plotting order. subplot(3,1,p) gives each quantity its own vertical scale, which helps because the values differ in size. The maximum angle in the sampled data comes from the second output of max.",
+    "concept": "Multiple curves, hold on, legend order, and subplot",
+    "tags": [
+      "plot",
+      "hold on",
+      "legend",
+      "subplot",
+      "axis"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  },
+  {
+    "id": "U4-WB-I02",
+    "unit": 4,
+    "topic": "line-specifiers",
+    "difficulty": "intermediate",
+    "title": "Growth and Scaling on Logarithmic Axes",
+    "context": "Two relationships are easier to read on logarithmic axes. A bacterial culture starting at 100 cells doubles every 20 minutes, N = 100·2^(t/20). Metabolic rate scales with body mass roughly as B = 70·M^0.75 (kcal/day, with M in kg).",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create t = 0:20:240 minutes and compute N. Plot N against t on linear axes with a red line and circle markers."
+      },
+      {
+        "label": "b",
+        "prompt": "Plot the same data with semilogy using the same specifier. Describe the shape of the curve in a comment."
+      },
+      {
+        "label": "c",
+        "prompt": "Create M = [0.03 0.3 3 30 300 3000] and compute B. Plot B against M with loglog using a blue dashed line and square markers."
+      },
+      {
+        "label": "d",
+        "prompt": "Compute the slope of the line on the log-log plot using the first and last points, and print it. How does it compare with the exponent 0.75?"
+      }
+    ],
+    "starterCode": "% Problem: Growth and Scaling on Logarithmic Axes\n\nclear; clc; close all\n\n% a) Bacterial growth on linear axes\n\n\n% b) Same data with semilogy\n\n\n% c) Metabolic rate versus body mass with loglog\n\n\n% d) Slope on the log-log plot\n",
+    "hints": [
+      "N = N0 * 2.^(t/20) uses the element-wise power because the exponent is a vector. 2 is a scalar, so write 2.^(t/20).",
+      "The letter after semilog names the logarithmic axis. Exponential growth should be a straight line when the y-axis is logarithmic.",
+      "M.^0.75 raises each element of M to the power 0.75. loglog makes both axes logarithmic.",
+      "slope = (log10(B(end)) - log10(B(1))) / (log10(M(end)) - log10(M(1)))."
+    ],
+    "solutionCode": "% Part 1: bacterial growth, N = N0 * 2^(t/20), doubling every 20 min\nN0 = 100;\nt = 0:20:240;                                  % minutes\nN = N0 * 2.^(t/20);\n\n% a) Linear axes\nfigure\nplot(t, N, 'r-o')\nxlabel('Time (min)'); ylabel('Cells'); title('Bacterial growth: linear axes')\n\n% b) Logarithmic y-axis: exponential growth becomes a straight line\nfigure\nsemilogy(t, N, 'r-o')\nxlabel('Time (min)'); ylabel('Cells'); title('Bacterial growth: semilogy')\n\n% Part 2: metabolic rate versus body mass, B = 70*M^0.75 (kcal/day, M in kg)\nM = [0.03 0.3 3 30 300 3000];                  % mouse ... elephant (kg)\nB = 70 * M.^0.75;\n\n% c) loglog turns the power law into a straight line\nfigure\nloglog(M, B, 'b--s')\nxlabel('Body mass (kg)'); ylabel('Metabolic rate (kcal/day)')\ntitle('Metabolic rate versus body mass: loglog')\n\n% d) Slope of the straight line on the log-log plot equals the exponent\nslope = (log10(B(end)) - log10(B(1))) / (log10(M(end)) - log10(M(1)));\nfprintf('Slope on the log-log plot: %.2f\\n', slope);",
+    "solutionExplanation": "On linear axes the growth curve rises steeply. On a logarithmic y-axis, ln N = ln N0 + (ln 2 / 20) t is linear in t, so semilogy produces a straight line. The power law B = 70·M^0.75 becomes log B = log 70 + 0.75 log M, which is a straight line with slope equal to the exponent, 0.75, on loglog axes.",
+    "concept": "Choosing semilogy and loglog for exponential and power-law data",
+    "tags": [
+      "semilogy",
+      "loglog",
+      "linespec"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  },
+  {
+    "id": "U4-WB-A01",
+    "unit": 4,
+    "topic": "multiple-curves",
+    "difficulty": "advanced",
+    "title": "Comparing Drug Elimination Rates",
+    "context": "After an intravenous dose, a drug's plasma concentration falls as C(t) = C0·e^(−k·t). A pharmacology group compares three patients with elimination rates k = 0.10, 0.25, and 0.50 per hour, all starting at C0 = 10 mg/L, against a minimum effective level of 2 mg/L. You will draw the comparison on linear and logarithmic axes in one figure and report when each patient drops below the effective level.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create t = 0:0.25:12 and compute the three concentration vectors C1, C2, and C3 for the three k values. Print the number of time values and the length of C1."
+      },
+      {
+        "label": "b",
+        "prompt": "In the top panel of a 2-by-1 subplot, plot the three curves with hold on, using 'b-', 'r--', and 'k:'. Add a horizontal green dash-dot reference line at 2 mg/L from t = 0 to t = 12. Then turn hold off, set axis([0 12 0 10]), and add labels, a title, and a legend with four entries in plotting order."
+      },
+      {
+        "label": "c",
+        "prompt": "In the bottom panel, draw the same four lines with a single semilogy call, set axis([0 12 0.01 10]), and add labels, a title, and a legend."
+      },
+      {
+        "label": "d",
+        "prompt": "For k = 0.25 and k = 0.50, use find to get the first time the concentration is below 2 mg/L and print it. find(C2 < 2, 1) returns the position of the first element of C2 that is below 2. For k = 0.10, print how many elements of C1 are below 2 mg/L to show that the curve stays above the effective level."
+      },
+      {
+        "label": "e",
+        "prompt": "In a comment, explain why each curve is a straight line in the bottom panel and what makes one steeper than another."
+      }
+    ],
+    "starterCode": "% Problem: Comparing Drug Elimination Rates\n\nclear; clc; close all\n\n% a) Time vector and three curves\n\n\n% b) Top panel: hold on, three curves, reference line, legend\n\n\n% c) Bottom panel: semilogy with the same four lines\n\n\n% d) First time below 2 mg/L for each curve\n\n\n% e) Explain the straight lines in a comment\n",
+    "hints": [
+      "C0*exp(-k(1)*t) works without a dot: the exponent is a scalar times a vector, and C0 is a scalar.",
+      "A horizontal line needs only two points with the same y: plot([0 12], [2 2], 'g-.'). subplot(2,1,1) selects the top panel.",
+      "semilogy accepts the same x,y,specifier groups as plot, so all four lines fit in one call. The reference line is positive, so it can be shown on a log axis.",
+      "find(C2 < 2, 1) gives a position, so t(find(C2 < 2, 1)) is the matching time. For C1, numel(find(C1 < 2)) counts the elements below 2 mg/L.",
+      "ln(C) = ln(C0) - k*t is linear in t, and its slope is -k."
+    ],
+    "solutionCode": "% a) Three elimination rates, one initial concentration\nt  = 0:0.25:12;                                % time after the dose (h)\nC0 = 10;                                       % initial concentration (mg/L)\nk  = [0.1 0.25 0.5];                           % elimination rates (1/h)\nC1 = C0*exp(-k(1)*t);\nC2 = C0*exp(-k(2)*t);\nC3 = C0*exp(-k(3)*t);\nfprintf('%d time values, %d values per curve\\n', numel(t), numel(C1));\n\n% b) Top panel: linear axes, three curves with hold on, plus a reference line\nsubplot(2,1,1)\nplot(t, C1, 'b-')\nhold on\nplot(t, C2, 'r--')\nplot(t, C3, 'k:')\nplot([0 12], [2 2], 'g-.')                     % horizontal line: two points, same y\nhold off\naxis([0 12 0 10])\nxlabel('Time (h)')\nylabel('Concentration (mg/L)')\ntitle('Elimination at three rates')\nlegend('k = 0.10', 'k = 0.25', 'k = 0.50', 'Minimum effective level')\n\n% c) Bottom panel: same data on a logarithmic y-axis\nsubplot(2,1,2)\nsemilogy(t, C1, 'b-', t, C2, 'r--', t, C3, 'k:', [0 12], [2 2], 'g-.')\naxis([0 12 0.01 10])\nxlabel('Time (h)')\nylabel('Concentration (mg/L)')\ntitle('Same curves, logarithmic y-axis')\nlegend('k = 0.10', 'k = 0.25', 'k = 0.50', 'Minimum effective level')\n\n% d) First time each curve falls below the minimum effective level\ni2 = find(C2 < 2, 1);                          % position of the first value below 2\ni3 = find(C3 < 2, 1);\nfprintf('k = %.2f: below 2 mg/L at t = %.2f h\\n', k(2), t(i2));\nfprintf('k = %.2f: below 2 mg/L at t = %.2f h\\n', k(3), t(i3));\nfprintf('k = %.2f: %d values below 2 mg/L\\n', k(1), numel(find(C1 < 2)));\n\n% e) On the log axis each curve is a straight line, because\n%    log(C) = log(C0) - k*t is linear in t; a larger k gives a steeper line.",
+    "solutionExplanation": "Each curve is an exponential decay computed from the scalar k and the vector t. In the top panel hold on lets three plot calls and a two-point reference line share the axes, and the legend lists them in plotting order. semilogy draws the same four lines in one call; ln(C) = ln(C0) − k·t is linear in t, so each decay is a straight line whose steepness depends on k. find returns the first index where the concentration drops below 2 mg/L: 6.50 h for k = 0.25 and 3.25 h for k = 0.50. For k = 0.10, find returns no positions, so the count is 0: the concentration stays above 2 mg/L for all 12 hours.",
+    "concept": "Comparing curves with hold on, a reference line, subplot, and a log-scale companion",
+    "tags": [
+      "hold on",
+      "legend",
+      "subplot",
+      "semilogy",
+      "find",
+      "reference line"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  },
+  {
+    "id": "U4-WB-X01",
+    "unit": 4,
+    "topic": "multiple-curves",
+    "difficulty": "expert",
+    "title": "Damped Catheter Pressure Signals",
+    "context": "A fluid-filled catheter pressure signal oscillates and decays after a sudden change. A simple model is p(t) = e^(−z·t)·sin(2πt), where z is a damping coefficient in 1/s. You will compare three damping values in a two-panel figure: the signals themselves on linear axes, and their decay envelopes e^(−z·t) on a logarithmic axis.",
+    "parts": [
+      {
+        "label": "a",
+        "prompt": "Create t = linspace(0,5,201) (a step of 0.025 s) and the damping values z = [0.2 0.5 1.0]. Compute p1, p2, and p3 for the three damping values using the element-wise product .*. Print the number of points in t and p1."
+      },
+      {
+        "label": "b",
+        "prompt": "In the top panel (subplot(2,1,1)), plot the three signals together with specifiers 'b-', 'r--', and 'k:'. Add labels, a title, a legend, and axis([0 5 -1 1])."
+      },
+      {
+        "label": "c",
+        "prompt": "In the bottom panel, plot the three envelopes e^(−z·t) with semilogy using the same specifiers, with labels, a title, and a legend."
+      },
+      {
+        "label": "d",
+        "prompt": "Print the value of each signal at t = 0.25 s. Use find on abs(t - 0.25) < 1e-9 to locate the index."
+      },
+      {
+        "label": "e",
+        "prompt": "In a comment, explain why the envelopes are straight lines in the bottom panel and what the line's slope depends on."
+      }
+    ],
+    "starterCode": "% Problem: Damped Catheter Pressure Signals\n\nclear; clc; close all\n\n% a) Time, damping values, and the three signals\n\n\n% b) Top panel: signals on linear axes\n\n\n% c) Bottom panel: envelopes on a log y-axis\n\n\n% d) Values at t = 0.25 s\n\n\n% e) Explain the straight lines in a comment\n",
+    "hints": [
+      "The signal is a product of two vectors, so use exp(-z(1)*t) .* sin(2*pi*t). A plain * would be a matrix product and would fail.",
+      "subplot(2,1,1) selects the top of two stacked panels. Draw all three curves in one plot call with their specifiers, then add the legend and axis limits.",
+      "semilogy accepts the same x,y,specifier triples as plot. The envelope exp(-z*t) never changes sign, so it is positive and can be shown on a log axis.",
+      "ln(exp(-z*t)) = -z*t, which is linear in t. The slope on a semilog plot is proportional to -z."
+    ],
+    "solutionCode": "% a) Damped catheter-pressure oscillation: p(t) = exp(-z*t) .* sin(2*pi*t)\nt = linspace(0, 5, 201);                        % time (s), step 0.025\nz = [0.2 0.5 1.0];                             % damping coefficients (1/s)\np1 = exp(-z(1)*t) .* sin(2*pi*t);\np2 = exp(-z(2)*t) .* sin(2*pi*t);\np3 = exp(-z(3)*t) .* sin(2*pi*t);\nfprintf('t has %d points; p1 has %d points\\n', numel(t), numel(p1));\n\nfigure\n% b) Top panel: all three responses on one set of axes\nsubplot(2,1,1)\nplot(t, p1, 'b-', t, p2, 'r--', t, p3, 'k:')\nxlabel('Time (s)'); ylabel('Pressure signal')\ntitle('Damped oscillations')\nlegend('z = 0.2', 'z = 0.5', 'z = 1.0')\naxis([0 5 -1 1])\n\n% c) Bottom panel: the decay envelope exp(-z*t) on a logarithmic y-axis\nsubplot(2,1,2)\nsemilogy(t, exp(-z(1)*t), 'b-', t, exp(-z(2)*t), 'r--', t, exp(-z(3)*t), 'k:')\nxlabel('Time (s)'); ylabel('Envelope')\ntitle('Envelope e^{-zt} on a log axis')\nlegend('z = 0.2', 'z = 0.5', 'z = 1.0')\n\n% d) Value of each signal at t = 0.25 s\ni25 = find(abs(t - 0.25) < 1e-9);\nfprintf('Value at t = 0.25 s: %.4f  %.4f  %.4f\\n', p1(i25), p2(i25), p3(i25));\n\n% e) On the log axis each envelope is a straight line, because\n%    log(exp(-z*t)) = -z*t is linear in t; the slope depends only on z.\n",
+    "solutionExplanation": "The element-wise product .* multiplies matching elements, giving 201-point vectors. Each panel is selected with subplot before plotting. The signals oscillate inside the envelope e^(−z·t); on a logarithmic y-axis the envelope becomes a straight line because ln(e^(−z·t)) = −z·t is linear in t, and a larger z gives a steeper line.",
+    "concept": "Combining element-wise operators, semilogy, subplot, and legends",
+    "tags": [
+      "subplot",
+      "semilogy",
+      "element-wise",
+      "legend"
+    ],
+    "references": [
+      "Unit 4 – Lecture 4"
+    ]
+  }
+]

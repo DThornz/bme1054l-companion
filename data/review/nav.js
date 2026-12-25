@@ -34,6 +34,11 @@ export const REVIEW_CHAPTERS = [
   { unit: 3, id: 'matrix-indexing', topic: 'matrix-indexing', title: 'Accessing & Modifying Elements', keywords: ['indexing', 'element', 'row', 'column', 'submatrix', 'colon', 'assignment', 'a(2,3)'] },
   { unit: 3, id: 'matrix-arithmetic', topic: 'matrix-arithmetic', title: 'Matrix & Element-wise Arithmetic', keywords: ['matrix multiplication', 'element-wise', '.*', './', '.\\', '.^', 'left division', 'right division', 'inverse', 'scalar'] },
   { unit: 3, id: 'matrix-functions', topic: 'matrix-functions', title: 'Built-In Matrix Functions', keywords: ['size', 'sum', 'max', 'min', 'find', 'zeros', 'ones', 'eye', 'diag', 'identity matrix'] },
+
+  // ─ Unit 4 ─
+  { unit: 4, id: 'basic-plots', topic: 'basic-plots', title: 'The plot Command', keywords: ['plot', 'x y vectors', 'equal length', 'step size', 'element-wise', '.^', 'function plot', 'points', 'segments', 'nomenclature'] },
+  { unit: 4, id: 'line-specifiers', topic: 'line-specifiers', title: 'Line Specifiers & Log Plots', keywords: ['line specifier', 'linespec', 'line style', 'marker', 'color', 'dashed', 'dotted', 'semilogx', 'semilogy', 'loglog', 'logarithmic axis', 'power law', 'exponential'] },
+  { unit: 4, id: 'multiple-curves', topic: 'multiple-curves', title: 'Multiple Curves & Formatting', keywords: ['hold on', 'hold off', 'multiple curves', 'title', 'xlabel', 'ylabel', 'legend', 'axis', 'axis limits', 'subplot', 'formatting'] },
 ];
 
 // Course areas the Review landing page lists but that have no chapters

@@ -1,0 +1,1957 @@
+{
+  "basic-plots": {
+    "beginner": [
+      {
+        "id": "U4-BP-B01",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What must be true about the two vectors x and y in the command plot(x,y)?",
+        "options": [
+          "x must be sorted from smallest to largest",
+          "y must be a column vector and x a row vector",
+          "They must contain only integers",
+          "They must have the same number of elements"
+        ],
+        "correctAnswer": 3,
+        "explanation": "plot(x,y) pairs the k-th element of x with the k-th element of y to make the point (x(k), y(k)). If the lengths differ, some elements have no partner and MATLAB reports an error.",
+        "optionExplanations": [
+          "Incorrect — x does not have to be sorted; the points are connected in the order given.",
+          "Incorrect — row and column orientation does not matter as long as the lengths match.",
+          "Incorrect — the values can be any real numbers, integers or not.",
+          "Correct — plot pairs the elements of x and y by position, so the two vectors need the same length."
+        ],
+        "concept": "Equal-length requirement",
+        "tags": [
+          "plot",
+          "vectors"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-B02",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The basic plot command draws a curve made of line segments that connect the points defined by the elements of x and y.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. Lecture 4 describes the curve as segments of lines connecting the points whose coordinates come from the two vectors.",
+        "optionExplanations": [
+          "Correct — consecutive points are joined by straight segments, in the order the elements appear.",
+          "Incorrect — the line is not smoothed or fitted; it is a chain of straight segments between the data points."
+        ],
+        "concept": "How plot draws a curve",
+        "tags": [
+          "plot",
+          "segments"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-B03",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "A data set has X = [1 4 6 10 20] and Y = [10 15 25 8 16]. Which point does plot(X,Y) draw as its third point?",
+        "options": [
+          "(4, 15)",
+          "(25, 6)",
+          "(6, 25)",
+          "(10, 8)"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Points are (X(k), Y(k)). For k = 3 that is (6, 25).",
+        "optionExplanations": [
+          "Incorrect — that is the second point.",
+          "Incorrect — the x-coordinate comes from X and the y-coordinate from Y, so the pair is reversed.",
+          "Correct — the third element of X is 6 and the third element of Y is 25.",
+          "Incorrect — that is the fourth point."
+        ],
+        "concept": "Pairing x and y by position",
+        "tags": [
+          "plot",
+          "points"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-B04",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "apply",
+        "question": "With A = 1:3 and B = [4 5], the command plot(A,B) draws a two-segment line.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. A has 3 elements and B has 2, so the vectors are not the same length and plot returns an error instead of a figure.",
+        "optionExplanations": [
+          "Incorrect — mismatched lengths do not produce a partial plot.",
+          "Correct — plot cannot pair the third element of A with anything, so it reports an error."
+        ],
+        "concept": "Equal-length requirement",
+        "commonMistakes": [
+          "Building x and y with different step sizes or end points and then plotting them together."
+        ],
+        "tags": [
+          "plot",
+          "error"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-B05",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each element of a plot to its description.",
+        "options": [
+          "Title",
+          "Axis labels",
+          "Legend",
+          "Data symbol"
+        ],
+        "matchOptions": [
+          "Text at the top that names the plot",
+          "Text that says what each axis measures",
+          "A key that tells which curve is which",
+          "A marker drawn at each plotted point"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Lecture 4 lists these parts of a plot: axis labels, a title, tick marks, a legend, and data symbols.",
+        "concept": "Parts of a plot",
+        "tags": [
+          "plot",
+          "nomenclature"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-B06",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which command correctly plots the function y = 3x² + 2 over the vector x = -10:1:10?",
+        "options": [
+          "y = 3x.^2 + 2; plot(x,y)",
+          "y = 3*x^2 + 2; plot(x,y)",
+          "y = 3.*x^2 + 2; plot(x,y)",
+          "y = 3*x.^2 + 2; plot(x,y)"
+        ],
+        "correctAnswer": 3,
+        "explanation": "A nonlinear function of a vector needs the element-by-element operators .^, .*, and ./. Only x.^2 raises each element to the second power.",
+        "optionExplanations": [
+          "Incorrect — 3x is not valid MATLAB; multiplication must be written with *.",
+          "Incorrect — x^2 tries to square a row vector as a matrix, which is not defined, so MATLAB errors.",
+          "Incorrect — the multiplication dot does not help; x^2 is still a matrix power of a vector.",
+          "Correct — x.^2 squares every element of x, giving a y vector the same length as x."
+        ],
+        "concept": "Element-wise operators when plotting",
+        "commonMistakes": [
+          "Writing x^2 instead of x.^2 when x is a vector."
+        ],
+        "tags": [
+          "element-wise",
+          ".^",
+          "plot"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U4-BP-I01",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "How many points does x = 0:0.1:2*pi contain, and therefore how many elements must y have for plot(x,y) to work?",
+        "options": [
+          "63",
+          "7",
+          "64",
+          "62"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The range 0:0.1:2*pi runs 0, 0.1, ..., 6.2 and stops before exceeding 2π ≈ 6.2832. That is 62 steps and 63 points, so y must also have 63 elements.",
+        "optionExplanations": [
+          "Correct — floor(2*pi/0.1) = 62 steps, plus 1 for the starting point, gives 63 points.",
+          "Incorrect — 7 would be the count of integers 0 to 6, not steps of 0.1.",
+          "Incorrect — the last value is 6.2, not 6.3, since 6.3 exceeds 2*pi.",
+          "Incorrect — the count includes both end points of the range, so it is one more than 62 steps would suggest."
+        ],
+        "concept": "Counting points in a range",
+        "hint": "The last value cannot exceed 2π.",
+        "tags": [
+          "colon operator",
+          "numel"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-I02",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "What does this code print?",
+        "code": "x = 0:0.5:2;\ny = 2*x + 1;\nfprintf('%d %d\\n', numel(x), numel(y));",
+        "language": "matlab",
+        "options": [
+          "5 4",
+          "4 5",
+          "5 5",
+          "4 4"
+        ],
+        "correctAnswer": 2,
+        "explanation": "0:0.5:2 gives 0, 0.5, 1, 1.5, 2, which is 5 points. y is computed from x element by element, so it also has 5 elements.",
+        "optionExplanations": [
+          "Incorrect — y is computed from x element by element, so the counts match.",
+          "Incorrect — the counts match, and each is 5.",
+          "Correct — both vectors have 5 elements.",
+          "Incorrect — the range includes both 0 and 2, so it has 5 elements, not 4."
+        ],
+        "concept": "Points in a range",
+        "tags": [
+          "numel",
+          "range"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-I03",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which line completes the script so that it plots y = x³ - 2x for x from -3 to 3 in steps of 0.5?",
+        "code": "x = -3:0.5:3;\n_____\nplot(x, y)",
+        "language": "matlab",
+        "options": [
+          "y = x.^3 - 2*x;",
+          "y = (x^3) - (2*x);",
+          "y = x^3 - 2*x;",
+          "y = x.^3 - 2.x;"
+        ],
+        "correctAnswer": 0,
+        "explanation": "x.^3 cubes each element. 2*x already acts element by element because 2 is a scalar, so only the power needs the dot.",
+        "optionExplanations": [
+          "Correct — x.^3 is element-wise; 2*x scales the vector and needs no dot.",
+          "Incorrect — the parentheses do not change that x^3 is a matrix power.",
+          "Incorrect — x^3 is a matrix power and errors for a vector x.",
+          "Incorrect — 2.x is not valid MATLAB syntax."
+        ],
+        "concept": "Element-wise power",
+        "tags": [
+          "element-wise",
+          ".^"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-I04",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A student records heart rate every 5 s for one minute and stores the times as t = 0:5:60 (13 values) but types only 12 heart-rate readings in hr. What happens with plot(t,hr)?",
+        "options": [
+          "A plot of the 12 readings against the first 12 times appears",
+          "MATLAB reports an error because the vectors have different lengths",
+          "The missing reading is treated as 0",
+          "The plot appears but the last time value is dropped silently"
+        ],
+        "correctAnswer": 1,
+        "explanation": "plot requires equal lengths. The fix is to check the data: either record the missing 13th reading or build t with 12 values (for example t = 0:5:55).",
+        "optionExplanations": [
+          "Incorrect — MATLAB does not trim vectors to make them fit.",
+          "Correct — t has 13 elements and hr has 12, so plot cannot pair them.",
+          "Incorrect — no value is invented for a missing element.",
+          "Incorrect — there is no silent trimming."
+        ],
+        "concept": "Diagnosing a length mismatch",
+        "tags": [
+          "error",
+          "length"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-I05",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the one MATLAB command that plots the vector v on the vertical axis against the vector t on the horizontal axis.",
+        "correctAnswer": "plot(t,v)",
+        "acceptableAnswers": [
+          "plot(t,v)",
+          "plot(t, v)",
+          "plot(t,v);",
+          "plot(t, v);"
+        ],
+        "explanation": "plot takes the x data first and the y data second, so plot(t,v) puts t on the horizontal axis and v on the vertical axis.",
+        "concept": "plot argument order",
+        "tags": [
+          "plot",
+          "syntax"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-I06",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these commands run without an error and produce a plot? Select all that apply.",
+        "options": [
+          "plot(1:10, 1:9)",
+          "plot(0:0.1:1, 0:0.1:2)",
+          "plot(1:4, [2 4 6 8])",
+          "plot(0:0.5:2, 0:0.5:2)"
+        ],
+        "correctAnswer": [
+          2,
+          3
+        ],
+        "explanation": "plot(1:4,[2 4 6 8]) pairs 4 elements with 4, and plot(0:0.5:2,0:0.5:2) pairs 5 with 5. plot(1:10,1:9) pairs 10 with 9, and plot(0:0.1:1,0:0.1:2) pairs 11 with 21, so those two return an error.",
+        "concept": "Equal-length rule",
+        "tags": [
+          "plot",
+          "length"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U4-BP-A01",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This script produces an error. What is the cause?",
+        "code": "x = -10:1:10;\ny = 3*x^2 + 2;\nplot(x, y)",
+        "language": "matlab",
+        "options": [
+          "plot needs a title before it can run",
+          "plot cannot take a vector of 21 elements",
+          "y = 3*x^2 + 2 raises the vector x to a matrix power, which is undefined",
+          "the range -10:1:10 is invalid"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The error occurs on the line that computes y, before plot is reached. Use y = 3*x.^2 + 2 so each element of x is squared individually.",
+        "optionExplanations": [
+          "Incorrect — titles are optional and unrelated to the error.",
+          "Incorrect — 21 elements is fine; the error arises earlier, when y is computed.",
+          "Correct — x^2 is a matrix power and needs a square matrix; the fix is x.^2.",
+          "Incorrect — the range is valid and has 21 points."
+        ],
+        "concept": "Debugging x^2 versus x.^2",
+        "tags": [
+          "debugging",
+          ".^"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-A02",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "What y-values does plot receive from this code?",
+        "code": "x = -2:2;\ny = x.^2 + 1;\nfprintf('%d ', y);\nfprintf('\\n');",
+        "language": "matlab",
+        "options": [
+          "5 2 1 2 5",
+          "4 1 0 1 4",
+          "5 2 1 -2 -5",
+          "-3 0 1 2 5"
+        ],
+        "correctAnswer": 0,
+        "explanation": "x = -2:2 is [-2 -1 0 1 2]. Squaring each element gives [4 1 0 1 4], and adding 1 gives [5 2 1 2 5].",
+        "optionExplanations": [
+          "Correct — each element is squared and then incremented by 1.",
+          "Incorrect — this omits the + 1.",
+          "Incorrect — squares are never negative, so the last two values cannot be negative.",
+          "Incorrect — this treats y as x + 1 plus a sign change, which is not what .^2 does."
+        ],
+        "concept": "Evaluating a vector expression",
+        "tags": [
+          "element-wise",
+          "output"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-A03",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A student wants drug concentration on the vertical axis and time on the horizontal axis, with both stored as equal-length vectors, but writes plot(conc, time). What does the figure show?",
+        "options": [
+          "The correct concentration-time curve",
+          "An error, because conc comes first",
+          "The same curve with its axes interchanged, so time is on the vertical axis",
+          "Nothing, because plot needs a line specifier"
+        ],
+        "correctAnswer": 2,
+        "explanation": "plot(x,y) always puts the first argument on the horizontal axis. To get concentration on the vertical axis, call plot(time, conc).",
+        "optionExplanations": [
+          "Incorrect — the first argument becomes the horizontal axis, so the roles are reversed.",
+          "Incorrect — the order does not cause an error; both vectors are valid.",
+          "Correct — the first argument is x and the second is y, so time ends up on the vertical axis.",
+          "Incorrect — a line specifier is optional."
+        ],
+        "concept": "plot argument order",
+        "tags": [
+          "argument order",
+          "concentration"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-A04",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "Two students plot y = 3x² + 2, one with x = -10:1:10 and one with x = -10:0.1:10. Both use y = 3*x.^2 + 2 and plot(x,y). Which statement is correct?",
+        "options": [
+          "Both run; the second has more points, so the curve looks smoother",
+          "Both run and give identical figures",
+          "The second fails because y would have more elements than x",
+          "Only the first runs, because step 0.1 is not allowed"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Step size controls the number of points. Because plot joins points with straight segments, a smaller step follows a curve more closely.",
+        "optionExplanations": [
+          "Correct — the step size sets how many points are connected; more points give a smoother curve.",
+          "Incorrect — the first uses 21 points and the second 201, so they differ visibly.",
+          "Incorrect — y is computed from x, so y always matches x in length.",
+          "Incorrect — any positive step is allowed."
+        ],
+        "concept": "Choosing a step size",
+        "tags": [
+          "step size",
+          "smooth curve"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-A05",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "advanced",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "For x = -10:1:10 and y = 3*x.^2 + 2, what is the largest value in y?",
+        "correctAnswer": {
+          "value": 302,
+          "tolerance": 0
+        },
+        "explanation": "The largest value occurs at x = ±10: 3·100 + 2 = 302.",
+        "concept": "Evaluating a function over a range",
+        "tags": [
+          "max",
+          "element-wise"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U4-BP-X01",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A student plots sin(x) for x = 0:2:10 and the result looks like a jagged zigzag instead of a wave. What is the best fix?",
+        "options": [
+          "Use plot(y,x) instead of plot(x,y)",
+          "Replace sin(x) with sin(x).^2",
+          "Apply a negative step to x",
+          "Use a smaller step, such as x = 0:0.1:10, so more points are plotted"
+        ],
+        "correctAnswer": 3,
+        "explanation": "With a step of 2 the vector holds only 6 points per 10 units, too few for a wave with a period of about 6.3. The line segments cannot follow the curve; increasing the density of x fixes it.",
+        "optionExplanations": [
+          "Incorrect — swapping the arguments only rotates the same jagged curve.",
+          "Incorrect — squaring changes the function rather than improving the sampling.",
+          "Incorrect — a negative step reverses the range and does not add points.",
+          "Correct — a finer grid gives more points, so the line segments follow the wave closely."
+        ],
+        "concept": "Sampling density of a plotted function",
+        "tags": [
+          "step size",
+          "sin"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-X02",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "expert",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "Which change fixes this code so it plots a damped oscillation?",
+        "code": "x = 0:0.1:5;\ny = exp(-x)*sin(5*x);\nplot(x, y)",
+        "language": "matlab",
+        "options": [
+          "y = exp(-x).*sin(5*x);",
+          "y = exp(-x)^sin(5*x);",
+          "plot(x,exp(-x)); sin(5*x)",
+          "y = exp(-x)*sin(5*x');"
+        ],
+        "correctAnswer": 0,
+        "explanation": "exp(-x)*sin(5*x) is a matrix product of two 1-by-51 vectors, which is undefined. The element-wise product .* multiplies matching elements and produces a 1-by-51 vector for plotting.",
+        "optionExplanations": [
+          "Correct — both factors are 1-by-51 vectors, so .* multiplies them element by element.",
+          "Incorrect — the matrix power form is also invalid for two vectors.",
+          "Incorrect — this does not combine the two functions into one curve.",
+          "Incorrect — this multiplies a row by a column and returns a single number, not a 51-point curve."
+        ],
+        "concept": "Element-wise multiplication of two functions",
+        "tags": [
+          "element-wise",
+          ".*"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-BP-X03",
+        "unit": 4,
+        "topic": "basic-plots",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "create",
+        "question": "Put the steps for plotting a function in a sensible order.",
+        "options": [
+          "Choose a range and step size for x",
+          "Compute y from x with element-wise operators",
+          "Call plot(x,y)",
+          "Add a title and axis labels"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "Choose the x range and step first, compute y with element-wise operators, then plot, and finally add labels and a title.",
+        "concept": "Workflow for plotting a function",
+        "tags": [
+          "workflow",
+          "plot"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ]
+  },
+  "line-specifiers": {
+    "beginner": [
+      {
+        "id": "U4-LS-B01",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which three things can a line specifier string set?",
+        "options": [
+          "Line width, font, and background",
+          "Line style, marker symbol, and color",
+          "Axis limits, grid, and scale",
+          "Title, label, and legend"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A line specifier string such as 'g:*' controls the line style, marker symbol, and color of a curve.",
+        "optionExplanations": [
+          "Incorrect — the lecture's line specifiers do not include these.",
+          "Correct — these are the three line specifiers listed in Lecture 4.",
+          "Incorrect — axis limits are set with axis, not with a specifier.",
+          "Incorrect — these are formatting commands, not line specifiers."
+        ],
+        "concept": "Line specifier components",
+        "tags": [
+          "linespec",
+          "style",
+          "marker",
+          "color"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-B02",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does plot(x,y,'g:*') draw?",
+        "options": [
+          "A blue dotted line with * markers",
+          "A green dotted line with * markers",
+          "A green solid line with no markers",
+          "A dashed line with green stars and a colon label"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Each character is one option: g (green), : (dotted line), * (asterisk marker).",
+        "optionExplanations": [
+          "Incorrect — g stands for green; blue is b.",
+          "Correct — g is green, : is a dotted line, and * is the asterisk marker.",
+          "Incorrect — the colon requests a dotted line, not a solid one, and * adds markers.",
+          "Incorrect — the colon is a line style, not a label."
+        ],
+        "concept": "Reading a specifier",
+        "tags": [
+          "linespec",
+          "green"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-B03",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each line style specifier to the line it draws.",
+        "options": [
+          "-",
+          "--",
+          ":",
+          "-."
+        ],
+        "matchOptions": [
+          "Solid line",
+          "Dashed line",
+          "Dotted line",
+          "Dash-dot line"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "In MATLAB, - is solid (default), -- is dashed, : is dotted, and -. is dash-dot.",
+        "concept": "Line style specifiers",
+        "tags": [
+          "linespec",
+          "line style"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-B04",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "The characters in a line specifier must appear in a fixed order: line style, then marker, then color.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 1,
+        "explanation": "False. The elements can appear in any order, and you can leave out any of them.",
+        "optionExplanations": [
+          "Incorrect — the order does not matter.",
+          "Correct — Lecture 4 states that the elements can appear in any order and any of them may be omitted."
+        ],
+        "concept": "Specifier order",
+        "tags": [
+          "linespec",
+          "order"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-B05",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which function plots y against x using a logarithmic scale on the y-axis and a linear scale on the x-axis?",
+        "options": [
+          "semilogy",
+          "semilogx",
+          "plot",
+          "loglog"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The letter after semilog names the logarithmic axis: semilogx for x, semilogy for y. loglog uses logarithmic scales for both.",
+        "optionExplanations": [
+          "Correct — semilogy uses a logarithmic y-axis and a linear x-axis.",
+          "Incorrect — semilogx puts the logarithmic scale on the x-axis.",
+          "Incorrect — plot makes both axes linear.",
+          "Incorrect — loglog makes both axes logarithmic."
+        ],
+        "concept": "Choosing the log plot function",
+        "tags": [
+          "semilogy",
+          "log scale"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-B06",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "remember",
+        "question": "If you omit the line specifier, plot draws a solid line with no markers.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. The default line style is solid and no markers are drawn unless you ask for them.",
+        "optionExplanations": [
+          "Correct — the defaults are a solid line and no markers.",
+          "Incorrect — with no specifier, you get a solid line without markers."
+        ],
+        "concept": "Default appearance",
+        "tags": [
+          "default",
+          "linespec"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U4-LS-I01",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "Which specifier string gives a red dashed line with circle markers?",
+        "options": [
+          "'b--o'",
+          "'r--o'",
+          "'r-.d'",
+          "'r:o'"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Red (r), dashed (--), circle marker (o). Order does not matter, so 'or--' also works.",
+        "optionExplanations": [
+          "Incorrect — b is blue, not red.",
+          "Correct — r is red, -- is dashed, o is circle.",
+          "Incorrect — -. is dash-dot and d is a diamond marker.",
+          "Incorrect — : is dotted, not dashed."
+        ],
+        "concept": "Building a specifier",
+        "tags": [
+          "linespec",
+          "red",
+          "dashed"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I02",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the specifier string (including quotes) for a black dash-dot line with square markers.",
+        "correctAnswer": "'k-.s'",
+        "acceptableAnswers": [
+          "'k-.s'",
+          "'-.ks'",
+          "'sk-.'",
+          "'s-.k'",
+          "'ks-.'",
+          "'-.sk'",
+          "\"k-.s\"",
+          "\"-.ks\"",
+          "\"sk-.\"",
+          "\"s-.k\"",
+          "\"ks-.\"",
+          "\"-.sk\""
+        ],
+        "explanation": "k is black, -. is dash-dot, and s is square. The elements can appear in any order.",
+        "concept": "Building a specifier",
+        "tags": [
+          "linespec",
+          "black",
+          "square"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I03",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "output-prediction",
+        "cognitiveLevel": "apply",
+        "question": "Assume x and y are equal-length vectors. What does this code print?",
+        "code": "h = plot(x, y, 'k-.s');\ndisp(h.Marker)\ndisp(h.LineStyle)",
+        "language": "matlab",
+        "options": [
+          "square, then -.",
+          "s, then -.",
+          "square, then --",
+          "-., then square"
+        ],
+        "correctAnswer": 0,
+        "explanation": "'k-.s' sets a dash-dot line style with a square marker. MATLAB stores the marker as the word square.",
+        "optionExplanations": [
+          "Correct — the marker property holds the name square and the line style holds -.",
+          "Incorrect — MATLAB reports the marker as square, not the letter s.",
+          "Incorrect — -- is dashed; the specifier requests dash-dot.",
+          "Incorrect — the two lines are printed in the wrong order."
+        ],
+        "concept": "Line properties from a specifier",
+        "tags": [
+          "linespec",
+          "output"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I04",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "What does plot(x,y,'*') draw?",
+        "options": [
+          "Only an asterisk at each data point, with no connecting line",
+          "An error, because a specifier needs a color",
+          "A dotted line",
+          "A solid line with asterisk markers"
+        ],
+        "correctAnswer": 0,
+        "explanation": "When a specifier names a marker but no line style, MATLAB draws just the markers. Add a line style, as in '-*', to connect them.",
+        "optionExplanations": [
+          "Correct — with a marker but no line style, only the markers are drawn.",
+          "Incorrect — color is optional in a specifier.",
+          "Incorrect — a dotted line needs the : character.",
+          "Incorrect — a connecting line is drawn only if a line style is given, or when no specifier is given at all."
+        ],
+        "concept": "Markers without a line",
+        "tags": [
+          "marker",
+          "linespec"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I05",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "This command produces an error. Why?",
+        "code": "x = 1:5;\ny = x.^2;\nplot(x, y, 'rg')",
+        "language": "matlab",
+        "options": [
+          "'rg' is missing a line style",
+          "'rg' specifies two colors; only one color may be used",
+          "plot cannot take a third argument",
+          "r and g are not valid colors"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Only one element of each category (color, line style, marker) may appear in a specifier. Choose one color, for example 'r'.",
+        "optionExplanations": [
+          "Incorrect — line style is optional.",
+          "Correct — red and green are both colors, and only one element of each category is allowed.",
+          "Incorrect — plot accepts a specifier string as its third argument.",
+          "Incorrect — r (red) and g (green) are valid by themselves."
+        ],
+        "concept": "One element per category",
+        "commonMistakes": [
+          "Combining two colors or two line styles in one specifier."
+        ],
+        "tags": [
+          "error",
+          "linespec"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I06",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "apply",
+        "question": "Which of these specifier strings are valid? Select all that apply.",
+        "options": [
+          "'k:'",
+          "'b--s'",
+          "'-.-'",
+          "'--x'",
+          "'rg'"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          3
+        ],
+        "explanation": "'b--s' (blue, dashed, square), 'k:' (black, dotted) and '--x' (dashed, cross) each use at most one element per category. 'rg' has two colors, and '-.-' tries to use two line styles.",
+        "concept": "Valid specifiers",
+        "tags": [
+          "linespec",
+          "validity"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-I07",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "apply",
+        "question": "Mean arterial pressure data span times from 1 s to 1,000,000 s and the pressure values stay in a narrow range. Which plot command is the best way to see the data?",
+        "options": [
+          "semilogy(t,p)",
+          "plot(t,p)",
+          "semilogx(t,p)",
+          "loglog(t,p)"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Use a logarithmic scale for an axis whose values span several orders of magnitude. Here that is x, so semilogx is the right choice.",
+        "optionExplanations": [
+          "Incorrect — that makes y logarithmic, but y does not span decades.",
+          "Incorrect — a linear x-axis would squeeze most points against the left edge.",
+          "Correct — the x data cover several decades while y is in a narrow range, so a logarithmic x-axis spreads the data out.",
+          "Incorrect — y does not need a log scale."
+        ],
+        "concept": "Choosing between log and linear axes",
+        "tags": [
+          "semilogx",
+          "decades"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U4-LS-A01",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "Which function plots y = 3x³ as a straight line?",
+        "options": [
+          "semilogx",
+          "semilogy",
+          "loglog",
+          "plot"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Taking logarithms gives log y = log 3 + 3 log x, a straight line in log-log coordinates with slope 3 (the exponent).",
+        "optionExplanations": [
+          "Incorrect — a log x-axis alone does not make a power law straight.",
+          "Incorrect — a log y-axis alone does not make a power law straight.",
+          "Correct — log y = log 3 + 3 log x is linear in log x, so loglog gives a straight line.",
+          "Incorrect — on linear axes y = 3x³ is a curve."
+        ],
+        "concept": "Power laws on log-log axes",
+        "tags": [
+          "loglog",
+          "power law"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-A02",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A tissue sample's concentration follows C = C0·e^(−kt). Which plot gives a straight line?",
+        "options": [
+          "plot(t, C)",
+          "semilogy(t, C)",
+          "semilogx(t, C)",
+          "plot(log(t), C)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Exponential decay is linear in t once you take the log of C. semilogy plots log C against t directly.",
+        "optionExplanations": [
+          "Incorrect — that gives an exponential curve.",
+          "Correct — ln C = ln C0 − kt is linear in t, so a logarithmic y-axis with linear t gives a straight line.",
+          "Incorrect — that would make the time axis logarithmic, which curves an exponential.",
+          "Incorrect — that applies the log to time instead of concentration."
+        ],
+        "concept": "Exponentials on semilog axes",
+        "tags": [
+          "semilogy",
+          "exponential"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-A03",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "advanced",
+        "type": "output-prediction",
+        "cognitiveLevel": "analyze",
+        "question": "Assume x and y are positive equal-length vectors. What does this code print?",
+        "code": "semilogx(x, y)\ndisp(get(gca, 'XScale'))\ndisp(get(gca, 'YScale'))",
+        "language": "matlab",
+        "options": [
+          "linear, then linear",
+          "log, then log",
+          "linear, then log",
+          "log, then linear"
+        ],
+        "correctAnswer": 3,
+        "explanation": "semilogx makes only the x-axis logarithmic, so XScale is log and YScale stays linear.",
+        "optionExplanations": [
+          "Incorrect — semilogx changes the x scale.",
+          "Incorrect — both would be log only for loglog.",
+          "Incorrect — the scales are reversed; that would be semilogy.",
+          "Correct — the x-axis is logarithmic and the y-axis remains linear."
+        ],
+        "concept": "Axis scales after a log plot",
+        "tags": [
+          "semilogx",
+          "axis scale"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-A04",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A student calls semilogy(x,y,'r-o') with x = -5:5 and y = x.^3, so y contains zero and negative values. What should the student expect?",
+        "options": [
+          "Zero and negative y-values cannot be shown on a logarithmic axis, so those points are not drawn",
+          "The y-axis switches back to linear",
+          "MATLAB converts negative values to positive",
+          "All 11 points are plotted normally"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Logarithmic axes only support positive values. Check the data before choosing a log scale, or plot a positive quantity such as the absolute value.",
+        "optionExplanations": [
+          "Correct — the logarithm is not defined for y ≤ 0, so the points cannot appear.",
+          "Incorrect — the axis stays logarithmic.",
+          "Incorrect — values are not silently converted.",
+          "Incorrect — log of zero or a negative number is not defined for a real axis."
+        ],
+        "concept": "Data limits on log axes",
+        "tags": [
+          "semilogy",
+          "nonpositive data"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U4-LS-X01",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "A student plots x = 0:10 against y = x.^2 with loglog(x,y) and notices the point at x = 0 is missing. What is the best explanation?",
+        "options": [
+          "A logarithmic axis cannot show x = 0, because log(0) is undefined",
+          "The specifier is missing",
+          "loglog drops every other point",
+          "x = 0 is outside the range of plot"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The remedy is to start the data at a small positive value (for example x = 0.1:0.1:10) or to switch to plot if the full range, including zero, matters.",
+        "optionExplanations": [
+          "Correct — zero is not on a logarithmic axis, so that point cannot be drawn.",
+          "Incorrect — no specifier is required.",
+          "Incorrect — it does not drop alternate points.",
+          "Incorrect — plot accepts 0 on linear axes."
+        ],
+        "concept": "Zero on log axes",
+        "tags": [
+          "loglog",
+          "log(0)"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-X02",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "expert",
+        "type": "matching",
+        "cognitiveLevel": "evaluate",
+        "question": "Match each relationship to the plot command that shows it as a straight line.",
+        "options": [
+          "y = a·x^b (power law)",
+          "y = a·e^(bx) (exponential)",
+          "y = a + b·log10(x)",
+          "y = m·x + c"
+        ],
+        "matchOptions": [
+          "loglog",
+          "semilogy",
+          "semilogx",
+          "plot"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "explanation": "y = a·x^b becomes linear with loglog. y = a·e^(bx) becomes linear with semilogy. y = a + b·log10(x) becomes linear with semilogx. y = mx + c is already linear with plot.",
+        "concept": "Choosing the plot type",
+        "tags": [
+          "loglog",
+          "semilogy",
+          "semilogx",
+          "plot"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-LS-X03",
+        "unit": 4,
+        "topic": "line-specifiers",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "create",
+        "question": "Which call plots y1 against x as a solid black line, and y2 against x as red square markers only, with a logarithmic y-axis, in one command?",
+        "options": [
+          "semilogy(x,y1,'rs',x,y2,'k-')",
+          "semilogy(x,y1,'k-',x,y2,'rs')",
+          "plot(x,y1,'k-',x,y2,'rs')",
+          "semilogy(x,y1,y2,'k-','rs')"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Plot commands take x, y, specifier triples. semilogy accepts the same multi-curve syntax as plot.",
+        "optionExplanations": [
+          "Incorrect — the specifiers are swapped between the two curves.",
+          "Correct — each x,y pair is followed by its own specifier: black solid for y1 and red square for y2.",
+          "Incorrect — plot uses linear axes, not a log y-axis.",
+          "Incorrect — specifiers must follow the pair they describe, not be grouped at the end."
+        ],
+        "concept": "Multiple specifiers with a log axis",
+        "tags": [
+          "semilogy",
+          "multiple curves"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ]
+  },
+  "multiple-curves": {
+    "beginner": [
+      {
+        "id": "U4-MC-B01",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "Which are the two ways Lecture 4 gives for putting several curves on one plot?",
+        "options": [
+          "Use title or legend",
+          "Use subplot or axis",
+          "Use semilogx or loglog",
+          "Use one plot call with several x,y pairs, or use hold on and hold off"
+        ],
+        "correctAnswer": 3,
+        "explanation": "plot(x,y,x1,y1,x2,y2) draws three curves in one call. hold on lets later plot calls add to the existing plot.",
+        "optionExplanations": [
+          "Incorrect — these are formatting commands.",
+          "Incorrect — subplot makes separate axes and axis sets the limits.",
+          "Incorrect — these set the axis scales.",
+          "Correct — the first puts all curves in one call; the second adds curves one call at a time."
+        ],
+        "concept": "Two ways to overlay curves",
+        "tags": [
+          "hold on",
+          "multiple curves"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B02",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "Without hold on, a new plot command replaces the curve that was already in the figure.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. The default mode erases the previous plot and resets the axis properties before drawing a new one.",
+        "optionExplanations": [
+          "Correct — by default, each new plot command starts fresh.",
+          "Incorrect — hold on is what keeps the earlier curves."
+        ],
+        "concept": "Default plot behavior",
+        "tags": [
+          "hold off",
+          "default"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B03",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "matching",
+        "cognitiveLevel": "remember",
+        "question": "Match each formatting command to what it does.",
+        "options": [
+          "title('...')",
+          "xlabel('...')",
+          "ylabel('...')",
+          "legend('...','...')",
+          "axis([...])"
+        ],
+        "matchOptions": [
+          "Adds a title at the top of the plot",
+          "Labels the horizontal axis",
+          "Labels the vertical axis",
+          "Names the curves",
+          "Sets the axis limits"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "title adds text at the top. xlabel and ylabel label the axes. legend names the curves. axis sets the limits.",
+        "concept": "Formatting commands",
+        "tags": [
+          "title",
+          "xlabel",
+          "ylabel",
+          "legend",
+          "axis"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B04",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "remember",
+        "question": "What is the correct order of the four values in axis([xmin xmax ymin ymax])?",
+        "options": [
+          "xmin, ymin, xmax, ymax",
+          "ymin, ymax, xmin, xmax",
+          "xmin, xmax, ymin, ymax",
+          "xmax, xmin, ymax, ymin"
+        ],
+        "correctAnswer": 2,
+        "explanation": "axis([-5 5 -1000 1000]) sets x from -5 to 5 and y from -1000 to 1000.",
+        "optionExplanations": [
+          "Incorrect — the order puts both x limits first.",
+          "Incorrect — the y limits come second.",
+          "Correct — the vector lists the x limits first, then the y limits.",
+          "Incorrect — the minimum comes before the maximum."
+        ],
+        "concept": "axis limits",
+        "tags": [
+          "axis"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B05",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "understand",
+        "question": "What does hold off do?",
+        "options": [
+          "It freezes the axis limits permanently",
+          "It adds a legend",
+          "It returns to the default mode in which a new plot replaces the existing one",
+          "It deletes the current figure"
+        ],
+        "correctAnswer": 2,
+        "explanation": "hold on holds the plot so later calls add to it; hold off restores the default.",
+        "optionExplanations": [
+          "Incorrect — limits are not frozen; hold on keeps the current ones during overlays.",
+          "Incorrect — legend does that.",
+          "Correct — after hold off, a plot command erases the previous plot and resets the axes again.",
+          "Incorrect — the figure remains; only the behavior of later plot calls changes."
+        ],
+        "concept": "hold on and hold off",
+        "tags": [
+          "hold off"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B06",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "What does subplot(2,4,5) do?",
+        "options": [
+          "Divides the figure into 2 rows and 4 columns and selects position 5, which is row 2, column 1",
+          "Creates 5 plots in a 2-by-4 grid",
+          "Divides the figure into 4 rows and 2 columns and selects position 5",
+          "Plots 5 points in 2 curves"
+        ],
+        "correctAnswer": 0,
+        "explanation": "subplot(m,n,p) divides the figure into an m-by-n grid and selects position p, numbered along each row.",
+        "optionExplanations": [
+          "Correct — positions count across each row, so 5 is the first position in the second row.",
+          "Incorrect — the third number selects one position, not the number of plots.",
+          "Incorrect — the first number is the number of rows, so there are 2 rows and 4 columns.",
+          "Incorrect — subplot does not plot data by itself."
+        ],
+        "concept": "subplot grid positions",
+        "tags": [
+          "subplot"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-B07",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "beginner",
+        "type": "true-false",
+        "cognitiveLevel": "understand",
+        "question": "When you call legend, the entries are matched to the curves in the order the curves were plotted.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "correctAnswer": 0,
+        "explanation": "True. The first string names the first curve plotted, the second string names the second, and so on.",
+        "optionExplanations": [
+          "Correct — the strings in legend follow the order in which the curves were drawn.",
+          "Incorrect — the legend does not guess; it uses the plotting order."
+        ],
+        "concept": "Legend order",
+        "tags": [
+          "legend",
+          "order"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "U4-MC-I01",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "code-completion",
+        "cognitiveLevel": "apply",
+        "question": "Which command completes the call so it draws y vs x as a solid blue line and dy vs x as a dashed red line in the same plot?",
+        "code": "x = -10:1:10;\ny = 3*x.^3;\ndy = 9*x.^2;\n_____",
+        "language": "matlab",
+        "options": [
+          "plot(x,y,x,dy,'-b','--r')",
+          "plot(x,y,dy,'-b','--r')",
+          "plot(x,y,'-b',dy,'--r')",
+          "plot(x,y,'-b',x,dy,'--r')"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Use x,y,spec triples: plot(x,y,'-b',x,dy,'--r').",
+        "optionExplanations": [
+          "Incorrect — specifiers grouped at the end are not matched to pairs.",
+          "Incorrect — specifiers must follow their own pair.",
+          "Incorrect — the second pair needs both x and dy.",
+          "Correct — each pair is followed by its own specifier."
+        ],
+        "concept": "Several curves in one plot call",
+        "tags": [
+          "plot",
+          "multiple curves"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I02",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "multiple-choice",
+        "cognitiveLevel": "apply",
+        "question": "In a figure divided with subplot(3,4,7), which row and column is selected?",
+        "options": [
+          "Row 3, column 2",
+          "Row 2, column 3",
+          "Row 1, column 7",
+          "Row 2, column 4"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Positions are numbered along each row: 1-4 in row 1, 5-8 in row 2, 9-12 in row 3. Position 7 is row 2, column 3.",
+        "optionExplanations": [
+          "Incorrect — position 7 is not in row 3.",
+          "Correct — with 4 columns, positions 5 to 8 are row 2, and position 7 is the third of them.",
+          "Incorrect — there are only 4 columns.",
+          "Incorrect — position 8 would be column 4."
+        ],
+        "concept": "subplot position numbering",
+        "tags": [
+          "subplot",
+          "grid"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I03",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "numeric",
+        "cognitiveLevel": "apply",
+        "question": "In a figure divided with subplot(2,3,p), which value of p selects row 2, column 1?",
+        "correctAnswer": {
+          "value": 4,
+          "tolerance": 0
+        },
+        "explanation": "A 2-by-3 grid has 3 positions per row, so row 1 holds 1-3 and row 2 starts at position 4.",
+        "concept": "subplot position numbering",
+        "tags": [
+          "subplot",
+          "numeric"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I04",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "This script runs without errors. What does the finished figure show?",
+        "code": "x = -10:1:10;\nplot(x, 3*x.^3, 'r-')\nplot(x, 9*x.^2, 'b:')\nplot(x, 18*x, 'g--')",
+        "language": "matlab",
+        "options": [
+          "All three curves",
+          "An error message",
+          "Only the last curve, the second derivative in green dashes",
+          "Only the first curve"
+        ],
+        "correctAnswer": 2,
+        "explanation": "To keep all three curves, add hold on after the first plot (and hold off at the end), or draw them all in a single plot call.",
+        "optionExplanations": [
+          "Incorrect — without hold on, each plot call erases the previous curve.",
+          "Incorrect — the script runs without errors.",
+          "Correct — each new plot command replaces the previous curve, so only the third remains.",
+          "Incorrect — the first curve is erased by the next plot command."
+        ],
+        "concept": "Forgetting hold on",
+        "commonMistakes": [
+          "Plotting several curves in separate commands without hold on."
+        ],
+        "tags": [
+          "hold on",
+          "debugging"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I05",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the command that sets the x-axis limits to -5 to 5 and the y-axis limits to -1000 to 1000.",
+        "correctAnswer": "axis([-5 5 -1000 1000])",
+        "acceptableAnswers": [
+          "axis([-5 5 -1000 1000])",
+          "axis([-5, 5, -1000, 1000])",
+          "axis ([-5 5 -1000 1000])",
+          "axis([-5 5 -1000 1000]);",
+          "axis([-5, 5, -1000, 1000]);"
+        ],
+        "explanation": "axis takes a four-element vector [xmin xmax ymin ymax].",
+        "concept": "axis limits",
+        "tags": [
+          "axis"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I06",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write the command that labels the vertical axis Concentration (mg/L).",
+        "correctAnswer": "ylabel('Concentration (mg/L)')",
+        "acceptableAnswers": [
+          "ylabel('Concentration (mg/L)')",
+          "ylabel('Concentration (mg/L)');",
+          "ylabel(\"Concentration (mg/L)\")",
+          "ylabel(\"Concentration (mg/L)\");"
+        ],
+        "explanation": "ylabel takes the label as a character string.",
+        "concept": "Axis labels",
+        "tags": [
+          "ylabel"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-I07",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "intermediate",
+        "type": "select-all",
+        "cognitiveLevel": "understand",
+        "question": "Which statements about hold on are true? Select all that apply.",
+        "options": [
+          "It keeps the existing curves so later plot commands add to them",
+          "It keeps the current axis properties",
+          "It is useful when the data for each curve is not available at the same time",
+          "It turns itself off after one more plot command"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2
+        ],
+        "explanation": "hold on keeps the current plot and its axis properties so later plot commands add to it. It is useful when the data for the curves is not all available at the same time. It does not turn off by itself; hold off restores the default.",
+        "concept": "hold on behavior",
+        "tags": [
+          "hold on"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "U4-MC-A01",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "advanced",
+        "type": "code-debug",
+        "cognitiveLevel": "analyze",
+        "question": "The Lecture 4 example intends to plot y = 3x³, its first derivative 9x², and its second derivative 18x. What is wrong with this command?",
+        "code": "x = -10:1:10;\ny = 3*x.^3;  dy = 9*x.^2;  dy2 = 18*x;\nplot(x,y,'r-', x,y,'b:', x,dy2,'g--')",
+        "language": "matlab",
+        "options": [
+          "dy2 cannot be plotted",
+          "x must be a column vector",
+          "It plots y twice and never plots dy",
+          "It uses too many specifiers"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The second pair should read x,dy,'b:'. As written, y is drawn twice and the first derivative never appears.",
+        "optionExplanations": [
+          "Incorrect — dy2 is plotted correctly in the third pair.",
+          "Incorrect — orientation does not matter.",
+          "Correct — the second pair repeats y instead of dy, so the first derivative is missing.",
+          "Incorrect — three specifiers for three curves is correct."
+        ],
+        "concept": "Checking multi-curve calls",
+        "tags": [
+          "debugging",
+          "multiple curves"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-A02",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "Which statement about the Lecture 4 subplot example is correct?",
+        "options": [
+          "subplot(3,1,2) selects the second column",
+          "subplot(3,1,2) draws two plots",
+          "subplot(3,1,2) creates 3 figures",
+          "subplot(3,1,2) selects the middle row of a figure divided into 3 rows and 1 column"
+        ],
+        "correctAnswer": 3,
+        "explanation": "subplot(3,1,1), subplot(3,1,2), and subplot(3,1,3) stack three plots vertically: top, middle, and bottom.",
+        "optionExplanations": [
+          "Incorrect — there is only 1 column.",
+          "Incorrect — the third number selects a single position.",
+          "Incorrect — all positions belong to one figure.",
+          "Correct — with 3 rows and 1 column, position 2 is the second (middle) row."
+        ],
+        "concept": "subplot layout",
+        "tags": [
+          "subplot"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-A03",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "advanced",
+        "type": "scenario",
+        "cognitiveLevel": "analyze",
+        "question": "A student runs a script with hold on after plotting a first data set, edits the data, and runs the script again without closing the figure. What happens?",
+        "options": [
+          "The old curves are cleared automatically",
+          "The old and new curves both appear",
+          "An error is raised",
+          "hold on turns off between runs"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Use hold off at the end of the script, or close the figure, before re-running so each run starts from a clean plot.",
+        "optionExplanations": [
+          "Incorrect — nothing clears them unless the script includes hold off, close, or clf.",
+          "Correct — hold stays active for the figure's axes, so new curves are added on top of the earlier ones.",
+          "Incorrect — re-running the script does not cause an error.",
+          "Incorrect — the hold state persists."
+        ],
+        "concept": "hold state persists",
+        "tags": [
+          "hold on",
+          "figure state"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-A04",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "advanced",
+        "type": "select-all",
+        "cognitiveLevel": "analyze",
+        "question": "A figure of y = 3x³ for x = -10:1:10 is followed by axis([-5 5 -1000 1000]). Which statements are true? Select all that apply.",
+        "options": [
+          "The data are deleted from x and y",
+          "The y range shown is -1000 to 1000",
+          "Only the part of the curve inside the new limits is visible",
+          "The x range shown is -5 to 5"
+        ],
+        "correctAnswer": [
+          1,
+          2,
+          3
+        ],
+        "explanation": "axis changes only the visible range; the data are not deleted, and the line still goes through the same points. Points outside the limits are not visible.",
+        "concept": "axis limits",
+        "tags": [
+          "axis",
+          "limits"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-A05",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "advanced",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analyze",
+        "question": "A decay curve has already been drawn and hold is on. What does plot([0 12],[2 2],'k--') add to the figure?",
+        "options": [
+          "A horizontal dashed black line at y = 2 running from x = 0 to x = 12",
+          "A vertical dashed line at x = 2",
+          "Two black dashed curves, one for each vector",
+          "An error, because the vectors must have more than two elements"
+        ],
+        "correctAnswer": 0,
+        "explanation": "plot joins the points (0,2) and (12,2) with a segment. Because both y-values are equal, the segment is a horizontal reference line, a common way to show a threshold on a figure.",
+        "optionExplanations": [
+          "Correct — both points have y = 2, so the segment between them is horizontal; 'k--' makes it black and dashed.",
+          "Incorrect — the x values change (0 to 12) and the y values are constant, so the line is horizontal, not vertical.",
+          "Incorrect — the two vectors form one pair of coordinates, giving a single segment.",
+          "Incorrect — two points are enough to define a line segment."
+        ],
+        "concept": "Reference lines",
+        "tags": [
+          "reference line",
+          "hold on"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ],
+        "commonMistakes": [
+          "Swapping the two vectors so the reference line comes out vertical."
+        ]
+      }
+    ],
+    "expert": [
+      {
+        "id": "U4-MC-X01",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "expert",
+        "type": "code-entry",
+        "cognitiveLevel": "apply",
+        "question": "Write a command that plots a magenta diamond at time 2.5 and concentration 6 (the peak).",
+        "correctAnswer": "plot(2.5,6,'md')",
+        "acceptableAnswers": [
+          "plot(2.5,6,'md')",
+          "plot(2.5,6,'md');",
+          "plot(2.5, 6, 'md')",
+          "plot(2.5, 6, 'md');",
+          "plot(2.5,6,'dm')",
+          "plot(2.5,6,'dm');",
+          "plot(2.5, 6, 'dm')",
+          "plot(2.5, 6, 'dm');",
+          "plot(2.5,6,\"md\")",
+          "plot(2.5,6,\"md\");",
+          "plot(2.5,6,\"dm\")",
+          "plot(2.5,6,\"dm\");"
+        ],
+        "explanation": "A single point can be drawn by passing scalars to plot with a marker specifier: m for magenta and d for the diamond marker. Keep hold on active if the point should be added to an existing plot.",
+        "concept": "Marking a single point",
+        "tags": [
+          "marker",
+          "single point"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-X02",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "expert",
+        "type": "scenario",
+        "cognitiveLevel": "evaluate",
+        "question": "The figure was built with the calls below. Which legend call labels the curves correctly?",
+        "code": "plot(t, C1, 'b-')\nhold on\nplot(t, C2, 'r--')\nplot(t, C3, 'k:')\nplot([0 12], [2 2], 'g-.')",
+        "language": "matlab",
+        "options": [
+          "legend('Minimum effective level','k = 0.10','k = 0.25','k = 0.50')",
+          "legend('Blue','Red','Black','Green')",
+          "legend('k = 0.10','k = 0.25','k = 0.50','Minimum effective level')",
+          "legend('Concentration','Time')"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Legend entries match curves by plotting order: the blue solid line, the red dashed line, the black dotted line, and finally the green dash-dot reference line.",
+        "optionExplanations": [
+          "Incorrect — the reference line was plotted last, so its name would be attached to the first curve.",
+          "Incorrect — these describe appearance rather than meaning and would not help a reader.",
+          "Correct — the names follow the order in which the curves were plotted.",
+          "Incorrect — there are four curves, and these names describe the axes, not the curves."
+        ],
+        "concept": "Matching legend to plot order",
+        "tags": [
+          "legend",
+          "plot order"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      },
+      {
+        "id": "U4-MC-X03",
+        "unit": 4,
+        "topic": "multiple-curves",
+        "difficulty": "expert",
+        "type": "ordering",
+        "cognitiveLevel": "create",
+        "question": "Put these steps for comparing several decay curves on one figure in a sensible order.",
+        "options": [
+          "Create the time vector and compute each curve",
+          "Plot the first curve",
+          "Turn hold on to keep the first curve",
+          "Plot the other curves and the reference line",
+          "Add axis labels, a title, and a legend in plotting order"
+        ],
+        "correctAnswer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "explanation": "Create the data first. Plot the first curve, turn hold on, then add the remaining curves and the reference line, and finish with the labels, title, and legend.",
+        "concept": "Workflow for a multi-curve figure",
+        "tags": [
+          "workflow",
+          "hold on"
+        ],
+        "references": [
+          "Unit 4 – Lecture 4"
+        ]
+      }
+    ]
+  }
+}
